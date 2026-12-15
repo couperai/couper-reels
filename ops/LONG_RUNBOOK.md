@@ -1,0 +1,33 @@
+# Couper Ai long YouTube video runbook (3 per week)
+
+User's standing instruction (12 Dec 2026, 21:22 IST): from Monday 14 Dec 2026, at least 3 long YouTube videos every week on the topics people are actually searching/asking (YouTube search, Reddit, Quora, forums, Google "People also ask"), each with an eye-catching click-worthy thumbnail, SEO title, emoji-rich SEO description, tags, chapters, published at the best time.
+
+## Schedule
+- Mon, Wed, Fri. Run starts 11:30 IST (after the 11:00 reel). Upload as private with publish_at = same day 18:00 IST (YouTube scheduled publish; Indian evening peak 7–10 PM).
+- First thing: schedule the next long run with send_later at the next Mon/Wed/Fri 11:30 Asia/Kolkata, same message.
+- Gemini voice: rotate keys (gem_voice.py does it). If all keys are out, use Sarvam (Shubh narrator) rather than skipping the video.
+
+## 0.5 Analytics before every new long video (mandatory, user's instruction 13 Dec 2026)
+- Windsor youtube (account 189204), last_28dT: (a) per long video: video, views, average_view_duration, average_view_percentage, likes, comments, shares, subscribers_gained; (b) traffic_source + views + estimated_minutes_watched, traffic_source_detail for YT_SEARCH terms; (c) retention of the latest long video: elapsed_video_time_ratio, audience_watch_ratio, relative_retention_performance (filter video eq id); (d) comments (comment_video_id, comment_text) -> topic ideas.
+- If signed in to YouTube Studio in the cloud browser, also read impressions + CTR per video.
+- Update /home/claude/auto/long_perf.md; decide 2–3 concrete changes and write them there before scripting; mention them to the user. Swap a thumbnail if a video has < 20 views after 3 days.
+
+## 1. Topic research (15 min, real searches, no guessing)
+- WebSearch (standard) several angles: "<industry> owner question AI WhatsApp India", "reddit small business India AI receptionist", "quora how to get more customers <industry> India", "how to automate WhatsApp for business Hindi", YouTube autocomplete-style phrasings ("AI se business kaise badhaye", "WhatsApp automation kaise kare", "missed calls customers lose", "Google reviews kaise badhaye" etc).
+- Pick ONE question that: many people ask, ties to a Couper Ai service, and has not been covered (check /home/claude/auto/long_state.json `done`). Prefer industries that performed best in /home/claude/auto/perf.md (schools, restaurants, hotels).
+- Record: question, sources (URLs), target keyword + 5 secondary keywords.
+
+## 2. Script (5–8 min, 6–8 parts, lines.py R[300+k])
+- Hook in first 10 s answering "why watch" with a number/pain; open-loop rule (every line answers one, opens one); buyer/customer-as-hero examples; practical step-by-step value (people must be able to act on it); honest limits; Couper Ai only as guide + CTA (comment keyword, +91 82184 77767).
+- Numbers illustrative and labelled; facts from research cited in description.
+
+## 3. Production (reuse long pipeline)
+- gem_voice.py per part → STT → auto_cut.py/long_cut2.py + check.py → timeline.py → mix.py → concat mix.
+- Visuals: 1920x1080 Remotion comp modelled on src/long/LongAS.tsx (Anton/Poppins fonts, cards, UI mockups) + some three.js scenes (Reel64 Globe/Clock3D etc.) and Gemini/Pollinations background images when available. Check stills, render (concurrency 2), mux.
+- Thumbnail (user approved 13 Dec 2026): OpenAI gpt-image-2 via thumbs/oa/gen.py (ops/thumb_gen.py in repo): realistic Indian business owner with strong shocked/worried face + eye contact, phone/UI showing the pain number, ₹ amount, 3–5 word glossy 3D Hinglish text, red/yellow/white on dark (reference: Meta Ads 'LEADS GALAT SHEHAR SE?!' thumbnail). size 1536x1024 -> crop (0,80,1536,944) -> 1280x720, view it, JPEG < 2 MB. If OpenAI fails, PIL fallback. Never print the OPENAI key.
+
+## 4. Upload
+- Push mp4 + thumbnail jpg to couperai/couper-reels/long/ (GitHub Pages URL https://couperai.github.io/couper-reels/long/<file>). Video must be < 100 MB (re-encode crf 24 if needed).
+- Windsor youtube upload_video (account 189204): title ≤ 70 chars with main keyword first + emoji, description (first 2 lines = keyword-rich hook, emojis, chapters with timestamps, CTA/contacts, sources, "illustrative numbers / AI voice" note, 3 hashtags), tags (15), category 22 or 27, made_for_kids false, privacy_status private, publish_at <day>T18:00:00+05:30.
+- Then update_video_thumbnail with the jpg URL (works only if the channel is verified; if refused, tell the user once).
+- Update long_state.json (done topics, video ids) and send the user a short SendUserMessage: title, link, publish time, topic source.

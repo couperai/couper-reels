@@ -1,0 +1,20 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {ReelAuto, totalFrames, ReelProps} from './auto/ReelAuto';
+
+const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
+  {type: 'coins', dur: 75, chap: 'DENTAL CLINIC · USA', tag: 'DENTAL CLINIC · USA', icon: '🦷', big: '$4,800', sub: 'har mahine gayab', cap: 'हर महीने चार हज़ार आठ सौ डॉलर गायब... क्यों?'},
+  {type: 'call', dur: 75, chap: 'PROBLEM', name: 'Mrs. Patel', status: 'Missed call ×3', cap: 'मिसेज़ पटेल ने तीन बार फ़ोन किया... किसी ने नहीं उठाया।'},
+  {type: 'phone', dur: 90, chap: 'TURN', title: 'Mrs. Patel', msgs: [{from: 'c', t: 'Kal appointment mil sakta hai?'}, {from: 'b', t: 'Ji haan! 11 AM ya 4 PM?'}, {from: 'c', t: '4 PM please'}, {from: 'b', t: 'Booked ✅ Reminder bhej dunga'}], cap: 'पर इस बार जवाब तीन सेकंड में आया।'},
+  {type: 'steps', dur: 90, chap: 'HOW', title: 'Kaise?', items: ['Call ya WhatsApp turant uthaya', 'Hindi + English mein baat', 'Slot book, reminder set'], cap: 'कूपर एआई ने कॉल उठाई, हिंदी में बात की, और स्लॉट बुक कर दिया।'},
+  {type: 'globe', dur: 75, chap: 'RESULT', from: '🇮🇳 India', to: '🇺🇸 USA', label: '24x7 jawab', cap: 'इंडिया से बैठे-बैठे, अमेरिका के मरीज़ों को।'},
+  {type: 'stat', dur: 75, chap: 'RESULT', num: 47, suffix: '', label: 'appointments / month', sub: 'zero missed calls', cap: 'एक महीने में सैंतालीस अपॉइंटमेंट।'},
+  {type: 'compare', dur: 75, chap: 'FARAK', left: {t: 'Bina AI', items: ['Missed calls', 'Late reply']}, right: {t: 'Couper Ai', items: ['3 sec reply', '24x7 booking']}, cap: 'फ़र्क़ साफ़ है।'},
+  {type: 'cta', dur: 90, chap: 'AAPKI BAARI', kw: 'DENTIST', big: 'Aapke clinic mein bhi?', cap: 'कमेंट करो डेंटिस्ट, पूरा सेटअप डीएम करेंगे।'},
+]};
+
+export const RemotionRoot: React.FC = () => (
+  <Composition id="ReelAuto" component={ReelAuto as any} width={1080} height={1920} fps={30}
+    durationInFrames={totalFrames(demo)} defaultProps={demo}
+    calculateMetadata={({props}) => ({durationInFrames: totalFrames(props as ReelProps)})} />
+);

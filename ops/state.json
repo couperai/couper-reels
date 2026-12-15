@@ -1,0 +1,44 @@
+{
+ "next_topic": 68,
+ "next_reel": 66,
+ "schedule": {
+  "start": "2026-12-16",
+  "post_times_ist": [
+   "07:00",
+   "11:00",
+   "15:00",
+   "19:00",
+   "23:00"
+  ],
+  "run_starts_ist": [
+   "06:20",
+   "10:20",
+   "14:20",
+   "18:20",
+   "22:20"
+  ]
+ },
+ "accounts": {
+  "instagram": "17841458405434095",
+  "facebook_organic": "112922483752246",
+  "youtube": "189204"
+ },
+ "posted": [
+  {
+   "reel": 65,
+   "topic": 67,
+   "ig": "17878808055638695",
+   "fb": "112922483752246_1495593596086882",
+   "yt": "https://www.youtube.com/watch?v=SgptQ3jRMgA"
+  }
+ ],
+ "pending_post": [
+  {
+   "reel": 66,
+   "topic": 68,
+   "name": "Reel66_Dentist_USA",
+   "built": "2026-12-15",
+   "note": "pre-built; post at 07:00 slot 16 Dec after analysis"
+  }
+ ]
+}

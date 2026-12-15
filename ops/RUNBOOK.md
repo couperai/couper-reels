@@ -1,0 +1,48 @@
+# Couper Ai auto-reel runbook (5 reels/day)
+
+User's standing instruction (12 Dec 2026): every 3 hours make the next reel on the next topic from the 100-topic list and upload it to YouTube Shorts, Instagram Reels and Facebook Page Reels with cover + caption. Fully automatic, no review. Video hosting: public GitHub repo couperai/couper-reels (GitHub Pages).
+
+Updated schedule (12 Dec 2026): from 16 Dec 2026, 5 reels/day posted at 07:00, 11:00, 15:00, 19:00, 23:00 IST (run starts 06:20/10:20/14:20/18:20/22:20 IST). Growth of Instagram + YouTube is Claude's responsibility (user, 13 Dec 2026): every run must try one measurable improvement.
+
+## 0. First thing every run
+- If /home/claude/.keys.env, /home/claude/reel or /home/claude/series is missing (cloud environment replaced): restore from the couper-reels repo folder ops/ (git clone couperai/couper-reels; see ops/RESTORE.md) and ask the user once for the keys .txt if keys are missing (latest upload: /mnt/user-data/uploads/*Sarvam_key.txt). Never print keys.
+- Schedule the next run NOW with send_later at the next slot start (06:20/10:20/14:20/18:20/22:20 Asia/Kolkata), same message, so the chain never breaks.
+- Read /home/claude/auto/state.json (next_topic, next_reel, pending_post).
+- If pending_post has items (e.g. upload failed last time), post them first (step 6), then continue.
+
+## 0.5 Performance analysis (mandatory, before writing anything)
+- Windsor get_data instagram (account 17841458405434095), date_preset last_28dT (trial = last 30 days only), fields: timestamp, media_id, media_caption, media_views, media_reach, media_reel_skip_rate, media_reel_avg_watch_time, media_like_count, media_comments_count, media_shares, media_saved.
+- Windsor youtube (account 189204, last_28dT): video, views, engaged_views, average_view_percentage, likes, shares, subscribers_gained for posted Shorts ids (Shorts are the channel's main traffic source). Facebook reel views for posted ids when available.
+- Update /home/claude/auto/perf.md: one row per posted reel and a short "Lessons" list. Pick 1-2 concrete changes for THIS reel (stronger first-second visual, length, industry, CTA, cover text, post time), write them under the reel number, and mention them in the final message.
+- Baseline lessons (13 Dec 2026, 48 IG reels): best = school reels of 23 Nov (fee reminder 2,955 views, skip 30%); worst = December reels (80–190 views, skip 51–72%). Rules: frame 1 shows industry + a pain number/money in big text (no slow intro or dialogue opener); forwardable takeaway at the end; searchable first caption line; 35–45 s; schools/restaurants/hotels pull best.
+
+## 1. Topic
+- Topic list: memory file /areas/reel-topics-india.md (numbers 1-100). Use state.next_topic. After 100, tell the user and stop.
+
+## 2. Script = spec JSON (/home/claude/series/specs/r<reel>.json, model: specs/r66.json)  — RULES (all mandatory)
+- Open-loop: every line answers the previous line's question and opens a new one. No safe/flat line.
+- Buyer-as-hero ("sell without selling"): the customer is the hero with a deadline/fear; the business + Couper Ai appear only as the guide.
+- 7–9 scenes, total 35–45 s. Scene 0 = hook: big pain number/money + industry tag + icon visible in FRAME 1 (type coins or hook). Then problem (call/stat), turn (phone chat), how (steps), result (globe/stat), farak (compare), CTA (cta with comment KEYWORD).
+- Scene types available in ReelAuto.tsx: hook, coins (3D), call, phone (WhatsApp chat), stat (counter), steps, compare, globe (3D), cta. Mix: at least 2 three.js scenes (coins/globe) per reel.
+- "cap" = exactly what the voice says, Hindi in Devanagari, numbers as words, say "कूपर एआई" for AI. On-screen texts in Roman Hinglish/English; ₹ for India, $ for US.
+- Illustrative names/numbers only; never fake claims about Couper Ai beyond: WhatsApp bot, AI voice agent/receptionist, CRM follow-ups, reminders, auto-updates, quotations from rate list.
+- "caption": searchable first line (industry + pain) + 2 lines story + "👇 Comment KEYWORD — poora setup DM karenge" + 8–10 hashtags incl #CouperAi.
+
+## 3+4. Voice + video (one command)
+- cd /home/claude/series; set -a; . /home/claude/.keys.env; set +a; python3 build.py specs/r<reel>.json Reel<reel>_<Slug>
+  (one Gemini Puck take with key rotation, Sarvam fallback; cut by STT last-word alignment; whoosh + bed; Remotion ReelAuto render; mux; cover at 1.2 s; caption file) -> /home/claude/out/auto/
+- VERIFY before posting: python3 -c "import voice; [print(i,' '.join(x['word'] for x in voice.stt(f'v_<NAME>/p{i}.wav'))) for i in range(N)]" — each piece must hold exactly its scene's line; if not, fix by editing the cut (delete v_<NAME>/pieces.json, adjust, rerun; the take is cached in full.wav). Look at 4–5 stills (ffmpeg -ss) for overlaps.
+
+## 5. Host
+- Copy mp4 + cover jpg (from /home/claude/out/auto) into the couper-reels clone (/home/claude/couper-reels/reels/), git add/commit/push to main.
+- Public URLs: https://couperai.github.io/couper-reels/reels/<file> (wait until curl -I returns 200, up to ~3 min).
+
+## 6. Post (Windsor.ai execute_action)
+- instagram create_video_post: video_url, caption, cover_url (jpg URL), share_to_feed true, is_ai_generated true.
+- facebook_organic create_reel: video_url, description = caption.
+- youtube upload_video (Windsor trial may allow only 1 YouTube upload per day; on Mon/Wed/Fri the long video gets that slot, so post the Short to YouTube only on other days, choosing the day's strongest reel; if refused for a limit, skip YouTube without retrying): video_url, title (<=100 chars, ends with #Shorts), description = caption, tags, made_for_kids false, privacy_status public, category_id 22.
+- On any failure: keep the reel in state.pending_post and retry next run. Never post the same reel twice (check state.posted).
+
+## 7. Finish
+- Update state.json (next_topic+1, next_reel+1, posted += {...ids/urls}).
+- Send the user a short SendUserMessage: reel no, topic, links/ids, any failure.

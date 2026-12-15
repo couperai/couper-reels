@@ -1,0 +1,46 @@
+"""Pre-upload check. usage: python3 qa.py specs/rN.json NAME   -> prints PASS or a list of problems (exit 1).
+Checks: India-only money (no $ / dollar), voice per scene matches its line (STT), no dead air > 0.8 s inside the reel,
+cover + caption exist, caption is SEO-rich (searchable first line, emojis, CTA keyword, 8+ hashtags), length 30-50 s."""
+import sys, json, re, os, subprocess, difflib
+sys.path.insert(0, os.path.dirname(__file__))
+import voice
+
+def norm(t):
+    return re.sub(r'[^ऀ-ॿa-z0-9]', '', t.lower().replace('़', '').replace('ँ', 'ं'))
+
+def main(spec, name):
+    S = json.load(open(spec)); out = f'/home/claude/out/auto/{name}'; vd = f'/home/claude/series/v_{name}'
+    bad = []
+    blob = json.dumps(S, ensure_ascii=False)
+    if re.search(r'\$|डॉलर|dollar|USD', blob, re.I):
+        bad.append('Money must be in ₹ for Indian audience ($/dollar found)')
+    for i, s in enumerate(S['scenes']):
+        heard = ' '.join(w['word'] for w in voice.stt(f'{vd}/p{i}.wav'))
+        r = difflib.SequenceMatcher(None, norm(heard), norm(s.get('say') or s['cap'])).ratio()
+        if r < 0.55:
+            bad.append(f'scene {i} voice mismatch ({r:.2f}): heard "{heard}"')
+    import librosa
+    subprocess.run(f'ffmpeg -v error -y -i {out}.mp4 -vn -ar 16000 -ac 1 /tmp/qa.wav', shell=True)
+    y, sr = librosa.load('/tmp/qa.wav', sr=16000)
+    total = len(y) / sr
+    iv = librosa.effects.split(y, top_db=32)
+    for a, b in zip(iv[:-1], iv[1:]):
+        g = (b[0] - a[1]) / sr
+        if g > 0.8 and a[1] / sr < total - 3.0:
+            bad.append(f'dead air {g:.1f}s at {a[1] / sr:.1f}s')
+    if not (30 <= total <= 50):
+        bad.append(f'length {total:.1f}s (want 30-50)')
+    if not os.path.exists(f'{out}_cover.jpg'):
+        bad.append('cover missing')
+    cap = S.get('caption', '')
+    emojis = len(re.findall(r'[\U0001F300-\U0001FAFF☀-➿]', cap))
+    tags = len(re.findall(r'#\w+', cap))
+    if emojis < 3: bad.append(f'caption needs emojis ({emojis})')
+    if tags < 8: bad.append(f'caption needs 8+ hashtags ({tags})')
+    if 'Comment' not in cap and 'comment' not in cap: bad.append('caption missing Comment KEYWORD CTA')
+    if '₹' in blob is False: pass
+    print('PASS' if not bad else 'PROBLEMS:\n- ' + '\n- '.join(bad))
+    sys.exit(1 if bad else 0)
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

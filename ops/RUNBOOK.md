@@ -24,14 +24,16 @@ Updated schedule (12 Dec 2026): from 16 Dec 2026, 5 reels/day posted at 07:00, 1
 - Buyer-as-hero ("sell without selling"): the customer is the hero with a deadline/fear; the business + Couper Ai appear only as the guide.
 - 7–9 scenes, total 35–45 s. Scene 0 = hook: big pain number/money + industry tag + icon visible in FRAME 1 (type coins or hook). Then problem (call/stat), turn (phone chat), how (steps), result (globe/stat), farak (compare), CTA (cta with comment KEYWORD).
 - Scene types available in ReelAuto.tsx: hook, coins (3D), call, phone (WhatsApp chat), stat (counter), steps, compare, globe (3D), cta. Mix: at least 2 three.js scenes (coins/globe) per reel.
+- INDIA ONLY (user, 15 Dec 2026): the page serves Indian businesses — money always in ₹ (rupaye), Indian cities/names, never $ or 'dollar', even for NRI topics (frame them for the Indian owner).
 - "cap" = exactly what the voice says, Hindi in Devanagari, numbers as words, say "कूपर एआई" for AI. On-screen texts in Roman Hinglish/English; ₹ for India, $ for US.
 - Illustrative names/numbers only; never fake claims about Couper Ai beyond: WhatsApp bot, AI voice agent/receptionist, CRM follow-ups, reminders, auto-updates, quotations from rate list.
-- "caption": searchable first line (industry + pain) + 2 lines story + "👇 Comment KEYWORD — poora setup DM karenge" + 8–10 hashtags incl #CouperAi.
+- "caption" (SEO-rich, user 15 Dec): searchable first line with industry + pain + main keyword (e.g. 'Dental clinic missed calls | AI receptionist Hindi'), emojis throughout (industry + pain) + 2 lines story + "👇 Comment KEYWORD — poora setup DM karenge" + 8–10 hashtags incl #CouperAi.
 
 ## 3+4. Voice + video (one command)
 - cd /home/claude/series; set -a; . /home/claude/.keys.env; set +a; python3 build.py specs/r<reel>.json Reel<reel>_<Slug>
   (one Gemini Puck take with key rotation, Sarvam fallback; cut by STT last-word alignment; whoosh + bed; Remotion ReelAuto render; mux; cover at 1.2 s; caption file) -> /home/claude/out/auto/
-- VERIFY before posting: python3 -c "import voice; [print(i,' '.join(x['word'] for x in voice.stt(f'v_<NAME>/p{i}.wav'))) for i in range(N)]" — each piece must hold exactly its scene's line; if not, fix by editing the cut (delete v_<NAME>/pieces.json, adjust, rerun; the take is cached in full.wav). Look at 4–5 stills (ffmpeg -ss) for overlaps.
+- MANDATORY QA before posting (user, 15 Dec 2026): python3 qa.py specs/r<reel>.json <NAME> must print PASS (₹ only, voice per scene matches, no dead air > 0.8 s, 30–50 s, cover exists, caption with emojis + 8 hashtags + Comment CTA). Never post on FAIL: fix and rebuild. Every reel and long video MUST get its cover/thumbnail set (IG cover_url, YouTube update_video_thumbnail).
+- Also VERIFY: python3 -c "import voice; [print(i,' '.join(x['word'] for x in voice.stt(f'v_<NAME>/p{i}.wav'))) for i in range(N)]" — each piece must hold exactly its scene's line; if not, fix by editing the cut (delete v_<NAME>/pieces.json, adjust, rerun; the take is cached in full.wav). Look at 4–5 stills (ffmpeg -ss) for overlaps.
 
 ## 5. Host
 - Copy mp4 + cover jpg (from /home/claude/out/auto) into the couper-reels clone (/home/claude/couper-reels/reels/), git add/commit/push to main.

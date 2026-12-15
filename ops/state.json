@@ -36,9 +36,10 @@
   {
    "reel": 66,
    "topic": 68,
-   "name": "Reel66_Dentist_USA",
+   "name": "Reel66_Dentist_India",
    "built": "2026-12-15",
-   "note": "pre-built; post at 07:00 slot 16 Dec after analysis"
+   "qa": "PASS",
+   "note": "pre-built (India/\u20b9 version); post at 07:00 slot 16 Dec after analysis"
   }
  ]
 }

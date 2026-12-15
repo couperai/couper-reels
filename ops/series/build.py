@@ -9,7 +9,7 @@ import voice
 
 REEL = '/home/claude/reel'; OUT = '/home/claude/out/auto'
 B = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'
-FPS = 30; LEAD = 0.12; TAIL = 0.25
+FPS = 30; LEAD = 0.06; TAIL = 0.14
 
 def sh(c, check=True):
     r = subprocess.run(c, shell=True, capture_output=True, text=True)
@@ -31,13 +31,13 @@ def main(spec_path, name):
     t = 0.0; inputs = []; filt = []; scenes = []
     for i, s in enumerate(S['scenes']):
         d = pieces[i]['dur']
-        frames = max(int(math.ceil((LEAD + d + TAIL) * FPS)), int((4.0 if s.get('type') == 'cta' else 2.6) * FPS))
+        frames = max(int(math.ceil((LEAD + d + TAIL) * FPS)), int((3.6 if s.get('type') == 'cta' else 2.0) * FPS))
         s2 = {k: v for k, v in s.items() if k != 'say'}; s2['dur'] = frames; scenes.append(s2)
-        inputs.append(f'-i {vd}/p{i}.wav'); filt.append(f'[{i}]adelay={int((t + LEAD) * 1000)}:all=1,volume=1.6[v{i}]')
+        inputs.append(f'-i {vd}/p{i}.wav'); filt.append(f'[{len(inputs) - 1}]adelay={int((t + LEAD) * 1000)}:all=1,volume=1.6[v{i}]')
         inputs.append(f'-i {vd}/whoosh.wav'); filt.append(f'[{len(inputs) - 1}]adelay={int(max(0, t - 0.1) * 1000)}:all=1[w{i}]')
         t += frames / FPS
     n = len(inputs); inputs.append(f'-i {vd}/bed.wav')
-    filt.append(f'[{n}]atrim=0:{t:.2f},volume=0.10,afade=t=out:st={t - 1.5:.2f}:d=1.5[bed]')
+    filt.append(f'[{n}]atrim=0:{t:.2f},volume=0.16,afade=t=out:st={t - 1.5:.2f}:d=1.5[bed]')
     mixin = ''.join(f'[v{i}][w{i}]' for i in range(len(S['scenes']))) + '[bed]'
     filt.append(f'{mixin}amix=inputs={len(S["scenes"]) * 2 + 1}:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5[out]')
     sh(f'ffmpeg -y {" ".join(inputs)} -filter_complex "{";".join(filt)}" -map "[out]" -t {t:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')

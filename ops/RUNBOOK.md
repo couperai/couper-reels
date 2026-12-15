@@ -2,11 +2,11 @@
 
 User's standing instruction (12 Dec 2026): every 3 hours make the next reel on the next topic from the 100-topic list and upload it to YouTube Shorts, Instagram Reels and Facebook Page Reels with cover + caption. Fully automatic, no review. Video hosting: public GitHub repo couperai/couper-reels (GitHub Pages).
 
-Updated schedule (12 Dec 2026): from 16 Dec 2026, 5 reels/day posted at 07:00, 11:00, 15:00, 19:00, 23:00 IST (run starts 06:20/10:20/14:20/18:20/22:20 IST). Growth of Instagram + YouTube is Claude's responsibility (user, 13 Dec 2026): every run must try one measurable improvement.
+SLOTS (user, 15 Dec 2026 — these SUPERSEDE the times written in the scheduled message): 5 reels/day at different Indian times to reach different groups, never all at once. Chosen from our IG data (best: lunch 12–1 PM and 3–4 PM; mornings OK; 6 PM weakest): post at 07:30 (owners before opening, school/clinic), 12:30 (lunch scroll, shopkeepers), 15:30 (afternoon lull, restaurant/hotel owners), 20:30 (evening prime), 22:00 (owners after closing). Run starts 06:50 / 11:50 / 14:50 / 19:50 / 21:20 IST; if the reel is ready early, wait (sleep) until the post time, then post. Every Sunday compare views by slot in perf.md and move the weakest slot by ±1 h (tell the user). Growth of Instagram + YouTube is Claude's responsibility (user, 13 Dec 2026): every run must try one measurable improvement.
 
 ## 0. First thing every run
 - If /home/claude/.keys.env, /home/claude/reel or /home/claude/series is missing (cloud environment replaced): restore from the couper-reels repo folder ops/ (git clone couperai/couper-reels; see ops/RESTORE.md) and ask the user once for the keys .txt if keys are missing (latest upload: /mnt/user-data/uploads/*Sarvam_key.txt). Never print keys.
-- Schedule the next run NOW with send_later at the next slot start (06:20/10:20/14:20/18:20/22:20 Asia/Kolkata), same message, so the chain never breaks.
+- Schedule the next run NOW with send_later at the next run start (06:50/11:50/14:50/19:50/21:20 Asia/Kolkata), same message, so the chain never breaks.
 - Read /home/claude/auto/state.json (next_topic, next_reel, pending_post).
 - If pending_post has items (e.g. upload failed last time), post them first (step 6), then continue.
 

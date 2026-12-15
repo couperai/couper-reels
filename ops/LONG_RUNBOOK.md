@@ -21,7 +21,8 @@ User's standing instruction (12 Dec 2026, 21:22 IST): from Monday 14 Dec 2026, a
 - Hook in first 10 s answering "why watch" with a number/pain; open-loop rule (every line answers one, opens one); buyer/customer-as-hero examples; practical step-by-step value (people must be able to act on it); honest limits; Couper Ai only as guide + CTA (comment keyword, +91 82184 77767).
 - Numbers illustrative and labelled; facts from research cited in description.
 
-## 3. Production (reuse long pipeline)
+## 3. Production
+- NOTE (15 Dec 2026): the old long pipeline (src/long/LongAS.tsx, long_cut2.py) was lost in an environment reset. Build the long video with /home/claude/series/build.py logic and a 1920x1080 landscape variant of ReelAuto (add a LongAuto composition: same scene types laid out for 16:9, chapters as header, karaoke captions). Save it into couper-reels/ops/ when made. (reuse long pipeline)
 - gem_voice.py per part → STT → auto_cut.py/long_cut2.py + check.py → timeline.py → mix.py → concat mix.
 - Visuals: 1920x1080 Remotion comp modelled on src/long/LongAS.tsx (Anton/Poppins fonts, cards, UI mockups) + some three.js scenes (Reel64 Globe/Clock3D etc.) and Gemini/Pollinations background images when available. Check stills, render (concurrency 2), mux.
 - Thumbnail (user approved 13 Dec 2026): OpenAI gpt-image-2 via thumbs/oa/gen.py (ops/thumb_gen.py in repo): realistic Indian business owner with strong shocked/worried face + eye contact, phone/UI showing the pain number, ₹ amount, 3–5 word glossy 3D Hinglish text, red/yellow/white on dark (reference: Meta Ads 'LEADS GALAT SHEHAR SE?!' thumbnail). size 1536x1024 -> crop (0,80,1536,944) -> 1280x720, view it, JPEG < 2 MB. If OpenAI fails, PIL fallback. Never print the OPENAI key.

@@ -284,12 +284,12 @@ const StoryHeadline: React.FC<{text: string; dur: number; accent: string; tag?: 
   const words = text.split(/\s+/).filter(Boolean);
   const per = (dur * 0.93) / Math.max(1, words.length);
   const cur = Math.min(words.length - 1, Math.floor(f / per));
-  const W = 5; const start = Math.floor(cur / W) * W;
+  const W = 4; const start = Math.floor(cur / W) * W;
   const win = words.slice(start, start + W);
   return (
     <div style={{position: 'absolute', top: 290, left: 56, right: 56, fontFamily: F}}>
       <div style={{display: 'inline-block', background: accent, color: '#fff', fontWeight: 700, fontSize: 30, padding: '4px 16px', borderRadius: 8}}>{tag || 'कहानी'}</div>
-      <div style={{fontSize: 92, fontWeight: 700, lineHeight: 1.15, marginTop: 10, minHeight: 220}}>
+      <div style={{fontSize: 86, fontWeight: 700, lineHeight: 1.15, marginTop: 10, minHeight: 200}}>
         {win.map((w, i) => { const k = start + i; return <span key={k} style={{color: k === cur ? accent : k < cur ? INK : 'rgba(22,18,14,0.25)'}}>{w} </span>; })}
       </div>
     </div>
@@ -325,7 +325,7 @@ export const ReelAuto: React.FC<ReelProps> = (p) => {
           <Sequence key={i} from={from} durationInFrames={s.dur}>
             {p.story ? (
               <>
-                <div style={{position: 'absolute', inset: 0, transform: 'translateY(250px) scale(0.8)', transformOrigin: 'top center'}}><Punch dark={false}><SceneBody s={s} accent={accent} /></Punch></div>
+                <div style={{position: 'absolute', inset: 0, transform: 'translateY(330px) scale(0.76)', transformOrigin: 'top center'}}><Punch dark={false}><SceneBody s={s} accent={accent} /></Punch></div>
                 {(s.person ?? ['call', 'phone', 'coins', 'hook', 'stat'].includes(s.type)) && s.type !== 'cta' && <Person right={i % 2 === 1} />}
                 <StoryHeader s={s} idx={i} total={p.scenes.length} accent={accent} />
                 <StoryHeadline text={s.cap} dur={s.dur} accent={accent} tag={s.type === 'cta' ? 'आपकी बारी' : s.type === 'steps' || s.type === 'phone' && i > 2 ? 'Couper Ai' : 'कहानी'} />

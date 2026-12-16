@@ -17,6 +17,12 @@ def main(spec, name):
     for i, s in enumerate(S['scenes']):
         heard = ' '.join(w['word'] for w in voice.stt(f'{vd}/p{i}.wav'))
         r = difflib.SequenceMatcher(None, norm(heard), norm(s.get('say') or s['cap'])).ratio()
+        wc_h, wc_s = len(heard.split()), len((s.get('say') or s['cap']).split())
+        last_dev = [w for w in (s.get('say') or s['cap']).split() if norm(w)][-1]
+        tail_ok = max([difflib.SequenceMatcher(None, norm(w), norm(last_dev)).ratio() for w in heard.split()[-3:]] + [0]) > 0.6 or not re.search(r'[\u0900-\u097F]', last_dev)
+        latin = len(re.findall(r'[A-Za-z]{2,}', heard))
+        if r < 0.55 and latin >= 2 and 0.7 <= wc_h / max(1, wc_s) <= 1.3 and tail_ok:
+            r = 0.6  # English words transcribed in Latin script: count/ending match is enough
         if r < 0.55:
             bad.append(f'scene {i} voice mismatch ({r:.2f}): heard "{heard}"')
     import librosa

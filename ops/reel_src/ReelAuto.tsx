@@ -19,7 +19,7 @@ export type Scene = {
   from?: string; to?: string;
   kw?: string;
 };
-export type ReelProps = {audio?: string; accent?: string; handle?: string; scenes: Scene[]};
+export type ReelProps = {audio?: string; accent?: string; handle?: string; dark?: boolean; scenes: Scene[]};
 
 export const totalFrames = (p: ReelProps) => p.scenes.reduce((a, s) => a + s.dur, 0);
 
@@ -28,7 +28,11 @@ const F = 'Poppins, sans-serif', A = 'Anton, Poppins, sans-serif';
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 const pop = (f: number, fps: number, d = 0) => spring({frame: f - d, fps, config: {damping: 13, stiffness: 160}});
 
-export const Paper: React.FC = () => (
+export const Paper: React.FC<{dark?: boolean; accent?: string}> = ({dark, accent = '#F26B1D'}) => dark ? (
+  <AbsoluteFill style={{background: `radial-gradient(circle at 50% 38%, ${accent}33 0%, #0B0F14 55%, #05070A 100%)`, backgroundImage: undefined}}>
+    <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,0.05) 2px,transparent 2px)', backgroundSize: '54px 54px'}} />
+  </AbsoluteFill>
+) : (
   <AbsoluteFill style={{background: PAPER, backgroundImage: `linear-gradient(${GRID} 2px,transparent 2px),linear-gradient(90deg,${GRID} 2px,transparent 2px)`, backgroundSize: '54px 54px'}} />
 );
 
@@ -54,10 +58,10 @@ const Header: React.FC<{chap?: string; idx: number; total: number; accent: strin
   <div style={{position: 'absolute', top: 70, left: 60, right: 60, fontFamily: F}}>
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
       <div style={{background: INK, color: '#fff', fontWeight: 700, fontSize: 30, padding: '8px 20px', borderRadius: 40}}>{chap || ' '}</div>
-      <div style={{fontWeight: 700, fontSize: 28, color: INK, opacity: 0.7}}>{handle}</div>
+      <div style={{fontWeight: 700, fontSize: 28, opacity: 0.7}}>{handle}</div>
     </div>
     <div style={{display: 'flex', gap: 8, marginTop: 18}}>
-      {Array.from({length: total}).map((_, i) => <div key={i} style={{flex: 1, height: 8, borderRadius: 4, background: i <= idx ? accent : 'rgba(22,18,14,0.15)'}} />)}
+      {Array.from({length: total}).map((_, i) => <div key={i} style={{flex: 1, height: 8, borderRadius: 4, background: i <= idx ? accent : 'rgba(128,128,128,0.35)'}} />)}
     </div>
   </div>
 );
@@ -115,13 +119,13 @@ const Globe3D: React.FC<{accent: string}> = ({accent}) => {
 
 // ---------- scene renderers ----------
 const Card: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
-  <div style={{background: '#fff', borderRadius: 32, boxShadow: '0 18px 40px rgba(0,0,0,0.15)', border: `4px solid ${INK}`, ...style}}>{children}</div>
+  <div style={{background: '#fff', color: INK, borderRadius: 32, boxShadow: '0 18px 40px rgba(0,0,0,0.25)', border: `4px solid ${INK}`, ...style}}>{children}</div>
 );
 
 export const SceneBody: React.FC<{s: Scene; accent: string}> = ({s, accent}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const center: React.CSSProperties = {position: 'absolute', left: 60, right: 60, top: 260, bottom: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: F, color: INK};
+  const center: React.CSSProperties = {position: 'absolute', left: 60, right: 60, top: 260, bottom: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: F, color: 'inherit'};
   switch (s.type) {
     case 'hook':
     case 'coins': {
@@ -150,7 +154,7 @@ export const SceneBody: React.FC<{s: Scene; accent: string}> = ({s, accent}) => 
                 {msgs.map((m, i) => {
                   const k = pop(f, fps, 8 + i * step);
                   return (
-                    <div key={i} style={{alignSelf: m.from === 'b' ? 'flex-end' : 'flex-start', maxWidth: '82%', background: m.from === 'b' ? '#DCF8C6' : '#fff', borderRadius: 20, padding: '14px 18px', fontSize: 30, fontWeight: 500, transform: `scale(${k})`, transformOrigin: m.from === 'b' ? 'right' : 'left', opacity: k}}>
+                    <div key={i} style={{alignSelf: m.from === 'b' ? 'flex-end' : 'flex-start', maxWidth: '82%', background: m.from === 'b' ? '#DCF8C6' : '#fff', borderRadius: 20, padding: '14px 18px', fontSize: 30, fontWeight: 500, color: '#111', transform: `scale(${k})`, transformOrigin: m.from === 'b' ? 'right' : 'left', opacity: k}}>
                       {m.from === 'b' && <div style={{fontSize: 20, fontWeight: 700, color: '#128C7E'}}>Couper Ai 🤖</div>}{m.t}
                     </div>
                   );
@@ -246,17 +250,29 @@ export const SceneBody: React.FC<{s: Scene; accent: string}> = ({s, accent}) => 
   return null;
 };
 
+const Punch: React.FC<{dark: boolean; children: React.ReactNode}> = ({dark, children}) => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, 8], [1.12, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) + f * 0.0006;
+  const flash = interpolate(f, [0, 5], [0.5, 0], {extrapolateRight: 'clamp'});
+  return (
+    <AbsoluteFill style={{transform: `scale(${z})`, color: dark ? '#fff' : INK}} className={dark ? 'dark' : ''}>
+      {children}
+      <AbsoluteFill style={{background: '#fff', opacity: flash, pointerEvents: 'none'}} />
+    </AbsoluteFill>
+  );
+};
+
 export const ReelAuto: React.FC<ReelProps> = (p) => {
   const accent = p.accent || '#F26B1D';
   let from = 0;
   return (
     <AbsoluteFill>
-      <Paper />
+      <Paper dark={p.dark} accent={accent} />
       {p.scenes.map((s, i) => {
         const el = (
           <Sequence key={i} from={from} durationInFrames={s.dur}>
-            <SceneBody s={s} accent={accent} />
-            <Header chap={s.chap} idx={i} total={p.scenes.length} accent={accent} handle={p.handle || 'Couper Ai'} />
+            <Punch dark={!!p.dark}><SceneBody s={s} accent={accent} /></Punch>
+            <div style={{color: p.dark ? '#fff' : INK}}><Header chap={s.chap} idx={i} total={p.scenes.length} accent={accent} handle={p.handle || 'Couper Ai'} /></div>
             <Caption text={s.cap} dur={s.dur} accent={accent} />
           </Sequence>
         );

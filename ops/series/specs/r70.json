@@ -1,0 +1,113 @@
+{
+ "accent": "#F26B1D",
+ "caption": "Hospital me Telugu bolne wala patient, receptionist sirf Hindi = ₹2.4 lakh ki surgery dusre hospital 🏥📞 | Multilingual AI receptionist\n\nHyderabad ke ek hospital me raat 9 baje ek beti ne Telugu me call kiya: \"Papa ke ghutne ki surgery ka kharcha kitna hai?\" 😟\nReceptionist ko Telugu nahi aati thi… call 40 second me kat gayi. Phir agli baar wahi call booking me kaise badli? 👀\n(Hint: India me har 3 me se 1 patient apni maatrubhasha me baat karna chahta hai 🗣️)\n\n✅ 3 badlaav:\n1️⃣ Couper Ai patient ki bhasha pehchanti hai: Hindi, English, Telugu, Tamil\n2️⃣ Usi bhasha me jawab, kharcha range aur OPD timing\n3️⃣ Appointment book + reception ko Hindi/English summary\n\n👇 Hospital / clinic owner ho? Comment karo \"BHASHA\" + aapka shehar. 60 sec ka demo video DM karenge.\n🔁 Kisi doctor / hospital owner ko bhejiye.\n➕ Follow kijiye, taaki DM \"Requests\" me na atke.\n\n#hospital #clinic #hyderabad #multilingual #aireceptionist #healthcareindia #telugu #tamil #CouperAi #doctorsofinstagram #reelsindia",
+ "scenes": [
+  {
+   "type": "coins",
+   "chap": "हीरो",
+   "pill": "Hyderabad · Hospital",
+   "tag": "HOSPITAL · HYDERABAD",
+   "icon": "🏥",
+   "big": "₹2.4 LAKH",
+   "sub": "ek call, galat bhasha",
+   "cap": "दो लाख चालीस हज़ार रुपये की सर्जरी... सिर्फ़ भाषा की वजह से दूसरे अस्पताल चली गई। कैसे?"
+  },
+  {
+   "type": "call",
+   "chap": "ख़ामोशी",
+   "pill": "9:05 PM",
+   "name": "Lakshmi · Telugu",
+   "status": "Call kati 0:40",
+   "cap": "रात नौ बजे लक्ष्मी ने तेलुगु में कॉल किया। रिसेप्शनिस्ट को तेलुगु नहीं आती थी... चालीस सेकंड में कॉल कट गई।"
+  },
+  {
+   "type": "stat",
+   "chap": "सच",
+   "pill": "India",
+   "num": 33,
+   "label": "patient apni bhasha chahte hain",
+   "sub": "Hindi nahi, maatrubhasha",
+   "cap": "भारत में हर तीन में से एक मरीज़ अपनी मातृभाषा में बात करना चाहता है। तो अगली बार क्या बदला?",
+   "suffix": "%"
+  },
+  {
+   "type": "phone",
+   "chap": "दूसरा मौक़ा",
+   "pill": "Telugu",
+   "title": "Lakshmi",
+   "time": "9:07 PM",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Knee surgery kharcha? (Telugu)"
+    },
+    {
+     "from": "b",
+     "t": "Telugu mein jawab ✅ Range + OPD timing"
+    },
+    {
+     "from": "b",
+     "t": "Kal 11 AM Dr. Reddy?"
+    },
+    {
+     "from": "c",
+     "t": "Haan, book karo 🙏"
+    }
+   ],
+   "cap": "इस बार कॉल उठी, और जवाब तेलुगु में मिला। कल सुबह ग्यारह बजे का अपॉइंटमेंट बुक।"
+  },
+  {
+   "type": "steps",
+   "chap": "गाइड",
+   "pill": "Couper Ai",
+   "title": "Kaise hua?",
+   "items": [
+    "Bhasha pehchani",
+    "Usi bhasha mein jawab",
+    "Booking + reception ko summary"
+   ],
+   "cap": "कूपर एआई ने भाषा पहचानी, उसी भाषा में बात की, और रिसेप्शन को हिंदी में समरी भेजी। पर अस्पताल को क्या मिला?"
+  },
+  {
+   "type": "compare",
+   "chap": "फ़र्क़",
+   "pill": "4 bhashayein",
+   "left": {
+    "t": "Pehle",
+    "items": [
+     "Sirf Hindi",
+     "Call kati",
+     "Patient gaya"
+    ]
+   },
+   "right": {
+    "t": "Couper Ai",
+    "items": [
+     "Hindi, English",
+     "Telugu, Tamil",
+     "Booking pakki"
+    ]
+   },
+   "cap": "हिंदी, इंग्लिश, तेलुगु, तमिल... अब हर मरीज़ अपनी भाषा में बात करता है।"
+  },
+  {
+   "type": "stat",
+   "chap": "नतीजा",
+   "pill": "Surgery",
+   "num": 240000,
+   "prefix": "₹",
+   "label": "ki surgery isi hospital mein",
+   "sub": "bharosa bhasha se banta hai",
+   "cap": "लक्ष्मी के पापा की सर्जरी उसी अस्पताल में हुई। आपके यहाँ कितने कॉल भाषा की वजह से कटते हैं?"
+  },
+  {
+   "type": "cta",
+   "chap": "आपकी बारी",
+   "pill": "Comment",
+   "kw": "BHASHA",
+   "big": "Hospital / clinic owner ho?",
+   "sub": "Comment BHASHA + shehar — demo video DM 📩",
+   "cap": "हॉस्पिटल या क्लिनिक चलाते हो, तो कमेंट करो भाषा, और अपना शहर लिखो।"
+  }
+ ]
+}

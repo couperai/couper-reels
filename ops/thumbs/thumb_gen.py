@@ -13,4 +13,4 @@ for v in range(nv):
     try: r=json.load(urllib.request.urlopen(req,timeout=300))
     except urllib.error.HTTPError as e: print('ERR',e.code,e.read().decode()[:200]); continue
     p=f'out/{name}_{v}.png'; open(p,'wb').write(base64.b64decode(r['data'][0]['b64_json']))
-    Image.open(p).convert('RGB').crop((0,80,1536,944)).resize((1280,720),Image.LANCZOS).save(p.replace('.png','.jpg'),quality=90); print('ok',p.replace('.png','.jpg'))
+    Image.open(p).convert('RGB').crop((0,10,1536,874)).resize((1280,720),Image.LANCZOS).save(p.replace('.png','.jpg'),quality=90); print('ok',p.replace('.png','.jpg'))

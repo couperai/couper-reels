@@ -1,6 +1,6 @@
 {
- "next_topic": 72,
- "next_reel": 70,
+ "next_topic": 73,
+ "next_reel": 71,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -71,5 +71,14 @@
    "template": "story v3"
   }
  ],
- "pending_post": []
+ "pending_post": [
+  {
+   "reel": 70,
+   "topic": 72,
+   "name": "Reel70_Hospital_Bhasha",
+   "built": "2026-12-16",
+   "qa": "PASS",
+   "note": "missed 22:00 slot on 16 Dec (run interrupted); post at 07:30 slot 17 Dec after analysis, caption in series/specs/r70.json"
+  }
+ ]
 }

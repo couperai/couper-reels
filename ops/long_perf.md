@@ -3,3 +3,8 @@ Baseline 13 Dec 2026 (28d): long videos rEKni-VUmGE 5 views, C0Ylnh68Lc4 0, 1n18
 Traffic: SHORTS 2195 views, YT_SEARCH 128, channel 16, subscriber 12.
 Thumbnails of the 3 long videos replaced 13 Dec with OpenAI versions.
 Lessons: exact-match Hinglish search titles; 2–3 Shorts cut from each long video pointing to it; schools/restaurants/hotels topics; 4–6 min, answer in first 20 s; thumbnail = shocked Indian face + ₹ number + 3–5 words.
+
+## 16 Dec 2026 analytics (28d)
+rEKni-VUmGE (WhatsApp agent): 5 -> 22 views after OpenAI thumbnail swap (13 Dec), avg view 44% (86 s). C0Ylnh68Lc4 voice agent: 1 view. 1n18B48oAFs AI search: 4 views, 17%. YT_SEARCH terms are unrelated noise (no ranking yet).
+Changes for long 4: proven topic (schools = best Short, 1356 views), exact-search title "School Fees Time Par Kaise Aaye? WhatsApp Fee Reminder Automation (Hindi)", answer promised in first 15 s, chapters, FAQ section, OpenAI thumbnail (worried principal + ₹18 LAKH FEES ATKI?).
+Note: length 3:08 (target 4–6 min) — next time write 7 parts.

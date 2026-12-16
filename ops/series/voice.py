@@ -52,7 +52,7 @@ def dur(p):
     return float(sh(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{p}"').stdout.strip())
 
 def silences(p):
-    out = sh(f'ffmpeg -i "{p}" -af silencedetect=noise=-38dB:d=0.22 -f null - 2>&1').stdout + sh(f'ffmpeg -i "{p}" -af silencedetect=noise=-38dB:d=0.22 -f null -').stderr
+    out = sh(f'ffmpeg -i "{p}" -af silencedetect=noise=-38dB:d=0.22 -f null -').stderr
     st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', out)]
     en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', out)]
     return [((a + b) / 2, b - a) for a, b in zip(st, en)]
@@ -78,6 +78,23 @@ def main(spec, outd):
             sh(f'ffmpeg -y -f s16le -ar 24000 -ac 1 -i {outd}/raw.pcm -af "atempo=1.08" {outd}/full.wav')
         total = dur(f'{outd}/full.wav')
         sil = silences(f'{outd}/full.wav')
+        # cut points, method A (preferred): Gemini puts ~1 s pauses between paragraphs (scenes).
+        # pick n-1 long pauses (>=0.75 s) in order, closest to the expected char-proportion positions (DP).
+        lens = [len(t.replace(' ', '')) for t in texts]
+        exp = [sum(lens[:i + 1]) / sum(lens) * total for i in range(len(texts) - 1)]
+        longp = [m for m, d in sil if d >= 0.75]
+        cutsA = None
+        if len(longp) >= len(exp):
+            import functools
+            @functools.lru_cache(None)
+            def best(i, j):  # assign exp[i:] using longp[j:]
+                if i == len(exp): return (0.0, ())
+                if len(longp) - j < len(exp) - i: return (1e9, ())
+                c1, r1 = best(i + 1, j + 1); c1 += abs(longp[j] - exp[i])
+                c2, r2 = best(i, j + 1)
+                return (c1, (longp[j],) + r1) if c1 <= c2 else (c2, r2)
+            cost, picks = best(0, 0)
+            if cost / len(exp) < 2.5: cutsA = list(picks)
         # cut points: find each scene's LAST word in the STT words (fuzzy), near its expected position,
         # then cut in the pause right after it
         import difflib
@@ -112,6 +129,7 @@ def main(spec, outd):
                 cand = [m for m, d in sil if abs(m - guess) < 2.0]
                 cut = min(cand, key=lambda m: abs(m - guess)) if cand else guess
             cuts.append(cut)
+        if cutsA: cuts = cutsA
         bounds = [0.0] + cuts + [total]
         ok = all(bounds[i + 1] - bounds[i] > 0.9 for i in range(len(bounds) - 1))
         if ok:

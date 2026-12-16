@@ -48,3 +48,6 @@ SLOTS (user, 15 Dec 2026 — these SUPERSEDE the times written in the scheduled 
 ## 7. Finish
 - Update state.json (next_topic+1, next_reel+1, posted += {...ids/urls}).
 - Send the user a short SendUserMessage: reel no, topic, links/ids, any failure.
+
+## Gemini quota note (16 Dec 2026)
+Free Gemini TTS key hits a daily 429 after ~8–10 takes (resets ~13:30 IST). Never mix voices inside one video: if Gemini fails for a part, regenerate that part later (after reset) or redo the WHOLE video with Sarvam. For reels, if Gemini is down at run time, use Sarvam for the whole reel. Ask the user for extra free Gemini keys (GEMINI2, GEMINI3…).

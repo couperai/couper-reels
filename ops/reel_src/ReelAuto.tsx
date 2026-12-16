@@ -28,7 +28,7 @@ const F = 'Poppins, sans-serif', A = 'Anton, Poppins, sans-serif';
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 const pop = (f: number, fps: number, d = 0) => spring({frame: f - d, fps, config: {damping: 13, stiffness: 160}});
 
-const Paper: React.FC = () => (
+export const Paper: React.FC = () => (
   <AbsoluteFill style={{background: PAPER, backgroundImage: `linear-gradient(${GRID} 2px,transparent 2px),linear-gradient(90deg,${GRID} 2px,transparent 2px)`, backgroundSize: '54px 54px'}} />
 );
 
@@ -118,7 +118,7 @@ const Card: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> =
   <div style={{background: '#fff', borderRadius: 32, boxShadow: '0 18px 40px rgba(0,0,0,0.15)', border: `4px solid ${INK}`, ...style}}>{children}</div>
 );
 
-const SceneBody: React.FC<{s: Scene; accent: string}> = ({s, accent}) => {
+export const SceneBody: React.FC<{s: Scene; accent: string}> = ({s, accent}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const center: React.CSSProperties = {position: 'absolute', left: 60, right: 60, top: 260, bottom: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: F, color: INK};

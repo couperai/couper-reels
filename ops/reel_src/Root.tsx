@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {ReelAuto, totalFrames, ReelProps} from './auto/ReelAuto';
+import {LongAuto, longFrames, LongProps} from './auto/LongAuto';
 
 const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
   {type: 'coins', dur: 75, chap: 'DENTAL CLINIC · USA', tag: 'DENTAL CLINIC · USA', icon: '🦷', big: '$4,800', sub: 'har mahine gayab', cap: 'हर महीने चार हज़ार आठ सौ डॉलर गायब... क्यों?'},
@@ -13,8 +14,15 @@ const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
   {type: 'cta', dur: 90, chap: 'AAPKI BAARI', kw: 'DENTIST', big: 'Aapke clinic mein bhi?', cap: 'कमेंट करो डेंटिस्ट, पूरा सेटअप डीएम करेंगे।'},
 ]};
 
+const ldemo: LongProps = {title: 'Demo', scenes: [{...(demo.scenes[0] as any), head: 'Missed calls = lost money', points: ['Point one', 'Point two']}]};
+
 export const RemotionRoot: React.FC = () => (
+  <>
+  <Composition id="LongAuto" component={LongAuto as any} width={1920} height={1080} fps={30}
+    durationInFrames={longFrames(ldemo)} defaultProps={ldemo}
+    calculateMetadata={({props}) => ({durationInFrames: longFrames(props as LongProps)})} />
   <Composition id="ReelAuto" component={ReelAuto as any} width={1080} height={1920} fps={30}
     durationInFrames={totalFrames(demo)} defaultProps={demo}
     calculateMetadata={({props}) => ({durationInFrames: totalFrames(props as ReelProps)})} />
+  </>
 );

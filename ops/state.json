@@ -1,6 +1,6 @@
 {
- "next_topic": 69,
- "next_reel": 67,
+ "next_topic": 70,
+ "next_reel": 68,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -40,6 +40,15 @@
    "ig": "18650920453045968",
    "fb": "112922483752246_1499504215695820",
    "yt": "skipped (Wed = long video day, 1 YT upload/day)"
+  },
+  {
+   "reel": 67,
+   "topic": 69,
+   "name": "Reel67_Agency_Followup",
+   "posted_ist": "2026-12-16 12:30",
+   "ig": "18117010265143724",
+   "fb": "112922483752246_1499707152342193",
+   "yt": "skipped (Wed long video day)"
   }
  ],
  "pending_post": []

@@ -10,7 +10,16 @@ def keys(prefix):
     ks = [v for k, v in sorted(os.environ.items()) if re.fullmatch(prefix + r'\d*', k) and v]
     return ks
 
-def gemini_tts(text):
+import time
+
+def gemini_tts(text, tries=3):
+    for a in range(tries):
+        r = _gemini_tts(text)
+        if r: return r
+        time.sleep(65)
+    return None
+
+def _gemini_tts(text):
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Puck"}}}}}

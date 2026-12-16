@@ -1,0 +1,424 @@
+{
+ "title": "School fee reminder WhatsApp automation",
+ "accent": "#F26B1D",
+ "parts": [
+  {
+   "scenes": [
+    {
+     "chapter": "Problem: fees late kyon aati hai",
+     "type": "coins",
+     "chap": "SCHOOL FEES",
+     "tag": "SCHOOL · FEE COLLECTION",
+     "icon": "🏫",
+     "big": "₹18 LAKH",
+     "sub": "fees pending",
+     "head": "Fees time par kyon nahi aati?",
+     "points": [
+      "800 students",
+      "Har mahine 200+ late"
+     ],
+     "cap": "आठ सौ बच्चों के स्कूल में हर महीने अठारह लाख रुपये की फ़ीस अटकी रहती है। इस वीडियो में मैं आपको बताऊँगा कि व्हाट्सऐप पर ऑटोमैटिक फ़ीस रिमाइंडर से ये पैसा समय पर कैसे आता है।"
+    },
+    {
+     "type": "call",
+     "chap": "PROBLEM",
+     "name": "Accounts Office",
+     "status": "200 calls / month",
+     "head": "Abhi kya hota hai?",
+     "points": [
+      "Clerk ek-ek parent ko call karta hai",
+      "Register mein naam dhundhna",
+      "Aadhe log phone nahi uthate"
+     ],
+     "cap": "अभी ज़्यादातर स्कूलों में अकाउंट्स वाला क्लर्क एक-एक पेरेंट को फ़ोन करता है। आधे लोग फ़ोन नहीं उठाते, और बाक़ी कहते हैं, कल भेज देंगे।"
+    },
+    {
+     "type": "stat",
+     "chap": "PROBLEM",
+     "num": 40,
+     "suffix": "%",
+     "label": "parents bhool jaate hain",
+     "sub": "jaan-boojh kar nahi",
+     "head": "Asli wajah: bhoolna",
+     "points": [
+      "Parents busy hain",
+      "Due date yaad nahi",
+      "Payment link haath mein nahi"
+     ],
+     "cap": "सच ये है कि ज़्यादातर पेरेंट्स जान-बूझकर लेट नहीं करते। वो बस भूल जाते हैं, या पेमेंट का तरीक़ा हाथ में नहीं होता।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Solution: WhatsApp fee reminder kaise kaam karta hai",
+     "type": "phone",
+     "chap": "SOLUTION",
+     "title": "Sunrise Public School",
+     "time": "9:00 AM",
+     "msgs": [
+      {
+       "from": "b",
+       "t": "Namaste! Aarav (Class 5) ki December fees ₹4,500 due hai 10 Dec tak 🙏"
+      },
+      {
+       "from": "b",
+       "t": "Pay karein: UPI link 👇"
+      },
+      {
+       "from": "c",
+       "t": "Thank you, abhi kar diya"
+      },
+      {
+       "from": "b",
+       "t": "Payment mil gaya ✅ Receipt bhej di"
+      }
+     ],
+     "head": "WhatsApp par automatic reminder",
+     "points": [
+      "Bachche ka naam + class",
+      "Exact amount + due date",
+      "UPI payment link"
+     ],
+     "cap": "अब सोचिए, हर पेरेंट को व्हाट्सऐप पर अपने आप मैसेज जाए: बच्चे का नाम, क्लास, कितनी फ़ीस, कब तक, और साथ में यूपीआई पेमेंट लिंक।"
+    },
+    {
+     "type": "steps",
+     "chap": "HOW",
+     "title": "3 reminders ka system",
+     "items": [
+      "Due date se 3 din pehle",
+      "Due date wale din",
+      "3 din baad, thoda firm"
+     ],
+     "head": "Reminder ka sahi schedule",
+     "points": [
+      "3 din pehle: polite",
+      "Due date: payment link",
+      "3 din baad: firm + call option"
+     ],
+     "cap": "सिस्टम तीन बार याद दिलाता है: ड्यू डेट से तीन दिन पहले, ड्यू डेट वाले दिन, और तीन दिन बाद थोड़ा सख़्ती से। हर बार भाषा विनम्र रहती है।"
+    },
+    {
+     "type": "phone",
+     "chap": "HOW",
+     "title": "Parent",
+     "time": "7:40 PM",
+     "msgs": [
+      {
+       "from": "c",
+       "t": "Is mahine 15 tak de dun?"
+      },
+      {
+       "from": "b",
+       "t": "Ji zaroor, 15 Dec ka reminder set kar diya ✅"
+      },
+      {
+       "from": "c",
+       "t": "Receipt chahiye pichhle mahine ki"
+      },
+      {
+       "from": "b",
+       "t": "Ye rahi receipt 📄"
+      }
+     ],
+     "head": "Parents ke sawaal ka jawab bhi",
+     "points": [
+      "Extension request",
+      "Purani receipt",
+      "Fee structure"
+     ],
+     "cap": "और अगर पेरेंट कुछ पूछे, जैसे पंद्रह तारीख़ तक दे दूँ, या पिछली रसीद चाहिए, तो कूपर एआई वहीं व्हाट्सऐप पर जवाब दे देता है।"
+    },
+    {
+     "type": "compare",
+     "chap": "FARAK",
+     "left": {
+      "t": "Manual",
+      "items": [
+       "200 calls",
+       "Register",
+       "Late fees"
+      ]
+     },
+     "right": {
+      "t": "Couper Ai",
+      "items": [
+       "Auto reminder",
+       "UPI link",
+       "Receipt turant"
+      ]
+     },
+     "head": "Manual vs Automatic",
+     "points": [
+      "Clerk ka 3 ghante roz bachta hai",
+      "Parents ko bhi aasaan"
+     ],
+     "cap": "फ़र्क़ साफ़ है। क्लर्क के रोज़ के तीन घंटे बचते हैं, और पेरेंट्स को भी एक क्लिक में पेमेंट करना आसान लगता है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Setup: 5 steps mein shuru kaise karein",
+     "type": "steps",
+     "chap": "SETUP",
+     "title": "Setup ke 5 steps",
+     "items": [
+      "Student list (Excel)",
+      "WhatsApp Business API number",
+      "Fee due dates"
+     ],
+     "head": "Step 1–3: data ready karein",
+     "points": [
+      "Naam, class, parent number, amount",
+      "Official WhatsApp number",
+      "Har class ki due date"
+     ],
+     "cap": "शुरू करना आसान है। पहला, बच्चों की लिस्ट एक्सेल में: नाम, क्लास, पेरेंट का नंबर और फ़ीस। दूसरा, स्कूल का ऑफ़िशियल व्हाट्सऐप बिज़नेस नंबर। तीसरा, हर क्लास की ड्यू डेट।"
+    },
+    {
+     "type": "steps",
+     "chap": "SETUP",
+     "title": "Step 4–5",
+     "items": [
+      "UPI / payment gateway link",
+      "Message templates approve"
+     ],
+     "head": "Step 4–5: payment + templates",
+     "points": [
+      "Har parent ka alag payment link",
+      "Meta se templates approve",
+      "Hindi + English dono"
+     ],
+     "cap": "चौथा, यूपीआई या पेमेंट गेटवे का लिंक। पाँचवाँ, मैसेज टेम्पलेट, जो मेटा से अप्रूव होते हैं, हिंदी और इंग्लिश दोनों में।"
+    },
+    {
+     "type": "stat",
+     "chap": "RESULT",
+     "num": 7,
+     "suffix": " din",
+     "label": "mein system live",
+     "sub": "school ka kaam rukta nahi",
+     "head": "Kitna time lagta hai?",
+     "points": [
+      "Setup: 7–14 din",
+      "Staff ko training: 1 din"
+     ],
+     "cap": "आम तौर पर सात से चौदह दिन में पूरा सिस्टम चालू हो जाता है, और स्टाफ़ को सिर्फ़ एक दिन की ट्रेनिंग चाहिए।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Example: ek school ka poora mahina",
+     "type": "stat",
+     "chap": "EXAMPLE",
+     "num": 800,
+     "label": "students, ₹4,500 / mahina",
+     "sub": "example school",
+     "head": "Ek example school",
+     "points": [
+      "800 bachche",
+      "₹36 lakh har mahine",
+      "Pehle: 200+ late"
+     ],
+     "cap": "चलिए एक उदाहरण लेते हैं। एक स्कूल, आठ सौ बच्चे, हर बच्चे की फ़ीस साढ़े चार हज़ार रुपये महीना। यानी हर महीने छत्तीस लाख रुपये आने चाहिए। पर दो सौ से ज़्यादा पेरेंट्स हर महीने लेट हो जाते थे।"
+    },
+    {
+     "type": "phone",
+     "chap": "DAY 1",
+     "title": "Reminder · 7 Dec",
+     "time": "9:00 AM",
+     "msgs": [
+      {
+       "from": "b",
+       "t": "Namaste 🙏 Riya (Class 3) ki fees ₹4,500, due 10 Dec"
+      },
+      {
+       "from": "b",
+       "t": "UPI se pay karein 👇"
+      },
+      {
+       "from": "c",
+       "t": "Done ✅"
+      }
+     ],
+     "head": "7 tarikh: pehla reminder",
+     "points": [
+      "800 parents ko ek saath",
+      "Har message personal",
+      "Pehle hi din 350 payment"
+     ],
+     "cap": "सात तारीख़ की सुबह नौ बजे आठ सौ पेरेंट्स को अपने आप पर्सनल मैसेज गया, हर बच्चे के नाम के साथ। उसी दिन साढ़े तीन सौ पेरेंट्स ने पेमेंट कर दिया।"
+    },
+    {
+     "type": "phone",
+     "chap": "DAY 10",
+     "title": "Reminder · 10 Dec",
+     "time": "9:00 AM",
+     "msgs": [
+      {
+       "from": "b",
+       "t": "Aaj fees ki last date hai 🙏 ₹4,500"
+      },
+      {
+       "from": "c",
+       "t": "Salary 12 ko aayegi"
+      },
+      {
+       "from": "b",
+       "t": "Koi baat nahi, 12 Dec ka reminder set ✅"
+      }
+     ],
+     "head": "10 tarikh: due date",
+     "points": [
+      "Sirf baaki parents ko",
+      "Extension apne aap note",
+      "Office ko list"
+     ],
+     "cap": "दस तारीख़ को सिर्फ़ उन्हीं पेरेंट्स को मैसेज गया जिन्होंने अभी तक नहीं भरा था। किसी ने कहा सैलरी बारह को आएगी, तो सिस्टम ने बारह तारीख़ का रिमाइंडर सेट कर दिया।"
+    },
+    {
+     "type": "steps",
+     "chap": "DAY 13",
+     "title": "13 tarikh: office ko report",
+     "items": [
+      "Kis-kis ne bhara",
+      "Kaun baaki hai",
+      "Kisne extension maanga"
+     ],
+     "head": "Principal ko roz report",
+     "points": [
+      "WhatsApp par summary",
+      "Sirf 40 parents ko call",
+      "Clerk ka kaam 80% kam"
+     ],
+     "cap": "तेरह तारीख़ तक प्रिंसिपल के व्हाट्सऐप पर पूरी रिपोर्ट थी: किसने भरा, कौन बाक़ी है, और किसने समय माँगा। अब क्लर्क को सिर्फ़ चालीस पेरेंट्स को कॉल करना था, दो सौ को नहीं।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "FAQ: aapke sawaal",
+     "type": "compare",
+     "chap": "FAQ",
+     "left": {
+      "t": "Doubt",
+      "items": [
+       "Parents bura maanenge?"
+      ]
+     },
+     "right": {
+      "t": "Sach",
+      "items": [
+       "Vinamra message",
+       "Parents ko aasaani"
+      ]
+     },
+     "head": "Kya parents bura maanenge?",
+     "points": [
+      "Message vinamra ho",
+      "Payment link se aasaani",
+      "Mahine mein sirf 3 baar"
+     ],
+     "cap": "सबसे आम सवाल: क्या पेरेंट्स बुरा मानेंगे? नहीं, अगर भाषा विनम्र हो और महीने में सिर्फ़ तीन बार मैसेज जाए। उल्टा, पेमेंट लिंक से उन्हें आसानी होती है।"
+    },
+    {
+     "type": "steps",
+     "chap": "FAQ",
+     "title": "Hindi parents?",
+     "items": [
+      "Hindi mein message",
+      "English bhi",
+      "Jo parent pasand kare"
+     ],
+     "head": "Hindi bolne wale parents?",
+     "points": [
+      "Hindi + English templates",
+      "Voice note bhi possible"
+     ],
+     "cap": "दूसरा सवाल: जो पेरेंट्स हिंदी पढ़ते हैं, उनका क्या? मैसेज हिंदी और इंग्लिश दोनों में जा सकते हैं, जो पेरेंट पसंद करें।"
+    },
+    {
+     "type": "call",
+     "chap": "FAQ",
+     "name": "Data safe?",
+     "status": "Sirf school ke paas",
+     "head": "Data safe rehta hai?",
+     "points": [
+      "Data school ka hi",
+      "Sirf zaroori info",
+      "Official WhatsApp API"
+     ],
+     "cap": "तीसरा सवाल: डेटा सुरक्षित रहता है? हाँ, डेटा स्कूल का ही रहता है, और मैसेज ऑफ़िशियल व्हाट्सऐप बिज़नेस एपीआई से जाते हैं।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Galtiyan jo nahi karni + result",
+     "type": "compare",
+     "chap": "GALTIYAN",
+     "left": {
+      "t": "Galat",
+      "items": [
+       "Personal number se bulk",
+       "Rude language",
+       "Din mein 5 message"
+      ]
+     },
+     "right": {
+      "t": "Sahi",
+      "items": [
+       "Official API number",
+       "Vinamra bhasha",
+       "Bas 3 reminder"
+      ]
+     },
+     "head": "3 galtiyan mat karna",
+     "points": [
+      "Personal number ban ho sakta hai",
+      "Parents naraz na hon",
+      "Spam mat banao"
+     ],
+     "cap": "तीन ग़लतियाँ मत करना। पर्सनल नंबर से बल्क मैसेज मत भेजो, वो बैन हो सकता है। भाषा हमेशा विनम्र रखो। और दिन में बार-बार मैसेज मत भेजो।"
+    },
+    {
+     "type": "coins",
+     "chap": "RESULT",
+     "tag": "EXAMPLE RESULT",
+     "icon": "✅",
+     "big": "₹14 LAKH",
+     "sub": "time par aaye (example)",
+     "head": "Result kya ho sakta hai?",
+     "points": [
+      "Late fees kam",
+      "Clerk free",
+      "Parents khush"
+     ],
+     "cap": "एक उदाहरण के तौर पर, अगर अठारह लाख में से चौदह लाख समय पर आ जाएँ, तो स्कूल का पूरा कैश फ़्लो बदल जाता है।"
+    },
+    {
+     "type": "cta",
+     "chap": "AAPKI BAARI",
+     "kw": "FEES",
+     "big": "Free demo chahiye?",
+     "sub": "Comment karo FEES — demo DM karenge 📩",
+     "head": "Aapke school ke liye",
+     "points": [
+      "Comment: FEES",
+      "Free demo",
+      "couperai.in"
+     ],
+     "cap": "अगर आप भी अपने स्कूल में ये सिस्टम चाहते हैं, तो कमेंट में फ़ीस लिखिए, हम फ़्री डेमो देंगे। वीडियो पसंद आया हो तो चैनल सब्सक्राइब कीजिए।"
+    }
+   ]
+  }
+ ]
+}

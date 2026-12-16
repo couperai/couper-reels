@@ -54,3 +54,9 @@ Free Gemini TTS key hits a daily 429 after ~8–10 takes (resets ~13:30 IST). Ne
 
 ## Template v2 (16 Dec 2026)
 ReelAuto now renders DARK by default (spec 'dark': true default in build.py) with punch-in zoom + flash on every scene cut, because the beige v1 reels had 53–66% skip vs 42% for the old 3D export reel. Compare dark v2 (Reel 68+) vs beige v1 (66–67) in the next analysis and keep the winner.
+
+## Template v3 'story' (16 Dec 2026 evening) — DEFAULT
+User pointed to the Export reel (Dg9jPtPCZc4: ~3k views, 48 comments) as the format to follow. That family (Reel3D63/65) = beige graph paper + big Hindi karaoke HEADLINE at the top (5 words at a time, current word orange), 'कहानी' / 'Couper Ai' tag, '01 · CHAPTER' mono header + @COUPERAI logo + tick progress bar, cartoon person at the bottom, UI cards and 3D globe in the middle. ReelAuto story mode (build.py default story=True, dark=False) recreates this. Dark v2 is off.
+## Comment-to-lead funnel (user, 16 Dec): 24 'Export' comments -> only 2–3 forms. Rules for every reel CTA and the DM reply:
+- CTA asks for intent, not a bare keyword: 'Comment EXPORT + aapka product' / 'Agar aap exporter ho to comment karo EXPORT'.
+- DM reply (one message, sent within minutes): the promised value first (60-sec demo video / 1-page guide), then ONE question, then a one-tap WhatsApp link wa.me/919675547948?text=<prefilled> — no form first.

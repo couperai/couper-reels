@@ -18,8 +18,9 @@ export type Scene = {
   left?: {t: string; items: string[]}; right?: {t: string; items: string[]};
   from?: string; to?: string;
   kw?: string;
+  person?: boolean; pill?: string;
 };
-export type ReelProps = {audio?: string; accent?: string; handle?: string; dark?: boolean; scenes: Scene[]};
+export type ReelProps = {audio?: string; accent?: string; handle?: string; dark?: boolean; story?: boolean; scenes: Scene[]};
 
 export const totalFrames = (p: ReelProps) => p.scenes.reduce((a, s) => a + s.dur, 0);
 
@@ -262,18 +263,80 @@ const Punch: React.FC<{dark: boolean; children: React.ReactNode}> = ({dark, chil
   );
 };
 
+const StoryHeader: React.FC<{s: Scene; idx: number; total: number; accent: string}> = ({s, idx, total, accent}) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{position: 'absolute', top: 90, left: 56, right: 56, fontFamily: F, color: INK}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: 'monospace', fontSize: 30, letterSpacing: 2}}>
+        <div>{String(idx + 1).padStart(2, '0')} · {s.chap}</div>
+        <div style={{display: 'flex', gap: 12, alignItems: 'center'}}>@COUPERAI<div style={{background: INK, color: accent, fontFamily: A, width: 46, height: 46, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30}}>C</div></div>
+      </div>
+      {s.pill && <div style={{display: 'flex', justifyContent: 'flex-end', marginTop: 16}}><div style={{background: '#fff', borderRadius: 30, padding: '6px 18px', fontSize: 26, fontWeight: 700, boxShadow: '0 4px 12px rgba(0,0,0,0.1)'}}><span style={{color: RED}}>●</span> {s.pill}</div></div>}
+      <div style={{display: 'flex', gap: 5, marginTop: 14}}>
+        {Array.from({length: 60}).map((_, i) => <div key={i} style={{flex: 1, height: 14, borderRadius: 3, background: i / 60 <= (idx + Math.min(1, f / s.dur)) / total ? accent : 'rgba(22,18,14,0.18)'}} />)}
+      </div>
+    </div>
+  );
+};
+
+const StoryHeadline: React.FC<{text: string; dur: number; accent: string; tag?: string}> = ({text, dur, accent, tag}) => {
+  const f = useCurrentFrame();
+  const words = text.split(/\s+/).filter(Boolean);
+  const per = (dur * 0.93) / Math.max(1, words.length);
+  const cur = Math.min(words.length - 1, Math.floor(f / per));
+  const W = 5; const start = Math.floor(cur / W) * W;
+  const win = words.slice(start, start + W);
+  return (
+    <div style={{position: 'absolute', top: 290, left: 56, right: 56, fontFamily: F}}>
+      <div style={{display: 'inline-block', background: accent, color: '#fff', fontWeight: 700, fontSize: 30, padding: '4px 16px', borderRadius: 8}}>{tag || 'कहानी'}</div>
+      <div style={{fontSize: 92, fontWeight: 700, lineHeight: 1.15, marginTop: 10, minHeight: 220}}>
+        {win.map((w, i) => { const k = start + i; return <span key={k} style={{color: k === cur ? accent : k < cur ? INK : 'rgba(22,18,14,0.25)'}}>{w} </span>; })}
+      </div>
+    </div>
+  );
+};
+
+const Person: React.FC<{right?: boolean}> = ({right}) => {
+  const f = useCurrentFrame();
+  const bob = Math.sin(f / 8) * 6;
+  return (
+    <svg width={330} height={430} viewBox="0 0 330 430" style={{position: 'absolute', bottom: 0, [right ? 'right' : 'left']: 40, transform: `translateY(${bob}px)`} as any}>
+      <path d="M40 430 Q45 300 165 290 Q285 300 290 430 Z" fill="#fff" stroke="#16120E" strokeWidth="5" />
+      <path d="M150 292 L165 330 L180 292" fill="none" stroke="#16120E" strokeWidth="4" />
+      <rect x="140" y="240" width="50" height="60" fill="#B9774E" stroke="#16120E" strokeWidth="5" />
+      <ellipse cx="165" cy="170" rx="88" ry="98" fill="#C68457" stroke="#16120E" strokeWidth="5" />
+      <path d="M80 150 Q90 60 165 62 Q240 60 250 150 Q235 105 165 100 Q95 105 80 150 Z" fill="#16120E" />
+      <path d="M95 200 Q100 275 165 280 Q230 275 235 200 Q215 240 165 240 Q115 240 95 200 Z" fill="#16120E" />
+      <circle cx="132" cy="170" r="9" fill="#16120E" /><circle cx="198" cy="170" r="9" fill="#16120E" />
+      <path d="M140 222 Q165 232 190 222" stroke="#fff" strokeWidth="5" fill="none" />
+      <g transform={`rotate(${-12 + Math.sin(f / 10) * 4} 270 330)`}><rect x="245" y="270" width="52" height="90" rx="10" fill="#16120E" /><rect x="252" y="280" width="38" height="66" rx="5" fill="#4DA3FF" /></g>
+    </svg>
+  );
+};
+
 export const ReelAuto: React.FC<ReelProps> = (p) => {
   const accent = p.accent || '#F26B1D';
   let from = 0;
   return (
     <AbsoluteFill>
-      <Paper dark={p.dark} accent={accent} />
+      <Paper dark={p.dark && !p.story} accent={accent} />
       {p.scenes.map((s, i) => {
         const el = (
           <Sequence key={i} from={from} durationInFrames={s.dur}>
-            <Punch dark={!!p.dark}><SceneBody s={s} accent={accent} /></Punch>
-            <div style={{color: p.dark ? '#fff' : INK}}><Header chap={s.chap} idx={i} total={p.scenes.length} accent={accent} handle={p.handle || 'Couper Ai'} /></div>
-            <Caption text={s.cap} dur={s.dur} accent={accent} />
+            {p.story ? (
+              <>
+                <div style={{position: 'absolute', inset: 0, transform: 'translateY(250px) scale(0.8)', transformOrigin: 'top center'}}><Punch dark={false}><SceneBody s={s} accent={accent} /></Punch></div>
+                {(s.person ?? ['call', 'phone', 'coins', 'hook', 'stat'].includes(s.type)) && s.type !== 'cta' && <Person right={i % 2 === 1} />}
+                <StoryHeader s={s} idx={i} total={p.scenes.length} accent={accent} />
+                <StoryHeadline text={s.cap} dur={s.dur} accent={accent} tag={s.type === 'cta' ? 'आपकी बारी' : s.type === 'steps' || s.type === 'phone' && i > 2 ? 'Couper Ai' : 'कहानी'} />
+              </>
+            ) : (
+              <>
+                <Punch dark={!!p.dark}><SceneBody s={s} accent={accent} /></Punch>
+                <div style={{color: p.dark ? '#fff' : INK}}><Header chap={s.chap} idx={i} total={p.scenes.length} accent={accent} handle={p.handle || 'Couper Ai'} /></div>
+                <Caption text={s.cap} dur={s.dur} accent={accent} />
+              </>
+            )}
           </Sequence>
         );
         from += s.dur;

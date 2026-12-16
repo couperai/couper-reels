@@ -1,6 +1,6 @@
 {
- "next_topic": 68,
- "next_reel": 66,
+ "next_topic": 69,
+ "next_reel": 67,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -31,16 +31,16 @@
    "ig": "17878808055638695",
    "fb": "112922483752246_1495593596086882",
    "yt": "https://www.youtube.com/watch?v=SgptQ3jRMgA"
-  }
- ],
- "pending_post": [
+  },
   {
    "reel": 66,
    "topic": 68,
    "name": "Reel66_Dentist_India",
-   "built": "2026-12-15",
-   "qa": "PASS",
-   "note": "pre-built (India/\u20b9 version); post at 07:00 slot 16 Dec after analysis"
+   "posted_ist": "2026-12-16 07:30",
+   "ig": "18650920453045968",
+   "fb": "112922483752246_1499504215695820",
+   "yt": "skipped (Wed = long video day, 1 YT upload/day)"
   }
- ]
+ ],
+ "pending_post": []
 }

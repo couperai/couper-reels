@@ -1,12 +1,103 @@
-{"accent":"#F26B1D",
-"caption":"Dental clinic ke missed calls = har mahine ₹40,000 ka nuksaan 🦷📞 | AI receptionist Hindi + English\n\nRaat 9 baje Sharma ji ka daant dard se phat raha tha 😣 3 baar call kiya… kisi ne nahi uthaya. Phir Couper Ai ne 3 second mein jawab diya, Hindi mein, aur kal 10 baje ka appointment book kar diya ✅\n\n💡 Dentist ho ya clinic owner — har missed call ek missed patient hai.\n👇 Comment DENTIST — poora setup hum DM karenge.\n\n#dentist #dentalclinic #dentistindia #clinicmanagement #aireceptionist #whatsappautomation #doctorsofinstagram #smallbusinessindia #CouperAi #automation",
-"scenes":[
- {"type":"coins","chap":"DENTAL CLINIC","tag":"DENTAL CLINIC · INDORE","icon":"🦷","big":"₹40,000","sub":"har mahine gayab","cap":"हर महीने चालीस हज़ार रुपये गायब... पर कहाँ?"},
- {"type":"call","chap":"PROBLEM","name":"Sharma ji","status":"Missed call ×3","cap":"शर्मा जी का दाँत दर्द से फटा जा रहा था... तीन बार कॉल किया, किसी ने नहीं उठाया। क्यों?"},
- {"type":"stat","chap":"PROBLEM","num":62,"suffix":"%","label":"calls shaam 7 ke baad","sub":"jab reception band hota hai","cap":"क्योंकि ज़्यादातर कॉल शाम सात बजे के बाद आते हैं... जब रिसेप्शन बंद होता है। तो अगली बार क्या हुआ?"},
- {"type":"phone","chap":"TURN","title":"Sharma ji","time":"9:42 PM","msgs":[{"from":"c","t":"Daant mein bahut dard hai 😣"},{"from":"b","t":"Kal 10 AM ya 4 PM?"},{"from":"c","t":"10 AM please"},{"from":"b","t":"Booked ✅ Dr. Mehta, 10 AM"}],"cap":"इस बार जवाब तीन सेकंड में आया... और वो भी हिंदी में।"},
- {"type":"steps","chap":"HOW","title":"Kaise hua?","items":["Call ya WhatsApp turant uthaya","Hindi ya English, jo patient bole","Slot book + reminder"],"cap":"कूपर एआई ने कॉल उठाई, मरीज़ की भाषा में बात की, और स्लॉट बुक कर दिया। पर असली फ़ायदा?"},
- {"type":"globe","chap":"RESULT","from":"📞 Raat 9 baje","to":"✅ Subah 10 baje","label":"24x7 jawab","cap":"रात हो या रविवार... अब कोई भी कॉल मिस नहीं होती।"},
- {"type":"compare","chap":"FARAK","left":{"t":"Pehle","items":["Missed calls","Late reply","Patient gaya"]},"right":{"t":"Couper Ai","items":["3 sec reply","Hindi + English","24x7 booking"]},"cap":"शर्मा जी को अगली सुबह दस बजे इलाज मिला। आपके क्लिनिक में रोज़ कितने कॉल मिस होते हैं?"},
- {"type":"cta","chap":"AAPKI BAARI","kw":"DENTIST","big":"Aapke clinic mein bhi?","cap":"कमेंट करो डेंटिस्ट... पूरा सेटअप हम डीएम करेंगे।"}
-]}
+{
+ "accent": "#F26B1D",
+ "caption": "Dental clinic ke missed calls = har mahine ₹40,000 ka nuksaan 🦷📞 | AI receptionist Hindi + English\n\nRaat 9:42 baje Indore me Sharma ji ka daant dard se phat raha tha 😣 3 baar clinic ko call kiya… kisi ne nahi uthaya.\nPhir bhi agli subah 10 baje unka ilaaj hua. Kaise? 👀\n(Hint: pichhle mahine isi wajah se 30+ patients bagal wale clinic chale gaye the 🏃)\n\n✅ 3 badlaav:\n1️⃣ Couper Ai har call aur WhatsApp 3 second me uthati hai, raat ho ya Sunday\n2️⃣ Patient jo bhasha bole, Hindi ya English, usi me baat\n3️⃣ Slot book + reminder, doctor ke calendar me khud\n\n👇 Comment me \"DENTIST\" likhiye, poora setup DM karenge.\n🔁 Kisi doctor / clinic owner dost ko bhejiye.\n➕ Follow kijiye: har reel me ek naya \"Sahi Tarika\".\n\n#dentist #dentalclinic #dentistindia #clinicmanagement #aireceptionist #whatsappautomation #doctorsofinstagram #indore #CouperAi #msme #reelsindia",
+ "scenes": [
+  {
+   "type": "coins",
+   "chap": "DENTAL CLINIC",
+   "tag": "DENTAL CLINIC · INDORE",
+   "icon": "🦷",
+   "big": "₹40,000",
+   "sub": "har mahine gayab",
+   "cap": "हर महीने चालीस हज़ार रुपये गायब... पर कहाँ?"
+  },
+  {
+   "type": "call",
+   "chap": "PROBLEM",
+   "name": "Sharma ji",
+   "status": "Missed call ×3",
+   "cap": "शर्मा जी का दाँत दर्द से फटा जा रहा था... तीन बार कॉल किया, किसी ने नहीं उठाया। क्यों?"
+  },
+  {
+   "type": "stat",
+   "chap": "PROBLEM",
+   "num": 62,
+   "suffix": "%",
+   "label": "calls shaam 7 ke baad",
+   "sub": "jab reception band hota hai",
+   "cap": "क्योंकि ज़्यादातर कॉल शाम सात बजे के बाद आते हैं... जब रिसेप्शन बंद होता है। तो अगली बार क्या हुआ?"
+  },
+  {
+   "type": "phone",
+   "chap": "TURN",
+   "title": "Sharma ji",
+   "time": "9:42 PM",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Daant mein bahut dard hai 😣"
+    },
+    {
+     "from": "b",
+     "t": "Kal 10 AM ya 4 PM?"
+    },
+    {
+     "from": "c",
+     "t": "10 AM please"
+    },
+    {
+     "from": "b",
+     "t": "Booked ✅ Dr. Mehta, 10 AM"
+    }
+   ],
+   "cap": "इस बार जवाब तीन सेकंड में आया... और वो भी हिंदी में।"
+  },
+  {
+   "type": "steps",
+   "chap": "HOW",
+   "title": "Kaise hua?",
+   "items": [
+    "Call ya WhatsApp turant uthaya",
+    "Hindi ya English, jo patient bole",
+    "Slot book + reminder"
+   ],
+   "cap": "कूपर एआई ने कॉल उठाई, मरीज़ की भाषा में बात की, और स्लॉट बुक कर दिया। पर असली फ़ायदा?"
+  },
+  {
+   "type": "globe",
+   "chap": "RESULT",
+   "from": "📞 Raat 9 baje",
+   "to": "✅ Subah 10 baje",
+   "label": "24x7 jawab",
+   "cap": "रात हो या रविवार... अब कोई भी कॉल मिस नहीं होती।"
+  },
+  {
+   "type": "compare",
+   "chap": "FARAK",
+   "left": {
+    "t": "Pehle",
+    "items": [
+     "Missed calls",
+     "Late reply",
+     "Patient gaya"
+    ]
+   },
+   "right": {
+    "t": "Couper Ai",
+    "items": [
+     "3 sec reply",
+     "Hindi + English",
+     "24x7 booking"
+    ]
+   },
+   "cap": "शर्मा जी को अगली सुबह दस बजे इलाज मिला। आपके क्लिनिक में रोज़ कितने कॉल मिस होते हैं?"
+  },
+  {
+   "type": "cta",
+   "chap": "AAPKI BAARI",
+   "kw": "DENTIST",
+   "big": "Aapke clinic mein bhi?",
+   "cap": "कमेंट करो डेंटिस्ट... पूरा सेटअप हम डीएम करेंगे।"
+  }
+ ]
+}

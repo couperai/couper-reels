@@ -51,3 +51,6 @@ SLOTS (user, 15 Dec 2026 — these SUPERSEDE the times written in the scheduled 
 
 ## Gemini quota note (16 Dec 2026)
 Free Gemini TTS key hits a daily 429 after ~8–10 takes (resets ~13:30 IST). Never mix voices inside one video: if Gemini fails for a part, regenerate that part later (after reset) or redo the WHOLE video with Sarvam. For reels, if Gemini is down at run time, use Sarvam for the whole reel. Ask the user for extra free Gemini keys (GEMINI2, GEMINI3…).
+
+## Template v2 (16 Dec 2026)
+ReelAuto now renders DARK by default (spec 'dark': true default in build.py) with punch-in zoom + flash on every scene cut, because the beige v1 reels had 53–66% skip vs 42% for the old 3D export reel. Compare dark v2 (Reel 68+) vs beige v1 (66–67) in the next analysis and keep the winner.

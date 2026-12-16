@@ -15,3 +15,8 @@ LESSONS:
 2. "Owner Ka Phone" emotional-diary series: high skip (55–70%), low watch — don't use that format.
 3. Sahi Tarika / 3D style keeps people ~18–20 s (skip 35–42%) — keep it.
 CHANGE FOR REEL 66: caption rewritten in the winner pattern (open loop + hint + 3 badlaav + share line).
+
+## 16 Dec 15:05 IST check
+Export reel (custom Reel3D63, 15 Dec 13:31): 2,972 views, 47 comments, 54 shares, 67 saves, skip 42%, avg watch 20.4 s.
+New ReelAuto template reels: R66 dentist (07:30) 118 views, skip 66%, watch 7.0 s; R67 agency (12:30) 126 views, skip 53%, watch 7.5 s (early numbers).
+=> The new beige card template loses people in the first seconds vs the old custom 3D reels. ACTION: upgrade template before the 20:30 reel — dark cinematic background, full-screen 3D hero in frame 1 (big object + number), faster visual change every ~2 s, characters, bigger motion; keep the open-loop script + winner caption.

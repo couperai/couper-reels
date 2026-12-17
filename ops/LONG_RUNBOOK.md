@@ -32,3 +32,5 @@ User's standing instruction (12 Dec 2026, 21:22 IST): from Monday 14 Dec 2026, a
 - Windsor youtube upload_video (account 189204): title ≤ 70 chars with main keyword first + emoji, description (first 2 lines = keyword-rich hook, emojis, chapters with timestamps, CTA/contacts, sources, "illustrative numbers / AI voice" note, 3 hashtags), tags (15), category 22 or 27, made_for_kids false, privacy_status private, publish_at <day>T18:00:00+05:30.
 - Then update_video_thumbnail with the jpg URL (works only if the channel is verified; if refused, tell the user once).
 - Update long_state.json (done topics, video ids) and send the user a short SendUserMessage: title, link, publish time, topic source.
+
+## Upload timing (17 Dec 2026): Windsor allows 1 YouTube upload per Pacific day (resets 13:30 IST). Build in the morning, but call upload_video only after 13:30 IST, publish_at 18:00 IST.

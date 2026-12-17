@@ -20,3 +20,12 @@ CHANGE FOR REEL 66: caption rewritten in the winner pattern (open loop + hint + 
 Export reel (custom Reel3D63, 15 Dec 13:31): 2,972 views, 47 comments, 54 shares, 67 saves, skip 42%, avg watch 20.4 s.
 New ReelAuto template reels: R66 dentist (07:30) 118 views, skip 66%, watch 7.0 s; R67 agency (12:30) 126 views, skip 53%, watch 7.5 s (early numbers).
 => The new beige card template loses people in the first seconds vs the old custom 3D reels. ACTION: upgrade template before the 20:30 reel — dark cinematic background, full-screen 3D hero in frame 1 (big object + number), faster visual change every ~2 s, characters, bigger motion; keep the open-loop script + winner caption.
+
+## 17 Dec 06:52 IST — template A/B (16 Dec reels, ~5–24 h old)
+| reel | template | slot | views | skip | watch s | saves |
+|---|---|---|---|---|---|---|
+| 69 Surat textile | story v3 | 20:30 | 929 | 39% | 13.3 | 4 |
+| 68 NRI property | dark v2 | 15:30 | 178 | 44% | 11.8 | 0 (2 comments) |
+| 67 Agency | beige v1 | 12:30 | 144 | 59% | 6.9 | 1 |
+| 66 Dentist | beige v1 | 07:30 | 128 | 66% | 6.8 | 1 |
+WINNER: story v3 (big Hindi karaoke headline on top + character + B2B/manufacturer hook). Keep story mode as default; dark v2 dropped. 20:30 slot also looks good (but content differs).

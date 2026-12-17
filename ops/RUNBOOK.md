@@ -60,3 +60,7 @@ User pointed to the Export reel (Dg9jPtPCZc4: ~3k views, 48 comments) as the for
 ## Comment-to-lead funnel (user, 16 Dec): 24 'Export' comments -> only 2–3 forms. Rules for every reel CTA and the DM reply:
 - CTA asks for intent, not a bare keyword: 'Comment EXPORT + aapka product' / 'Agar aap exporter ho to comment karo EXPORT'.
 - DM reply (one message, sent within minutes): the promised value first (60-sec demo video / 1-page guide), then ONE question, then a one-tap WhatsApp link wa.me/919675547948?text=<prefilled> — no form first.
+
+## YouTube upload rule (17 Dec 2026) — Windsor trial = 1 YouTube upload per Pacific-time day, resetting at 13:30 IST.
+- Upload to YouTube only AFTER 13:30 IST. Non-long days (Tue/Thu/Sat/Sun): the 15:30 slot run uploads the best recent Short (state.yt_pending or the reel with the best IG numbers) as public with a #shorts title.
+- Mon/Wed/Fri: the long video gets that day's upload — the long run builds in the morning but uploads after 13:30 IST (publish_at 18:00 IST). No Short on those days.

@@ -69,16 +69,22 @@
    "fb": "112922483752246_1500095245636717",
    "yt": "skipped (Wed)",
    "template": "story v3"
-  }
- ],
- "pending_post": [
+  },
   {
    "reel": 70,
    "topic": 72,
    "name": "Reel70_Hospital_Bhasha",
-   "built": "2026-12-16",
-   "qa": "PASS",
-   "note": "missed 22:00 slot on 16 Dec (run interrupted); post at 07:30 slot 17 Dec after analysis, caption in series/specs/r70.json"
+   "posted_ist": "2026-12-17 07:30",
+   "ig": "18426128356158202",
+   "fb": "112922483752246_1500563875589854",
+   "yt": "limit (resets 13:30 IST)",
+   "template": "story v3"
   }
- ]
+ ],
+ "pending_post": [],
+ "yt_pending": {
+  "reel": 69,
+  "name": "Reel69_Surat_Textile",
+  "when": "after 13:30 IST 17 Dec (15:30 slot run)"
+ }
 }

@@ -1,6 +1,6 @@
 {
- "next_topic": 73,
- "next_reel": 71,
+ "next_topic": 74,
+ "next_reel": 72,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -79,6 +79,17 @@
    "fb": "112922483752246_1500563875589854",
    "yt": "limit (resets 13:30 IST)",
    "template": "story v3"
+  },
+  {
+   "reel": 71,
+   "topic": 73,
+   "name": "Reel71_Wedding_Planner",
+   "posted_ist": "2026-12-17 12:30",
+   "ig": "18124604033047213",
+   "fb": "112922483752246_1500756362237272",
+   "yt": "no (yt_pending R69 at 15:30)",
+   "template": "story v3",
+   "voice": "sarvam (gemini 429)"
   }
  ],
  "pending_post": [],

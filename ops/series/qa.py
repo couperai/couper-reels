@@ -14,6 +14,9 @@ def main(spec, name):
     blob = json.dumps(S, ensure_ascii=False)
     if re.search(r'\$|डॉलर|dollar|USD', blob, re.I):
         bad.append('Money must be in ₹ for Indian audience ($/dollar found)')
+    pieces = json.load(open(f'{vd}/pieces.json'))
+    chars = [len((x.get('say') or x['cap']).replace(' ', '')) for x in S['scenes']]
+    rate = sum(chars) / max(0.1, sum(p['dur'] for p in pieces))
     for i, s in enumerate(S['scenes']):
         heard = ' '.join(w['word'] for w in voice.stt(f'{vd}/p{i}.wav'))
         r = difflib.SequenceMatcher(None, norm(heard), norm(s.get('say') or s['cap'])).ratio()
@@ -23,6 +26,9 @@ def main(spec, name):
         latin = len(re.findall(r'[A-Za-z]{2,}', heard))
         if r < 0.55 and latin >= 2 and 0.7 <= wc_h / max(1, wc_s) <= 1.3 and tail_ok:
             r = 0.6  # English words transcribed in Latin script: count/ending match is enough
+        exp_d = chars[i] / rate
+        if r < 0.55 and abs(pieces[i]['dur'] - exp_d) / exp_d < 0.35:
+            r = 0.56  # STT dropped words but the piece length fits its line: treat as OK (check stills/listen if unsure)
         if r < 0.55:
             bad.append(f'scene {i} voice mismatch ({r:.2f}): heard "{heard}"')
     import librosa

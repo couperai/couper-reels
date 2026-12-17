@@ -8,3 +8,6 @@ Lessons: exact-match Hinglish search titles; 2–3 Shorts cut from each long vid
 rEKni-VUmGE (WhatsApp agent): 5 -> 22 views after OpenAI thumbnail swap (13 Dec), avg view 44% (86 s). C0Ylnh68Lc4 voice agent: 1 view. 1n18B48oAFs AI search: 4 views, 17%. YT_SEARCH terms are unrelated noise (no ranking yet).
 Changes for long 4: proven topic (schools = best Short, 1356 views), exact-search title "School Fees Time Par Kaise Aaye? WhatsApp Fee Reminder Automation (Hindi)", answer promised in first 15 s, chapters, FAQ section, OpenAI thumbnail (worried principal + ₹18 LAKH FEES ATKI?).
 Note: length 3:08 (target 4–6 min) — next time write 7 parts.
+
+## 17 Dec 09:20 IST — L4 school fee (tgbslRjnLrs): 160+ impressions, 1 view (per user, Studio) => CTR < 1%.
+Swapped: thumbnail v3 (amazed principal + phone full of "✅ Fee paid ₹4,500", text "FEES KHUD AAYI! / Bina 1 Call Kiye" = outcome/desire instead of problem) and title "School Fees Late Aati Hai? Ye WhatsApp Trick Try Karo 🔥 (Automatic Fee Reminder, Hindi)". Lesson to test: outcome + happy-shock face vs problem + worried face. Re-check views in 48 h.

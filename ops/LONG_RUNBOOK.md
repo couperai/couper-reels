@@ -34,3 +34,10 @@ User's standing instruction (12 Dec 2026, 21:22 IST): from Monday 14 Dec 2026, a
 - Update long_state.json (done topics, video ids) and send the user a short SendUserMessage: title, link, publish time, topic source.
 
 ## Upload timing (17 Dec 2026): Windsor allows 1 YouTube upload per Pacific day (resets 13:30 IST). Build in the morning, but call upload_video only after 13:30 IST, publish_at 18:00 IST.
+
+## Daily long-video thumbnail/title check (user, 17 Dec 2026 — change WITHOUT asking)
+Runs every day at 10:15 IST (self-chained send_later). For every long video in long_state.json younger than 30 days:
+1. Windsor youtube get_data (account 189204, last_28dT): video, views, average_view_percentage. Impressions/CTR are NOT in the API; if the cloud browser is signed in to YouTube Studio, read impressions + CTR per video there. Otherwise use views gained in the last 24 h as the proxy.
+2. Low = CTR below the channel average (Studio) OR, without Studio, < 10 views in its first 48 h / < 3 views in the last 24 h after that.
+3. If low and the last swap was > 48 h ago: make a new thumbnail with thumbs/oa/thumb_gen.py (2 variants, view them, pick the one with all text in frame) and a new title, inspired by top Indian Hindi business/tech YouTubers' patterns (one strong emotion face, 2–4 word outcome/curiosity text, ₹ number, title and thumbnail say different things, keyword early in title). Push the jpg to couper-reels/thumbs/, update_video_thumbnail + update_video_details (title). Log in long_perf.md (date, old→new, numbers) and tell the user in 2 lines.
+4. Max 1 swap per video per 48 h; keep a version history in long_state.json.

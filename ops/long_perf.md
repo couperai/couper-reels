@@ -16,3 +16,5 @@ Swapped: thumbnail v3 (amazed principal + phone full of "✅ Fee paid ₹4,500",
 rEKni-VUmGE WhatsApp agent: 33 views (36%) — OK, no change. tgbslRjnLrs school fee: no data yet, last swap 17 Dec (<48 h) — wait.
 C0Ylnh68Lc4 voice agent: 1 view in 28 days -> SWAPPED thumb v3 ("MISSED CALL = ₹ GAYA", shocked clinic owner, AI receptionist) + title "Dukaan/Clinic Ke Missed Calls Se Har Mahine Lakhon Ka Nuksaan? AI Receptionist Ka Sach (Hindi) 📞".
 1n18B48oAFs AI search: 12 views (~2/day) -> SWAPPED thumb v3 ("AI NE MERA NAAM NAHI LIYA!") + title "ChatGPT Aapki Dukaan Ka Naam Kyun Nahi Leta? Google Ke Baad Ab AI Search (Hindi) 🤖".
+
+## Long 5 (18 Dec): Restaurant WhatsApp ordering, p87BqoALu9U, 2:55, publish 18:00 IST. Choices from analytics: restaurants (top reel niche), search-style title with 'Zomato Swiggy commission', outcome+anger thumbnail 'COMMISSION BAND?'. Still under 4 min — next time 8–9 parts.

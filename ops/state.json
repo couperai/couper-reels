@@ -1,6 +1,6 @@
 {
- "next_topic": 75,
- "next_reel": 73,
+ "next_topic": 76,
+ "next_reel": 74,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -98,6 +98,16 @@
    "posted_ist": "2026-12-18 12:30",
    "ig": "18134655151842194",
    "fb": "112922483752246_1501793815466860",
+   "yt": "no (Fri long day)",
+   "template": "story v3"
+  },
+  {
+   "reel": 73,
+   "topic": 75,
+   "name": "Reel73_Wholesaler",
+   "posted_ist": "2026-12-18 15:30",
+   "ig": "18143812354650077",
+   "fb": "112922483752246_1501912415455000",
    "yt": "no (Fri long day)",
    "template": "story v3"
   }

@@ -3,8 +3,14 @@
 User's standing instruction (12 Dec 2026, 21:22 IST): from Monday 14 Dec 2026, at least 3 long YouTube videos every week on the topics people are actually searching/asking (YouTube search, Reddit, Quora, forums, Google "People also ask"), each with an eye-catching click-worthy thumbnail, SEO title, emoji-rich SEO description, tags, chapters, published at the best time.
 
 ## Schedule
-- Mon, Wed, Fri. Run starts 11:30 IST (after the 11:00 reel). Upload as private with publish_at = same day 18:00 IST (YouTube scheduled publish; Indian evening peak 7–10 PM).
-- First thing: schedule the next long run with send_later at the next Mon/Wed/Fri 11:30 Asia/Kolkata, same message.
+- WEEKLY MIX (user, 18 Dec 2026 21:09): 4 long videos/week —
+  - Mon + Wed: REGULAR (searched business-automation topics for Indian owners, as before).
+  - Fri: AGENCY PARTNERSHIP / WHITE-LABEL (only for digital-marketing / IT / web agencies: white-label under their own brand + pricing, or commission partnership; Couper Ai builds custom-coded solutions per client requirement, never template products; CTA comment PARTNER, WhatsApp +91 96755 47948, Ankita +91 94294 91139, cal.com/couperai/30min).
+  - Sat: PROFESSIONALS (people who want to switch jobs, start professional work or a side hustle: become a Couper Ai sales partner from their own city — month 1 training, month 2 product-wise commission, month 3+ fixed salary + fixed % commission; "income ki koi upper limit nahi, jitni mehnat utni kamai" with the honest line "fixed amount ki guarantee nahi"; must be educated, sales experience, comfortable meeting people; work is professional + little technical; CTA comment JOB + city, WhatsApp, Ankita). Topics from what professionals search: side hustle India, job switch after 30, sales career, AI jobs without coding, earn from home town.
+  - Use the Bold Paper look (TEMPLATE v4 in RUNBOOK.md) for long videos too once LongAuto supports it; until then LongAuto.
+  - On Mon/Wed/Fri/Sat the long video takes that day's single YouTube upload (no Short that day).
+- Mon, Wed, Fri, Sat. Run starts 11:30 IST (after the 11:00 reel). Upload as private with publish_at = same day 18:00 IST (YouTube scheduled publish; Indian evening peak 7–10 PM).
+- First thing: schedule the next long run with send_later at the next Mon/Wed/Fri/Sat 11:30 Asia/Kolkata, same message.
 - Gemini voice: rotate keys (gem_voice.py does it). If all keys are out, use Sarvam (Shubh narrator) rather than skipping the video.
 
 ## 0.5 Analytics before every new long video (mandatory, user's instruction 13 Dec 2026)

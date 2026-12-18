@@ -91,3 +91,16 @@ PARTNERSHIP reels (agencies ONLY: digital marketing / IT / web agencies): two op
   - CTA: "Comment JOB + apna shehar/kasba".
   - Caption first line: "<Hub> Jobs | Sales Partner ₹30–35k+ ...", hashtags #<hub>jobs #<hub> #<n1> plus usual.
 - If Gemini is out of quota (before 13:30 IST), use Sarvam for the WHOLE reel (never mix voices).
+
+## TWIST EXPERIMENT — 19 & 20 Dec 2026 (user, 18 Dec 23:20) — applies to ALL 8 reels/day + long videos
+Reference reels (viral, studied 18 Dec): jimhdd_fitness DgkUFAdKRPk (652K likes, 2.9K comments: viewers write "fell right into this one", "caught me off guard", "I trusted my feed" = bait-and-switch ending), olidark01 DgGnpEtxTrc (99.7K: animated miner inches from the diamond stops — twist: "you're still scrolling", calls out the viewer), what_opia Dgy7690N2OP (46.2K: Jenga metaphor "never the last block that breaks you, it's every one you pulled"), your_gym_buddy01 DhEkZcMTPK3 (145.8K, "Get up bro"), jnl.creatives DgvERtQKtkJ (12.3K, cinematic one-word captions "MOVE.", "WHEN").
+Common pattern: EXPECTED setup the viewer thinks they already know -> UNEXPECTED twist that flips it -> the viewer is the character (mirror) -> one short question in caption ("What was your last 'just this once'? 👇").
+Script rules (keep open-loop + buyer-as-hero; only the shape changes):
+1. 0–2 s: a setup that sounds familiar/obvious (e.g. "Is clinic ki receptionist sabse mehnati hai…", "Sales job matlab dhoop mein dhakke…", "Agency ka sabse bada competitor doosri agency hai…").
+2. Scenes 2–3: build that expectation with 1–2 believable details (no product yet).
+3. ~55–65% mark = TWIST scene: flip it in one line ("…aur wahi har mahine ₹40K ka nuksaan kara rahi thi", "…receptionist insaan thi hi nahi", "…asli competitor aapka client hai jo khud AI seekh raha hai"). Visual: red sunburst 'door' or 'stat' scene with a sticker word (TWIST / ULTA / SACH) + punch.
+4. Then the meaning: Couper Ai as guide (custom-coded, client requirement samajh kar).
+5. End = mirror the viewer ("Aapki dukaan mein bhi yahi ho raha hai?") + comment keyword CTA. Caption opens with a one-line question to the viewer.
+Honesty: twists must be plausible and illustrative; never fake results or fake claims about Couper Ai; hiring twist never promises guaranteed income.
+Long videos (Sat professionals, Mon/Wed regular, Fri partnership): cold open with an expected->unexpected twist in the first 20 s, a second twist at mid-point, mirror question before the CTA.
+EVALUATION (06:50 run on Mon 21 Dec): compare twist reels (posted 19–20 Dec) vs baseline R72–R75 on views, skip rate, avg watch time, comments, shares, saves (same slots where possible). If engagement did NOT improve (avg skip not lower AND avg watch not higher AND comments/shares not higher), switch back to the old open-loop story script (keep Bold visuals) and tell the user; if it improved, keep twist and tell the user the numbers.

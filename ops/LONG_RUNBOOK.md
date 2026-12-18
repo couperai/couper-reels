@@ -47,3 +47,6 @@ Runs every day at 10:15 IST (self-chained send_later). For every long video in l
 2. Low = CTR below the channel average (Studio) OR, without Studio, < 10 views in its first 48 h / < 3 views in the last 24 h after that.
 3. If low and the last swap was > 48 h ago: make a new thumbnail with thumbs/oa/thumb_gen.py (2 variants, view them, pick the one with all text in frame) and a new title, inspired by top Indian Hindi business/tech YouTubers' patterns (one strong emotion face, 2–4 word outcome/curiosity text, ₹ number, title and thumbnail say different things, keyword early in title). Push the jpg to couper-reels/thumbs/, update_video_thumbnail + update_video_details (title). Log in long_perf.md (date, old→new, numbers) and tell the user in 2 lines.
 4. Max 1 swap per video per 48 h; keep a version history in long_state.json.
+
+
+## TWIST (user 18 Dec 23:20): every long video from 19 Dec follows the TWIST rules in RUNBOOK.md (expected -> unexpected cold open in first 20 s, second twist at mid-point, mirror question before CTA). Evaluate with the reels on 21 Dec.

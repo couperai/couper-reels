@@ -156,5 +156,16 @@
  "hire_pending": "Hire01_Bold \u2014 REBUILD at 09:20 run with city cluster 0 (Etawah) in hook voice + headline + caption before posting at 10:00",
  "partner_next": 1,
  "partner_posted": [],
- "hire_city_next": 0
+ "hire_city_next": 0,
+ "twist_experiment": {
+  "start": "2026-12-19",
+  "end": "2026-12-20",
+  "evaluate": "2026-12-21 06:50 run",
+  "baseline_reels": [
+   72,
+   73,
+   74,
+   75
+  ]
+ }
 }

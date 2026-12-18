@@ -11,3 +11,8 @@ Note: length 3:08 (target 4–6 min) — next time write 7 parts.
 
 ## 17 Dec 09:20 IST — L4 school fee (tgbslRjnLrs): 160+ impressions, 1 view (per user, Studio) => CTR < 1%.
 Swapped: thumbnail v3 (amazed principal + phone full of "✅ Fee paid ₹4,500", text "FEES KHUD AAYI! / Bina 1 Call Kiye" = outcome/desire instead of problem) and title "School Fees Late Aati Hai? Ye WhatsApp Trick Try Karo 🔥 (Automatic Fee Reminder, Hindi)". Lesson to test: outcome + happy-shock face vs problem + worried face. Re-check views in 48 h.
+
+## Daily check 18 Dec 10:20 IST (28d views)
+rEKni-VUmGE WhatsApp agent: 33 views (36%) — OK, no change. tgbslRjnLrs school fee: no data yet, last swap 17 Dec (<48 h) — wait.
+C0Ylnh68Lc4 voice agent: 1 view in 28 days -> SWAPPED thumb v3 ("MISSED CALL = ₹ GAYA", shocked clinic owner, AI receptionist) + title "Dukaan/Clinic Ke Missed Calls Se Har Mahine Lakhon Ka Nuksaan? AI Receptionist Ka Sach (Hindi) 📞".
+1n18B48oAFs AI search: 12 views (~2/day) -> SWAPPED thumb v3 ("AI NE MERA NAAM NAHI LIYA!") + title "ChatGPT Aapki Dukaan Ka Naam Kyun Nahi Leta? Google Ke Baad Ab AI Search (Hindi) 🤖".

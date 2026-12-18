@@ -1,6 +1,6 @@
 {
- "next_topic": 77,
- "next_reel": 75,
+ "next_topic": 78,
+ "next_reel": 76,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -128,6 +128,16 @@
    "posted_ist": "2026-12-18 20:30",
    "ig": "18070138259795289",
    "fb": "112922483752246_1502158248763750",
+   "yt": "no (Fri long day)",
+   "template": "bold v4"
+  },
+  {
+   "reel": 75,
+   "topic": 77,
+   "name": "Reel75_Home_Sample",
+   "posted_ist": "2026-12-18 22:00",
+   "ig": "18124228459770717",
+   "fb": "112922483752246_1502238552089053",
    "yt": "no (Fri long day)",
    "template": "bold v4"
   }

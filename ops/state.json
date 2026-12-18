@@ -120,5 +120,8 @@
  },
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
- ]
+ ],
+ "hire_next": 1,
+ "hire_posted": [],
+ "hire_pending": "Hire01_SalesPartner (built 18 Dec, post 19 Dec 10:00)"
 }

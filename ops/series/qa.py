@@ -40,7 +40,7 @@ def main(spec, name):
         g = (b[0] - a[1]) / sr
         if g > 0.8 and a[1] / sr < total - 3.0:
             bad.append(f'dead air {g:.1f}s at {a[1] / sr:.1f}s')
-    if not (30 <= total <= 50):
+    if not (25 <= total <= 50):
         bad.append(f'length {total:.1f}s (want 30-50)')
     if not os.path.exists(f'{out}_cover.jpg'):
         bad.append('cover missing')

@@ -64,3 +64,10 @@ User pointed to the Export reel (Dg9jPtPCZc4: ~3k views, 48 comments) as the for
 ## YouTube upload rule (17 Dec 2026) — Windsor trial = 1 YouTube upload per Pacific-time day, resetting at 13:30 IST.
 - Upload to YouTube only AFTER 13:30 IST. Non-long days (Tue/Thu/Sat/Sun): the 15:30 slot run uploads the best recent Short (state.yt_pending or the reel with the best IG numbers) as public with a #shorts title.
 - Mon/Wed/Fri: the long video gets that day's upload — the long run builds in the morning but uploads after 13:30 IST (publish_at 18:00 IST). No Short on those days.
+
+## HIRING reels (user, 18 Dec 2026) — "Couper Ai Sales Partner", 2 per day until 31 Dec 2026
+Posts at 10:00 and 18:00 IST (build runs 09:20 / 17:20, separate send_later chain "HIRING-REEL RUN"); same accounts, same QA, cover, story template; YouTube never (quota).
+Offer (exact, do not exaggerate): stay in your own city; Month 1 = product details + training by Couper Ai; Month 2 = product-wise commission per sale; from Month 3 = fixed salary + fixed % commission for as long as they work with us; earnings "₹30–35k/month tak" (always "tak", never a guarantee). Requirements: educated, sales experience, comfortable meeting people; work is professional and a little technical. Deadline: 31 Dec. What they sell: Couper Ai AI Employee (WhatsApp bot, AI call receptionist, follow-ups) that saves owners' time.
+CTA: Comment "JOB" + city; WhatsApp (Jarvis) +91 96755 47948; talk to AI receptionist Ankita +91 94294 91139.
+Rotate angles daily (never repeat the same script): 1 earnings + structure (h1), 2 "kya aap ye 3 cheezein karte ho?" fit-check, 3 product story (owner's 3 hours saved → why it sells easily), 4 day-in-the-life of a partner (illustrative), 5 FAQ (target? leads? laptop?), 6 deadline countdown "X din baaki". Specs in series/specs/hire/hN.json; state.hire_next.
+Reference style that got 509 likes / 34 comments: erpsolver "ERP बेचने और implement करने का experience है?" — question hook to the exact person, beige paper, bold Hindi text, 3 icon circles.

@@ -1,0 +1,8 @@
+# "Bold Paper" style (studied from erpsolver reel Df3ooQ9Mvx3, 18 Dec) — build our OWN version, no copying their brand/text
+- 1080x1920, ~28-32 s, 10-12 scenes of 2-3 s, hard cuts + quick pop/slide-in (spring, slight overshoot), no cartoon person.
+- Background: off-white paper #F4F1EA with faint 40px grid, halftone dot clusters (top-right, bottom-left), soft pink diagonal blocks in corners. Contrast scenes: red #E4002B with rotating sunburst rays; dark charcoal #1E1F24 with grid.
+- Header every scene: red diamond + "COUPER AI" spaced serif caps (left), small grey tag "SALES PARTNER HIRING" (right), thin rule; top progress bar black with yellow #FFD600 tip.
+- Type: bold slab serif (Bitter/Roboto Slab 800) for English, Noto Sans Devanagari 800 for Hindi; black + red, key word on yellow highlight bar or in tilted white sticker box with black offset shadow.
+- Neo-brutalist cards: 6px black border, 12px hard black/red offset shadow, slight rotate (-2..2 deg), red card with dashed inner border.
+- Bottom: two rows of huge OUTLINE text marquee ("SALES · PARTNER · ₹30K · JOB ·") moving opposite directions, low opacity.
+- Scene ideas: sticker hook question; red sunburst + door opening "ek khaas mauka"; 2x2 icon cards popping (School/Hotel/Restaurant/Clinic = jinhe bechoge); chips row + skeleton card shimmer -> "₹30-35K tak" reveal + honest disclaimer box "kamai aapki sales aur mehnat par — koi guarantee nahi"; dark staircase with person icon climbing (Mahina 1 -> 2 -> 3); 3 circle icons connected by dotted line (Padha-likha / Sales experience / Logon se milna); typed comment box "JOB" + big red down arrow + chevrons; sunburst finale with numbers.

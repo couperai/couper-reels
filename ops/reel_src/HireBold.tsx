@@ -32,7 +32,7 @@ const Ic: React.FC<{n: string; s?: number; c?: string; a?: string}> = ({n, s = 1
     school: <><path d="M20 55 L60 25 L100 55" {...p} /><path d="M30 50 V100 H90 V50" {...p} /><rect x="50" y="72" width="20" height="28" {...p} /><path d="M60 25 V8 L78 13 L60 18" {...p} fill={a} /><rect x="36" y="60" width="9" height="9" fill={a} /><rect x="75" y="60" width="9" height="9" fill={a} /></>,
     hotel: <><rect x="32" y="15" width="56" height="88" {...p} /><path d="M18 103 H102" {...p} />{[0, 1, 2].map(r => [0, 1, 2].map(k => <rect key={`${r}${k}`} x={42 + k * 14} y={27 + r * 18} width="9" height="9" fill={a} />))}<rect x="52" y="82" width="16" height="21" {...p} /></>,
     food: <><path d="M20 80 Q20 38 60 38 Q100 38 100 80 Z" {...p} /><path d="M12 92 H108" {...p} /><circle cx="60" cy="30" r="7" fill={RED} stroke={c} strokeWidth={4} /><path d="M38 70 Q42 52 58 48" stroke={RED} strokeWidth={7} fill="none" strokeLinecap="round" /></>,
-    clinic: <><rect x="18" y="18" width="84" height="84" rx="16" {...p} /><path d="M60 38 V82 M38 60 H82" {...p} stroke={a === YEL ? RED : a} strokeWidth={12} /></>,
+    clinic: <><rect x="18" y="18" width="84" height="84" rx="16" {...p} /><path d="M60 38 V82 M38 60 H82" {...p} stroke={a === YEL || a === '#fff' ? (c === '#fff' ? YEL : RED) : a} strokeWidth={12} /></>,
     user: <><circle cx="60" cy="42" r="17" {...p} /><path d="M27 98 Q27 68 60 68 Q93 68 93 98" {...p} /></>,
     grad: <><path d="M10 48 L60 26 L110 48 L60 70 Z" {...p} /><path d="M30 58 V82 Q60 100 90 82 V58" {...p} /><path d="M104 50 V80" {...p} /><circle cx="104" cy="84" r="5" fill={a} /></>,
     chart: <><path d="M18 100 H104" {...p} /><rect x="26" y="66" width="16" height="30" fill={a} /><rect x="52" y="50" width="16" height="46" fill={a} /><rect x="78" y="34" width="16" height="62" fill={a} /><path d="M24 54 L50 36 L68 44 L98 18 M84 18 H98 V32" {...p} /></>,
@@ -235,6 +235,65 @@ const Body: React.FC<{s: any}> = ({s}) => {
         </div>
         <Pop d={18}><div style={{transform: `translateY(${bob}px)`}}><svg width="200" height="260" viewBox="0 0 200 260"><path d="M60 10 H140 V140 H190 L100 250 L10 140 H60 Z" fill="#111" transform="translate(12,12)" /><path d="M60 10 H140 V140 H190 L100 250 L10 140 H60 Z" fill={RED} stroke="#111" strokeWidth={8} strokeLinejoin="round" /></svg></div></Pop>
       </div>
+    </div>;
+  }
+  if (s.type === 'call') {
+    const ring = (f % 30) / 30;
+    return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
+      <Lines lines={s.lines} v={v} size={104} />
+      <Pop d={8} from="up" style={{margin: '50px auto 0', width: 620}}>
+        <div style={{position: 'relative', background: '#16171B', border: `8px solid ${INK}`, borderRadius: 60, height: 760, boxShadow: `18px 18px 0 ${RED}`, display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 90}}>
+          <div style={{fontFamily: S, fontSize: 36, color: '#aaa'}}>Incoming call</div>
+          <div style={{fontFamily: H, fontWeight: 800, fontSize: 70, color: '#fff', marginTop: 10}}>{s.name}</div>
+          <div style={{position: 'relative', width: 220, height: 220, marginTop: 70, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            {[0, 0.5].map(o => { const r = (ring + o) % 1; return <div key={o} style={{position: 'absolute', width: 220 * (0.6 + r), height: 220 * (0.6 + r), borderRadius: '50%', border: `6px solid ${YEL}`, opacity: 1 - r}} />; })}
+            <div style={{width: 150, height: 150, borderRadius: 75, background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin(f / 2) * 12}deg)`}}><Ic n="phone" s={90} /></div>
+          </div>
+          <Pop d={22} rot={-3} style={{marginTop: 80}}><div style={{background: RED, color: '#fff', fontFamily: S, fontWeight: 800, fontSize: 40, padding: '14px 30px', border: `5px solid ${INK}`, borderRadius: 18, boxShadow: `8px 8px 0 ${YEL}`}}>{s.status}</div></Pop>
+        </div>
+      </Pop>
+    </div>;
+  }
+
+  if (s.type === 'phone') return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
+    <Lines lines={s.lines} v={v} size={100} />
+    <Pop d={6} from="up" style={{marginTop: 46}}>
+      <div style={{border: `8px solid ${INK}`, borderRadius: 40, background: '#EFE7DC', boxShadow: `18px 18px 0 ${INK}`, overflow: 'hidden'}}>
+        <div style={{background: '#075E54', padding: '24px 34px', display: 'flex', alignItems: 'center', gap: 22}}>
+          <div style={{width: 76, height: 76, borderRadius: 38, background: YEL, border: `4px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ic n="user" s={56} c={INK} /></div>
+          <div><div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: '#fff'}}>{s.title}</div><div style={{fontFamily: S, fontSize: 28, color: '#cfe'}}>{s.time || 'online'}</div></div></div>
+        <div style={{padding: '30px 28px', minHeight: 640, display: 'flex', flexDirection: 'column', gap: 22}}>
+          {s.msgs.map((m: any, i: number) => <Pop key={i} d={14 + i * 12} from={m.from === 'b' ? 'right' : 'left'} style={{alignSelf: m.from === 'b' ? 'flex-end' : 'flex-start', maxWidth: '82%'}}>
+            <div style={{background: m.from === 'b' ? '#DCF8C6' : '#fff', border: `4px solid ${INK}`, borderRadius: 24, padding: '18px 26px', fontFamily: S, fontWeight: 600, fontSize: 42, color: INK, boxShadow: `6px 6px 0 ${m.from === 'b' ? RED : INK}`}}>{m.t}</div></Pop>)}
+        </div>
+      </div>
+    </Pop>
+  </div>;
+
+  if (s.type === 'stat') {
+    const n = Math.round(interpolate(f, [8, 34], [0, s.num], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}));
+    return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
+      <Lines lines={s.lines} v={v} size={104} />
+      <Pop d={6} style={{marginTop: 80, textAlign: 'center'}}>
+        <div style={{display: 'inline-block', background: '#fff', border: `8px solid ${INK}`, borderRadius: 36, padding: '40px 60px', boxShadow: `18px 18px 0 ${RED}`, transform: 'rotate(-2deg)'}}>
+          <div style={{fontFamily: H, fontWeight: 900, fontSize: 230, color: RED, lineHeight: 1}}>{s.prefix || ''}{n.toLocaleString('en-IN')}<span style={{fontSize: (s.suffix || '').length > 3 ? 90 : 230}}>{s.suffix || ''}</span></div>
+          <div style={{fontFamily: S, fontWeight: 800, fontSize: 54, color: INK, marginTop: 10}}>{s.label}</div>
+        </div>
+      </Pop>
+      {s.sub && <Pop d={30} rot={2} style={{marginTop: 70, textAlign: 'center'}}><span style={{display: 'inline-block', background: YEL, border: `6px solid ${INK}`, padding: '12px 30px', fontFamily: S, fontWeight: 800, fontSize: 46, color: INK, boxShadow: `10px 10px 0 ${INK}`}}>{s.sub}</span></Pop>}
+    </div>;
+  }
+
+  if (s.type === 'compare') {
+    const card = (side: any, good: boolean, d: number) => <Pop d={d} from={good ? 'right' : 'left'} rot={good ? 2 : -2} style={{flex: 1}}>
+      <div style={{background: good ? INK : '#fff', border: `7px solid ${INK}`, borderRadius: 30, padding: '34px 28px', minHeight: 640, boxShadow: `14px 14px 0 ${good ? YEL : RED}`}}>
+        <div style={{fontFamily: H, fontWeight: 900, fontSize: 64, color: good ? YEL : RED, marginBottom: 30}}>{side.t}</div>
+        {side.items.map((t: string, i: number) => <Pop key={i} d={d + 8 + i * 6} from="up"><div style={{display: 'flex', gap: 16, alignItems: 'flex-start', margin: '0 0 30px', fontFamily: S, fontWeight: 700, fontSize: 42, color: good ? '#fff' : INK, lineHeight: 1.2}}>
+          <span style={{minWidth: 54, height: 54, borderRadius: 27, background: good ? '#25D366' : RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, fontWeight: 900}}>{good ? '✓' : '✗'}</span>{t}</div></Pop>)}
+      </div></Pop>;
+    return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
+      <Lines lines={s.lines} v={v} size={104} />
+      <div style={{display: 'flex', gap: 34, marginTop: 50}}>{card(s.left, false, 6)}{card(s.right, true, 14)}</div>
     </div>;
   }
   return null;

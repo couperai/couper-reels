@@ -1,0 +1,218 @@
+{
+ "template": "bold",
+ "tag": "SALES PARTNER HIRING",
+ "marquee": "SALES · PARTNER · ₹30K · JOB ·",
+ "caption": "Apne shehar mein rehkar ₹30–35k/month tak kamao 💼 | Couper Ai Sales Partner — Hiring (sirf 31 Dec tak)\n\nKya aapko sales ka experience hai aur logon se milna-julna aata hai? 🤝\nCouper Ai businesses ke liye AI Employee banata hai: WhatsApp bot, AI call receptionist aur follow-up system, jo dukaan, clinic, school aur factory ka roz ka 3–4 ghanta bachate hain ⏱️\n\n✅ Kaise kaam karega:\n1️⃣ Pehla mahina: product details + training hum denge\n2️⃣ Doosra mahina: har sale par product-wise commission\n3️⃣ Teesre mahine se: fixed salary + fixed % commission, jab tak aap saath kaam karein\n\n📌 Zaroori: padha-likha hona, sales experience, aur logon se milne ki aadat. Kaam professional aur thoda technical hai.\n⏳ Mauka sirf 31 December tak.\n\n👇 Comment karo \"JOB\" + aapka shehar\n💬 WhatsApp (Jarvis): +91 96755 47948\n📞 Hamari AI receptionist Ankita se baat karein: +91 94294 91139\n\n#jobs #salesjobs #workfromhome #hiring #salesexecutive #partnerprogram #indiajobs #CouperAi #aijobs #businessdevelopment #reelsindia",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "अपने शहर में रहकर",
+     "k": "plain",
+     "size": 96
+    },
+    {
+     "t": "₹30–35K",
+     "k": "red",
+     "size": 190
+    },
+    {
+     "t": "हर महीने तक",
+     "k": "sticker",
+     "size": 90
+    },
+    {
+     "t": "कमाना है?",
+     "k": "plain",
+     "size": 110
+    }
+   ],
+   "icons": [
+    "user",
+    "user",
+    "user",
+    "user",
+    "user"
+   ],
+   "cap": "अपने शहर में रहकर हर महीने तीस से पैंतीस हज़ार रुपये तक कमाना चाहते हो?"
+  },
+  {
+   "type": "door",
+   "bg": "red",
+   "lines": [
+    {
+     "t": "एक खास",
+     "k": "sticker",
+     "size": 100
+    },
+    {
+     "t": "SALES PARTNER",
+     "k": "plain",
+     "size": 120
+    },
+    {
+     "t": "मौका",
+     "k": "red",
+     "size": 130
+    }
+   ],
+   "inside": "31 DEC",
+   "insideSub": "तक joining",
+   "cap": "कूपर एआई लेकर आया है एक खास मौका, सेल्स पार्टनर बनने का।"
+  },
+  {
+   "type": "circles",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "किसके लिए है?",
+     "k": "plain",
+     "size": 120
+    },
+    {
+     "t": "Professional काम",
+     "k": "hl",
+     "size": 96
+    }
+   ],
+   "items": [
+    {
+     "icon": "grad",
+     "t": "पढ़े-लिखे"
+    },
+    {
+     "icon": "chart",
+     "t": "Sales experience"
+    },
+    {
+     "icon": "talk",
+     "t": "लोगों से मिलना"
+    }
+   ],
+   "cap": "अगर आप पढ़े-लिखे हो, सेल्स का एक्सपीरियंस है, और लोगों से मिलना आता है, तो ये काम आपके लिए है।",
+   "foot": [
+    {
+     "t": "काम Professional + थोड़ा Technical",
+     "k": "chip",
+     "size": 110
+    },
+    {
+     "t": "Training हम देंगे ✔",
+     "k": "sticker",
+     "size": 80
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "आप बेचोगे",
+     "k": "plain"
+    },
+    {
+     "t": "AI Employee",
+     "k": "yellow",
+     "size": 100
+    }
+   ],
+   "items": [
+    {
+     "icon": "school",
+     "t": "School"
+    },
+    {
+     "icon": "hotel",
+     "t": "Hotel"
+    },
+    {
+     "icon": "food",
+     "t": "Restaurant"
+    },
+    {
+     "icon": "clinic",
+     "t": "Clinic"
+    }
+   ],
+   "cap": "आप बेचोगे कूपर एआई का एआई एम्प्लॉई, जो स्कूल, होटल, रेस्टोरेंट और क्लिनिक का रोज़ का समय बचाता है।"
+  },
+  {
+   "type": "stairs",
+   "bg": "dark",
+   "lines": [
+    {
+     "t": "ऐसे बढ़ेगी",
+     "k": "plain"
+    },
+    {
+     "t": "कमाई",
+     "k": "yellow",
+     "size": 120
+    }
+   ],
+   "steps": [
+    "महीना 1: Training",
+    "महीना 2: Commission",
+    "महीना 3: Salary + %"
+   ],
+   "cap": "पहले महीने ट्रेनिंग, दूसरे महीने हर सेल पर कमीशन, और तीसरे महीने से फ़िक्स सैलरी के साथ कमीशन।"
+  },
+  {
+   "type": "reveal",
+   "bg": "paper",
+   "chips": [
+    "Training",
+    "Commission",
+    "Salary"
+   ],
+   "lines": [
+    {
+     "t": "आपकी Sales",
+     "k": "red"
+    },
+    {
+     "t": "+ मेहनत",
+     "k": "plain"
+    }
+   ],
+   "top": "महीने के",
+   "big": "₹30–35K",
+   "sub": "तक कमाई",
+   "note": "कमाई आपकी sales और मेहनत पर निर्भर, कोई गारंटी नहीं",
+   "cap": "आपकी सेल्स और मेहनत के हिसाब से, महीने के तीस से पैंतीस हज़ार तक। काम थोड़ा टेक्निकल है, ट्रेनिंग हम देंगे।"
+  },
+  {
+   "type": "cta",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "जुड़ना है?",
+     "k": "plain"
+    },
+    {
+     "t": "कमेंट करो",
+     "k": "hl",
+     "size": 100
+    }
+   ],
+   "kw": "JOB",
+   "kw2": "+ शहर",
+   "contacts": [
+    {
+     "icon": "wa",
+     "l": "WhatsApp",
+     "n": "96755 47948"
+    },
+    {
+     "icon": "phone",
+     "l": "Ankita से बात करें",
+     "n": "94294 91139"
+    }
+   ],
+   "cap": "मौका सिर्फ़ इकतीस दिसंबर तक। कमेंट करो जॉब और अपना शहर, या व्हाट्सऐप पर मैसेज करो।"
+  }
+ ]
+}

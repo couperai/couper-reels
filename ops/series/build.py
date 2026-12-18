@@ -41,9 +41,12 @@ def main(spec_path, name):
     mixin = ''.join(f'[v{i}][w{i}]' for i in range(len(S['scenes']))) + '[bed]'
     filt.append(f'{mixin}amix=inputs={len(S["scenes"]) * 2 + 1}:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5[out]')
     sh(f'ffmpeg -y {" ".join(inputs)} -filter_complex "{";".join(filt)}" -map "[out]" -t {t:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
+    comp = 'ReelAuto'
     props = {'accent': S.get('accent', '#F26B1D'), 'handle': 'Couper Ai', 'dark': S.get('dark', False), 'story': S.get('story', True), 'scenes': scenes}
+    if S.get('template') == 'bold':
+        comp = 'HireBold'; props = {'brand': S.get('brand', 'COUPER AI'), 'tag': S.get('tag', 'SALES PARTNER HIRING'), 'marquee': S.get('marquee', 'SALES · PARTNER · ₹30K · JOB ·'), 'scenes': scenes}
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
-    sh(f'cd {REEL} && npx remotion render src/index.ts ReelAuto {vd}/v.mp4 --props={vd}/props.json --codec=h264 --crf=19 --muted --concurrency=2 --gl=angle --browser-executable={B} --log=error')
+    sh(f'cd {REEL} && npx remotion render src/index.ts {comp} {vd}/v.mp4 --props={vd}/props.json --codec=h264 --crf=19 --muted --concurrency=2 --gl=angle --browser-executable={B} --log=error')
     sh(f'ffmpeg -y -i {vd}/v.mp4 -i {vd}/mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart {OUT}/{name}.mp4')
     sh(f'ffmpeg -y -ss 1.2 -i {OUT}/{name}.mp4 -frames:v 1 -q:v 2 {OUT}/{name}_cover.jpg')
     open(f'{OUT}/{name}_caption.txt', 'w').write(S.get('caption', ''))

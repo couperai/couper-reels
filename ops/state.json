@@ -1,6 +1,6 @@
 {
- "next_topic": 74,
- "next_reel": 72,
+ "next_topic": 75,
+ "next_reel": 73,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -92,10 +92,22 @@
    "voice": "sarvam (gemini 429)"
   }
  ],
- "pending_post": [],
+ "pending_post": [
+  {
+   "reel": 72,
+   "topic": 74,
+   "name": "Reel72_D2C_DMs",
+   "built": "2026-12-17",
+   "qa": "PASS",
+   "note": "missed 17 Dec 15:30 (run interrupted); post at 12:30 slot 18 Dec, caption in series/specs/r72.json"
+  }
+ ],
  "yt_pending": {
   "reel": 69,
   "name": "Reel69_Surat_Textile",
   "when": "after 13:30 IST 17 Dec (15:30 slot run)"
- }
+ },
+ "missed": [
+  "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
+ ]
 }

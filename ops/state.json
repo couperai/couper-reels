@@ -1,6 +1,6 @@
 {
- "next_topic": 76,
- "next_reel": 74,
+ "next_topic": 77,
+ "next_reel": 75,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -17,7 +17,17 @@
    "19:50",
    "21:20"
   ],
-  "set_by_user": "2026-12-15"
+  "set_by_user": "2026-12-15",
+  "extra_ist": {
+   "hiring": [
+    "10:00",
+    "18:00"
+   ],
+   "partner": [
+    "14:00"
+   ],
+   "set_by_user": "2026-12-18"
+  }
  },
  "accounts": {
   "instagram": "17841458405434095",
@@ -110,6 +120,16 @@
    "fb": "112922483752246_1501912415455000",
    "yt": "no (Fri long day)",
    "template": "story v3"
+  },
+  {
+   "reel": 74,
+   "topic": 76,
+   "name": "Reel74_Lab_Report",
+   "posted_ist": "2026-12-18 20:30",
+   "ig": "18070138259795289",
+   "fb": "112922483752246_1502158248763750",
+   "yt": "no (Fri long day)",
+   "template": "bold v4"
   }
  ],
  "pending_post": [],
@@ -123,5 +143,7 @@
  ],
  "hire_next": 1,
  "hire_posted": [],
- "hire_pending": "Hire01_Bold (bold template, spec specs/hire/h1b.json; post 19 Dec 10:00)"
+ "hire_pending": "Hire01_Bold (bold template, spec specs/hire/h1b.json; post 19 Dec 10:00)",
+ "partner_next": 1,
+ "partner_posted": []
 }

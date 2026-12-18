@@ -2,7 +2,7 @@
  "template": "bold",
  "tag": "SALES PARTNER HIRING",
  "marquee": "SALES · PARTNER · ₹30K · JOB ·",
- "caption": "Apne shehar mein rehkar ₹30–35k/month tak kamao 💼 | Couper Ai Sales Partner — Hiring (sirf 31 Dec tak)\n\nKya aapko sales ka experience hai aur logon se milna-julna aata hai? 🤝\nCouper Ai businesses ke liye AI Employee banata hai: WhatsApp bot, AI call receptionist aur follow-up system, jo dukaan, clinic, school aur factory ka roz ka 3–4 ghanta bachate hain ⏱️\n\n✅ Kaise kaam karega:\n1️⃣ Pehla mahina: product details + training hum denge\n2️⃣ Doosra mahina: har sale par product-wise commission\n3️⃣ Teesre mahine se: fixed salary + fixed % commission, jab tak aap saath kaam karein\n\n📌 Zaroori: padha-likha hona, sales experience, aur logon se milne ki aadat. Kaam professional aur thoda technical hai.\n⏳ Mauka sirf 31 December tak.\n\n👇 Comment karo \"JOB\" + aapka shehar\n💬 WhatsApp (Jarvis): +91 96755 47948\n📞 Hamari AI receptionist Ankita se baat karein: +91 94294 91139\n\n#jobs #salesjobs #workfromhome #hiring #salesexecutive #partnerprogram #indiajobs #CouperAi #aijobs #businessdevelopment #reelsindia",
+ "caption": "Apne shehar mein rehkar ₹30–35k/month tak kamao 💼 | Couper Ai Sales Partner — Hiring (sirf 31 Dec tak)\n\nKya aapko sales ka experience hai aur logon se milna-julna aata hai? 🤝\nCouper Ai businesses ke liye AI Employee banata hai: WhatsApp bot, AI call receptionist aur follow-up system, jo dukaan, clinic, school aur factory ka roz ka 3–4 ghanta bachate hain ⏱️\n\n💪 Kamai aapki mehnat ke hisaab se: jitni takat, utni kamai. ₹30–35k se aage bhi, kamai ki koi upper limit nahi (fixed amount ki guarantee nahi).\n🛠️ Hum template product nahi bechte: har client ki requirement samajh kar custom-coded solution banate hain.\n\n✅ Kaise kaam karega:\n1️⃣ Pehla mahina: product details + training hum denge\n2️⃣ Doosra mahina: har sale par product-wise commission\n3️⃣ Teesre mahine se: fixed salary + fixed % commission, jab tak aap saath kaam karein\n\n📌 Zaroori: padha-likha hona, sales experience, aur logon se milne ki aadat. Kaam professional aur thoda technical hai.\n⏳ Mauka sirf 31 December tak.\n\n👇 Comment karo \"JOB\" + aapka shehar\n💬 WhatsApp (Jarvis): +91 96755 47948\n📞 Hamari AI receptionist Ankita se baat karein: +91 94294 91139\n\n#jobs #salesjobs #workfromhome #hiring #salesexecutive #partnerprogram #indiajobs #CouperAi #aijobs #businessdevelopment #reelsindia",
  "scenes": [
   {
    "type": "hook",
@@ -114,9 +114,9 @@
      "k": "plain"
     },
     {
-     "t": "AI Employee",
+     "t": "Custom AI Employee",
      "k": "yellow",
-     "size": 100
+     "size": 90
     }
    ],
    "items": [
@@ -137,7 +137,7 @@
      "t": "Clinic"
     }
    ],
-   "cap": "आप बेचोगे कूपर एआई का एआई एम्प्लॉई, जो स्कूल, होटल, रेस्टोरेंट और क्लिनिक का रोज़ का समय बचाता है।"
+   "cap": "आप बेचोगे कूपर एआई का कस्टम एआई एम्प्लॉई। हम टेम्पलेट नहीं बेचते, हर क्लाइंट की ज़रूरत समझकर कोड करते हैं।"
   },
   {
    "type": "stairs",
@@ -170,19 +170,19 @@
    ],
    "lines": [
     {
-     "t": "आपकी Sales",
+     "t": "जितनी ताकत",
      "k": "red"
     },
     {
-     "t": "+ मेहनत",
+     "t": "उतनी कमाई",
      "k": "plain"
     }
    ],
    "top": "महीने के",
-   "big": "₹30–35K",
-   "sub": "तक कमाई",
-   "note": "कमाई आपकी sales और मेहनत पर निर्भर, कोई गारंटी नहीं",
-   "cap": "आपकी सेल्स और मेहनत के हिसाब से, महीने के तीस से पैंतीस हज़ार तक। काम थोड़ा टेक्निकल है, ट्रेनिंग हम देंगे।"
+   "big": "₹30–35K+",
+   "sub": "मेहनत से आगे भी, कोई limit नहीं",
+   "note": "Fixed amount की guarantee नहीं — कमाई आपकी sales और मेहनत पर",
+   "cap": "कमाई आपकी मेहनत के हिसाब से... जितनी ताकत, उतनी कमाई। तीस-पैंतीस हज़ार से आगे भी, कोई सीमा नहीं।"
   },
   {
    "type": "cta",

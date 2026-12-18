@@ -29,3 +29,13 @@ New ReelAuto template reels: R66 dentist (07:30) 118 views, skip 66%, watch 7.0 
 | 67 Agency | beige v1 | 12:30 | 144 | 59% | 6.9 | 1 |
 | 66 Dentist | beige v1 | 07:30 | 128 | 66% | 6.8 | 1 |
 WINNER: story v3 (big Hindi karaoke headline on top + character + B2B/manufacturer hook). Keep story mode as default; dark v2 dropped. 20:30 slot also looks good (but content differs).
+
+## 18 Dec 19:55 IST (before Reel 74)
+| reel | slot | views | skip | watch s |
+|---|---|---|---|---|
+| 73 Wholesaler | 18 Dec 15:30 | 168 (5 h) | 40% | 10.2 |
+| 72 D2C DMs | 18 Dec 12:30 | 134 (8 h) | 48% | 7.5 |
+| 71 Wedding planner (Sarvam) | 17 Dec 12:30 | 507 | 44% | 12.2 |
+| 70 Hospital bhasha | 17 Dec 07:30 | 243 | 48% | 10.4 |
+Lessons: B2B owner-pain stories (export 3.1k, Surat 1.2k, wedding 507) beat clinic/healthcare (130–243). Skip ~40% when frame 1 is a big number + question.
+CHANGE FOR REEL 74 (lab reports): hook line shortened to a 4-second question ("roz 150 call… kaun-sa sawaal?"), a call scene added right after the hook so frame 1–2 change fast, and the CTA asks for intent (LAB + shehar).

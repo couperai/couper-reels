@@ -1,0 +1,449 @@
+{
+ "title": "Restaurant WhatsApp ordering",
+ "accent": "#F26B1D",
+ "parts": [
+  {
+   "scenes": [
+    {
+     "chapter": "Problem: Zomato/Swiggy commission ka asli hisaab",
+     "type": "coins",
+     "chap": "RESTAURANT",
+     "tag": "RESTAURANT · COMMISSION",
+     "icon": "🍛",
+     "big": "₹1.8 LAKH",
+     "sub": "har mahine commission (example)",
+     "head": "Commission kitna kha raha hai?",
+     "points": [
+      "₹6 lakh online orders",
+      "25–30% commission"
+     ],
+     "cap": "अगर आपका रेस्टोरेंट हर महीने छह लाख रुपये के ऑनलाइन ऑर्डर लेता है, तो करीब एक लाख अस्सी हज़ार रुपये कमीशन में चले जाते हैं। इस वीडियो में मैं बताऊँगा कि व्हाट्सऐप ऑर्डरिंग से इसका बड़ा हिस्सा कैसे बचाया जा सकता है।"
+    },
+    {
+     "type": "stat",
+     "chap": "PROBLEM",
+     "num": 28,
+     "suffix": "%",
+     "label": "average commission (example)",
+     "sub": "har order par",
+     "head": "Har order par katta hai",
+     "points": [
+      "Commission + ads + GST",
+      "Discount bhi aapki jeb se"
+     ],
+     "cap": "हर ऑर्डर पर कमीशन, ऊपर से विज्ञापन और डिस्काउंट का ख़र्च भी आपकी जेब से जाता है।"
+    },
+    {
+     "type": "compare",
+     "chap": "PROBLEM",
+     "left": {
+      "t": "App customer",
+      "items": [
+       "Number nahi milta",
+       "Dobara app se order",
+       "Commission har baar"
+      ]
+     },
+     "right": {
+      "t": "Apna customer",
+      "items": [
+       "Number aapke paas",
+       "Seedha WhatsApp",
+       "Zero commission"
+      ]
+     },
+     "head": "Customer kiska hai?",
+     "points": [
+      "App par customer app ka hai",
+      "WhatsApp par customer aapka"
+     ],
+     "cap": "सबसे बड़ी बात: ऐप पर आया ग्राहक ऐप का होता है, आपका नहीं। उसका नंबर भी आपके पास नहीं होता।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Solution: WhatsApp ordering kaise kaam karta hai",
+     "type": "phone",
+     "chap": "SOLUTION",
+     "title": "Sharma Dhaba",
+     "time": "8:12 PM",
+     "msgs": [
+      {
+       "from": "c",
+       "t": "Menu bhejo"
+      },
+      {
+       "from": "b",
+       "t": "Ye raha menu 📋 Kya order karenge?"
+      },
+      {
+       "from": "c",
+       "t": "2 butter naan, 1 paneer"
+      },
+      {
+       "from": "b",
+       "t": "Total ₹420 ✅ 30 min mein delivery"
+      }
+     ],
+     "head": "Order WhatsApp par",
+     "points": [
+      "Menu turant",
+      "Order + total apne aap",
+      "UPI ya COD"
+     ],
+     "cap": "व्हाट्सऐप ऑर्डरिंग में ग्राहक मैसेज करता है, मेन्यू तुरंत जाता है, ऑर्डर और टोटल अपने आप बनता है, और पेमेंट यूपीआई या कैश ऑन डिलीवरी।"
+    },
+    {
+     "type": "steps",
+     "chap": "HOW",
+     "title": "Kitchen tak kaise pahunchta hai",
+     "items": [
+      "Order confirm",
+      "Kitchen ko print / screen",
+      "Delivery boy ko address"
+     ],
+     "head": "Order ka safar",
+     "points": [
+      "Koi phone nahi uthana",
+      "Galti kam"
+     ],
+     "cap": "ऑर्डर कन्फ़र्म होते ही किचन की स्क्रीन पर दिखता है, और डिलीवरी बॉय को पता और नंबर चला जाता है।"
+    },
+    {
+     "type": "phone",
+     "chap": "HOW",
+     "title": "Regular customer",
+     "time": "Sunday 12:30 PM",
+     "msgs": [
+      {
+       "from": "b",
+       "t": "Namaste Gupta ji 🙏 Pichhle Sunday wala order dobara?"
+      },
+      {
+       "from": "c",
+       "t": "Haan, wahi bhej do"
+      },
+      {
+       "from": "b",
+       "t": "Done ✅ ₹560"
+      }
+     ],
+     "head": "Repeat order 1 tap mein",
+     "points": [
+      "Purana order yaad",
+      "Sunday special offer"
+     ],
+     "cap": "और रेगुलर ग्राहक को कूपर एआई ख़ुद याद दिलाता है: पिछले रविवार वाला ऑर्डर दोबारा भेज दें? एक टैप में ऑर्डर।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Customers ko app se WhatsApp par kaise laayein",
+     "type": "steps",
+     "chap": "SHIFT",
+     "title": "Customer shift karne ke 3 tarike",
+     "items": [
+      "Parcel mein QR card",
+      "Bill par WhatsApp number",
+      "Pehle order par chhota offer"
+     ],
+     "head": "App se apne WhatsApp tak",
+     "points": [
+      "QR: 'Agli baar WhatsApp karo'",
+      "10% off pehle direct order par"
+     ],
+     "cap": "ऐप वाले ग्राहक को अपना बनाने के तीन तरीके: पार्सल में क्यूआर कार्ड, बिल पर व्हाट्सऐप नंबर, और पहले डायरेक्ट ऑर्डर पर छोटा ऑफ़र।"
+    },
+    {
+     "type": "stat",
+     "chap": "SHIFT",
+     "num": 30,
+     "suffix": "%",
+     "label": "customers shift (example)",
+     "sub": "3 mahine mein",
+     "head": "Kitne log aayenge?",
+     "points": [
+      "Sab nahi, par regular log zaroor",
+      "Har shifted order = commission bacha"
+     ],
+     "cap": "सारे ग्राहक नहीं आएँगे, पर रेगुलर ग्राहक ज़रूर आते हैं। उदाहरण के तौर पर अगर तीस प्रतिशत भी आ गए, तो हर ऑर्डर पर कमीशन बचता है।"
+    },
+    {
+     "type": "coins",
+     "chap": "HISAAB",
+     "tag": "EXAMPLE HISAAB",
+     "icon": "💰",
+     "big": "₹54,000",
+     "sub": "har mahine bachat (example)",
+     "head": "Bachat ka hisaab",
+     "points": [
+      "₹1.8 lakh ka 30%",
+      "Saal mein ₹6.5 lakh"
+     ],
+     "cap": "एक लाख अस्सी हज़ार का तीस प्रतिशत, यानी हर महीने करीब चौवन हज़ार रुपये की बचत, और साल में साढ़े छह लाख।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Example: ek dhabe ka poora mahina",
+     "type": "stat",
+     "chap": "EXAMPLE",
+     "num": 40,
+     "label": "online orders roz (example)",
+     "sub": "avg bill ₹500",
+     "head": "Ek example dhaba",
+     "points": [
+      "40 orders roz",
+      "₹500 average bill",
+      "₹6 lakh mahina"
+     ],
+     "cap": "चलिए एक उदाहरण लेते हैं। एक ढाबा, रोज़ चालीस ऑनलाइन ऑर्डर, औसत बिल पाँच सौ रुपये। यानी महीने में करीब छह लाख रुपये के ऑनलाइन ऑर्डर।"
+    },
+    {
+     "type": "phone",
+     "chap": "WEEK 1",
+     "title": "Parcel QR",
+     "time": "",
+     "msgs": [
+      {
+       "from": "c",
+       "t": "QR se aaya hoon, 10% off?"
+      },
+      {
+       "from": "b",
+       "t": "Haan ji 🎁 Menu bhej raha hoon"
+      },
+      {
+       "from": "c",
+       "t": "2 thali bhejo"
+      },
+      {
+       "from": "b",
+       "t": "₹540 ✅ 35 min"
+      }
+     ],
+     "head": "Pehla hafta",
+     "points": [
+      "Parcel QR se pehle orders",
+      "Har order ka number save"
+     ],
+     "cap": "पहले हफ़्ते में पार्सल वाले क्यूआर कार्ड से ग्राहक सीधे व्हाट्सऐप पर आने लगे, और हर ग्राहक का नंबर ढाबे के पास सेव हो गया।"
+    },
+    {
+     "type": "steps",
+     "chap": "WEEK 4",
+     "title": "Ek mahine baad",
+     "items": [
+      "300+ customers ki list",
+      "Sunday ko 1 offer message",
+      "Repeat order 1 tap mein"
+     ],
+     "head": "Mahine ke ant tak",
+     "points": [
+      "Apni customer list",
+      "Hafte mein bas 1 offer"
+     ],
+     "cap": "महीने के अंत तक ढाबे के पास तीन सौ से ज़्यादा ग्राहकों की अपनी लिस्ट थी। रविवार को एक ऑफ़र मैसेज, और ग्राहक एक टैप में दोबारा ऑर्डर कर देते।"
+    },
+    {
+     "type": "compare",
+     "chap": "FARAK",
+     "left": {
+      "t": "Pehle",
+      "items": [
+       "Sab order app se",
+       "Number nahi",
+       "Commission har baar"
+      ]
+     },
+     "right": {
+      "t": "Ab",
+      "items": [
+       "Regular WhatsApp par",
+       "Apni list",
+       "Commission bacha"
+      ]
+     },
+     "head": "Farak",
+     "points": [
+      "Naye log: app",
+      "Purane log: WhatsApp"
+     ],
+     "cap": "फ़र्क़ ये था: नए ग्राहक अब भी ऐप से आते थे, पर पुराने ग्राहक सीधे व्हाट्सऐप पर ऑर्डर करने लगे।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Setup: 5 steps",
+     "type": "steps",
+     "chap": "SETUP",
+     "title": "Setup ke steps",
+     "items": [
+      "WhatsApp Business API number",
+      "Menu + rates upload",
+      "UPI link + delivery area"
+     ],
+     "head": "Step 1–3",
+     "points": [
+      "Official number",
+      "Photo ke saath menu",
+      "Delivery km set"
+     ],
+     "cap": "सेटअप आसान है। पहला, ऑफ़िशियल व्हाट्सऐप बिज़नेस एपीआई नंबर। दूसरा, फ़ोटो के साथ मेन्यू और रेट। तीसरा, यूपीआई लिंक और डिलीवरी एरिया।"
+    },
+    {
+     "type": "steps",
+     "chap": "SETUP",
+     "title": "Step 4–5",
+     "items": [
+      "Kitchen screen / printer",
+      "QR cards print"
+     ],
+     "head": "Step 4–5",
+     "points": [
+      "Kitchen mein order dikhe",
+      "Parcel mein QR"
+     ],
+     "cap": "चौथा, किचन में स्क्रीन या प्रिंटर, ताकि ऑर्डर सीधे दिखे। पाँचवाँ, पार्सल में डालने के लिए क्यूआर कार्ड।"
+    },
+    {
+     "type": "stat",
+     "chap": "SETUP",
+     "num": 7,
+     "suffix": " din",
+     "label": "mein live",
+     "sub": "menu ready ho toh",
+     "head": "Kitna time?",
+     "points": [
+      "7–14 din",
+      "Staff training 1 din"
+     ],
+     "cap": "आम तौर पर सात से चौदह दिन में सिस्टम चालू हो जाता है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "FAQ: aapke sawaal",
+     "type": "call",
+     "chap": "FAQ",
+     "name": "Delivery kaun karega?",
+     "status": "Apna boy ya local partner",
+     "head": "Delivery kaun karega?",
+     "points": [
+      "Apna delivery boy",
+      "Ya local delivery partner"
+     ],
+     "cap": "सवाल: डिलीवरी कौन करेगा? अपना डिलीवरी बॉय, या कोई लोकल डिलीवरी पार्टनर। ऑर्डर और पता अपने आप उन तक पहुँच जाता है।"
+    },
+    {
+     "type": "steps",
+     "chap": "FAQ",
+     "title": "Payment kaise?",
+     "items": [
+      "UPI link",
+      "Cash on delivery",
+      "Bill WhatsApp par"
+     ],
+     "head": "Payment kaise aayega?",
+     "points": [
+      "UPI link turant",
+      "COD bhi chalega"
+     ],
+     "cap": "पेमेंट यूपीआई लिंक से सीधे आपके खाते में, या कैश ऑन डिलीवरी। बिल भी व्हाट्सऐप पर चला जाता है।"
+    },
+    {
+     "type": "stat",
+     "chap": "FAQ",
+     "num": 24,
+     "suffix": "x7",
+     "label": "order lena chalu",
+     "sub": "staff so raha ho tab bhi",
+     "head": "Raat ko order?",
+     "points": [
+      "Kitchen band ho toh pre-order",
+      "Subah ke liye booking"
+     ],
+     "cap": "और अगर रात को किचन बंद है, तो कूपर एआई अगले दिन के लिए प्री ऑर्डर ले लेता है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Galtiyan jo nahi karni",
+     "type": "compare",
+     "chap": "GALTIYAN",
+     "left": {
+      "t": "Galat",
+      "items": [
+       "Personal number se bulk",
+       "Roz offer spam",
+       "Menu purana"
+      ]
+     },
+     "right": {
+      "t": "Sahi",
+      "items": [
+       "Official API",
+       "Hafte mein 1 offer",
+       "Menu updated"
+      ]
+     },
+     "head": "3 galtiyan",
+     "points": [
+      "Number ban ho sakta hai",
+      "Customer block karega"
+     ],
+     "cap": "तीन ग़लतियाँ मत करना। पर्सनल नंबर से बल्क मैसेज मत भेजो, वो बैन हो सकता है। रोज़ ऑफ़र भेजकर ग्राहक को परेशान मत करो। और मेन्यू हमेशा अपडेट रखो।"
+    },
+    {
+     "type": "phone",
+     "chap": "FAQ",
+     "title": "FAQ",
+     "time": "",
+     "msgs": [
+      {
+       "from": "c",
+       "t": "Kya Zomato band kar dun?"
+      },
+      {
+       "from": "b",
+       "t": "Nahi ✅ Dono chalao. App naye customer laata hai, WhatsApp unhe aapka banata hai"
+      }
+     ],
+     "head": "Kya Zomato chhod dun?",
+     "points": [
+      "Nahi, dono chalao",
+      "App = naye log",
+      "WhatsApp = repeat"
+     ],
+     "cap": "क्या ज़ोमैटो या स्विगी बंद कर दूँ? नहीं। दोनों चलाइए। ऐप नए ग्राहक लाता है, और व्हाट्सऐप उन्हें आपका बनाता है।"
+    },
+    {
+     "type": "cta",
+     "chap": "AAPKI BAARI",
+     "kw": "MENU",
+     "big": "Free demo chahiye?",
+     "sub": "Comment karo MENU — demo DM karenge 📩",
+     "head": "Aapke restaurant ke liye",
+     "points": [
+      "Comment: MENU",
+      "Free demo",
+      "couperai.in"
+     ],
+     "cap": "अगर आप अपने रेस्टोरेंट के लिए व्हाट्सऐप ऑर्डरिंग चाहते हैं, तो कमेंट में मेन्यू लिखिए। वीडियो काम का लगा हो तो चैनल सब्सक्राइब कीजिए।"
+    }
+   ]
+  }
+ ]
+}

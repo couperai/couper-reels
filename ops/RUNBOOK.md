@@ -82,3 +82,12 @@ Reference style that got 509 likes / 34 comments: erpsolver "ERP बेचने
 Extra slots: 10:00 HIRING, 14:00 AGENCY PARTNERSHIP, 18:00 HIRING (run starts 09:20 / 13:20 / 17:20). 14:00 is 1.5 h from the 12:30/15:30 reels (no 2 h gap left in the day) — watch its views; if it hurts neighbours, move it.
 HIRING copy additions: "Kamai aapki mehnat ke hisaab se: jitni takat, utni kamai, kamai ki koi upper limit nahi" (keep the honest note: fixed amount ki guarantee nahi). Also: "Hum custom-coded solutions banate hain, template product nahi bechte; client ki requirement samajh kar banate hain."
 PARTNERSHIP reels (agencies ONLY: digital marketing / IT / web agencies): two options — (1) WHITE-LABEL: Couper Ai builds, agency sells under its own brand at its own pricing; (2) COMMISSION partnership: agency refers clients, gets commission per closed deal. Products: WhatsApp bot, AI call receptionist (Ankita), CRM follow-ups, custom automations — all custom-coded per client requirement. CTA: Comment "PARTNER" + agency city; WhatsApp +91 96755 47948; Ankita +91 94294 91139; call/book cal.com/couperai/30min. Specs specs/partner/pN.json; angles rotate: white-label explained, commission math (illustrative, "tak"), "aapke clients already maang rahe hain AI", we do tech you keep client, custom vs template.
+
+## HIRING = CITY-SPECIFIC (user, 18 Dec 2026 21:03)
+- Separate scripts: hiring (specs/hire/hN.json) and partnership/white-label (specs/partner/pN.json) never share a script. Daily total 8 = 5 topic + 2 hiring + 1 partnership.
+- Every hiring reel names ONE city cluster from /home/claude/auto/hire_cities.json (index state.hire_city_next, +1 each hiring reel): hub city + 2-3 nearby districts, so viewers in small towns and villages feel "ye mere shehar ke liye hai".
+  - Voice hook: "<Hub>, <N1>, <N2> aur aas-paas ke kasbon ke padhe-likhe logon ke liye job!" (Devanagari in cap).
+  - Frame 1 headline: hub name big (k red) + "aur aas-paas" chip; header tag "HIRING · <HUB>"; marquee "<HUB> · JOB · SALES ·".
+  - CTA: "Comment JOB + apna shehar/kasba".
+  - Caption first line: "<Hub> Jobs | Sales Partner ₹30–35k+ ...", hashtags #<hub>jobs #<hub> #<n1> plus usual.
+- If Gemini is out of quota (before 13:30 IST), use Sarvam for the WHOLE reel (never mix voices).

@@ -143,7 +143,8 @@
  ],
  "hire_next": 1,
  "hire_posted": [],
- "hire_pending": "Hire01_Bold (bold template, spec specs/hire/h1b.json; post 19 Dec 10:00)",
+ "hire_pending": "Hire01_Bold \u2014 REBUILD at 09:20 run with city cluster 0 (Etawah) in hook voice + headline + caption before posting at 10:00",
  "partner_next": 1,
- "partner_posted": []
+ "partner_posted": [],
+ "hire_city_next": 0
 }

@@ -7,6 +7,18 @@ const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as c
 
 export type Look = {skin?: string; shirt?: string; vest?: string; pants?: string; hair?: string; moustache?: boolean; glasses?: boolean; bald?: boolean; saree?: string; kid?: boolean};
 export const SHARMA: Look = {skin: '#E8A877', shirt: '#9CC9F0', vest: '#24346B', pants: '#7A5134', hair: '#1b1b1f', moustache: true, glasses: true, bald: true};
+export const LOOKS: Record<string, Look> = {
+  sharma: SHARMA,
+  doctor: {skin: '#D9A07A', shirt: '#FFFFFF', vest: '#FFFFFF', pants: '#2B2D42', hair: '#1b1b1f', glasses: true, moustache: false},
+  salon: {skin: '#C98B5E', shirt: '#F72585', vest: '#111111', pants: '#222222', hair: '#1b1b1f', moustache: true},
+  teacher: {skin: '#E0AC85', saree: '#3A86FF', hair: '#1b1b1f', glasses: true},
+  owner_woman: {skin: '#D9A07A', saree: '#C1121F', hair: '#1b1b1f'},
+  shopkeeper: {skin: '#C98B5E', shirt: '#FFBE0B', vest: '#8338EC', pants: '#5C4033', hair: '#1b1b1f', moustache: true},
+  young: {skin: '#D9A07A', shirt: '#06D6A0', vest: '#073B4C', pants: '#1D3557', hair: '#1b1b1f'},
+  hotel: {skin: '#E8A877', shirt: '#FFFFFF', vest: '#7B2CBF', pants: '#222222', hair: '#1b1b1f', moustache: true},
+};
+export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number};
+const looks = (o?: ArtOpt) => LOOKS[o?.look || 'sharma'] || SHARMA;
 
 // Character: origin at feet centre. mood: worry | happy | shock | neutral. arms: angles (deg) for left/right upper arm.
 export const Person: React.FC<{x: number; y: number; s?: number; look?: Look; mood?: string; talk?: boolean; armL?: number; armR?: number; walk?: boolean; flip?: boolean; hold?: 'phone' | 'paper' | 'bag' | null; t0?: number}> = ({x, y, s = 1, look = SHARMA, mood = 'neutral', talk, armL = 10, armR = -10, walk, flip, hold, t0 = 0}) => {
@@ -75,7 +87,7 @@ const Shop: React.FC<{x: number; w: number; c: string; awn: string}> = ({x, w, c
 const Pigeon: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => { const w = Math.sin(t * 0.6) * 18;
   return <g transform={`translate(${x},${y})`}><ellipse rx={26} ry={14} fill="#8a8fa0" stroke={OL} strokeWidth={4} /><path d={`M-6,-4 L-34,${-20 - w} L4,-8 Z`} fill="#6c7184" stroke={OL} strokeWidth={4} /><circle cx={24} cy={-8} r={9} fill="#8a8fa0" stroke={OL} strokeWidth={4} /></g>; };
 
-const Files: React.FC<{x: number; y: number; n: number; seed?: number}> = ({x, y, n, seed = 0}) => <g>
+const Files: React.FC<{x: number; y: number; n: number; seed?: number; box?: boolean}> = ({x, y, n, seed = 0, box}) => box ? <g>{Array.from({length: Math.ceil(n / 2)}, (_, i) => <g key={i}><rect x={x + (i % 2) * 18} y={y - (i + 1) * 70} width={160} height={68} fill="#C68B59" stroke={OL} strokeWidth={5} /><path d={`M${x + (i % 2) * 18 + 60},${y - (i + 1) * 70} v68`} stroke="#8B5A2B" strokeWidth={8} /></g>)}</g> : <g>
   {Array.from({length: n}, (_, i) => <rect key={i} x={x + ((i * 37 + seed) % 23) - 11} y={y - i * 26} width={170} height={24} rx={4}
     fill={['#F4D35E', '#EE964B', '#F95738', '#9BC1BC', '#fff'][(i + seed) % 5]} stroke={OL} strokeWidth={5} />)}
 </g>;
@@ -85,7 +97,8 @@ const Burst: React.FC<{a: string; b: string; f: number}> = ({a, b, f}) => <g>
   <g transform={`translate(540,900) rotate(${f * 0.6})`}>{Array.from({length: 18}, (_, i) => <path key={i} d="M0,0 L-160,-1600 L160,-1600 Z" fill={b} transform={`rotate(${i * 20})`} />)}</g>
 </g>;
 
-export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
+export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) => {
+  const H = looks(opt);
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const pop = (d: number, damp = 10) => spring({frame: f - d, fps, config: {damping: damp, stiffness: 180, mass: 0.7}});
   if (kind === 'street') {
@@ -99,16 +112,16 @@ export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
       {/* our office */}
       <rect x={260} y={640} width={560} height={820} fill="#FFF1D6" stroke={OL} strokeWidth={SW} />
       <rect x={300} y={680} width={480} height={110} rx={12} fill={OL} />
-      <text x={540} y={760} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill="#FFD600">CA OFFICE</text>
+      <text x={540} y={760} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={(opt?.sign || 'OFFICE').length > 10 ? 52 : 70} fill="#FFD600">{opt?.sign || 'OFFICE'}</text>
       <rect x={300} y={830} width={480} height={630} fill="#5b4636" stroke={OL} strokeWidth={SW} />
-      <rect x={340} y={880} width={180} height={200} fill="#fff" stroke={OL} strokeWidth={5} /><text x={430} y={1000} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={80} fill="#D7263D">31</text><text x={430} y={925} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={32} fill={OL}>MARCH</text>
+      <rect x={340} y={880} width={180} height={200} fill="#fff" stroke={OL} strokeWidth={5} /><text x={430} y={1000} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={80} fill="#D7263D">{opt?.cal || '31'}</text><text x={430} y={925} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={32} fill={OL}>{opt?.calSub || 'MARCH'}</text>
       <circle cx={430} cy={975} r={70} fill="none" stroke="#D7263D" strokeWidth={8} opacity={interpolate(f, [40, 50], [0, 1], clamp)} />
-      <Files x={580} y={1420} n={9} /><Files x={620} y={1250} n={5} seed={3} />
+      <Files box={opt?.stack === 'boxes'} x={580} y={1420} n={9} /><Files box={opt?.stack === 'boxes'} x={620} y={1250} n={5} seed={3} />
       <g transform={`translate(0,${-sh * 600})`}><rect x={300} y={830} width={480} height={630} fill="#A7ADB8" stroke={OL} strokeWidth={SW} />
         {Array.from({length: 15}, (_, i) => <path key={i} d={`M300,${870 + i * 40} L780,${870 + i * 40}`} stroke="#7d8390" strokeWidth={6} />)}</g>
       <rect x={0} y={1460} width={1080} height={460} fill="#C9B79C" stroke={OL} strokeWidth={SW} />
       {[0, 1, 2].map(i => <Pigeon key={i} x={(120 + i * 260 + f * (4 + i)) % 1200 - 60} y={420 + i * 70 + Math.sin(f / 6 + i) * 10} t={f + i * 9} />)}
-      <Person x={250} y={1700} s={1.05} mood="worry" talk armR={-160 + Math.sin(f / 5) * 8} armL={20} />
+      <Person look={H} x={250} y={1700} s={1.05} mood="worry" talk armR={-160 + Math.sin(f / 5) * 8} armL={20} />
     </svg>;
   }
   if (kind === 'office') {
@@ -125,9 +138,9 @@ export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
       {/* desk */}
       <rect x={20} y={1420} width={760} height={60} fill="#8B5A2B" stroke={OL} strokeWidth={SW} />
       <rect x={60} y={1480} width={680} height={330} fill="#A0522D" stroke={OL} strokeWidth={SW} />
-      <Person x={330} y={1780} s={0.95} mood="worry" talk armR={-150} armL={-30} />
+      <Person look={H} x={330} y={1780} s={0.95} mood="worry" talk armR={-150} armL={-30} />
       <rect x={20} y={1420} width={760} height={60} fill="#8B5A2B" stroke={OL} strokeWidth={SW} />
-      {[60, 560, 640].map((x, i) => <Files key={x} x={x} y={1400} n={Math.round(interpolate(f, [0, 60], [3, [14, 11, 16][i]], clamp))} seed={i} />)}
+      {[60, 560, 640].map((x, i) => <Files key={x} box={opt?.stack === 'boxes'} x={x} y={1400} n={Math.round(interpolate(f, [0, 60], [3, [14, 11, 16][i]], clamp))} seed={i} />)}
       <g transform={`translate(420,1330) rotate(${ring})`}><rect width={130} height={70} rx={14} fill="#D7263D" stroke={OL} strokeWidth={6} /><rect x={20} y={-30} width={90} height={34} rx={14} fill="#D7263D" stroke={OL} strokeWidth={6} /></g>
       {ring !== 0 && <g stroke={OL} strokeWidth={6}><path d="M570,1330 l30,-20" /><path d="M575,1360 l36,0" /><path d="M400,1330 l-30,-20" /></g>}
     </svg>;
@@ -138,7 +151,7 @@ export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
       <Burst a="#FF4D2E" b="#FFB800" f={f} />
       <g transform={`translate(780,560) scale(${b})`}><circle r={90} fill="#FFF36B" stroke={OL} strokeWidth={SW} /><rect x={-40} y={80} width={80} height={60} rx={10} fill="#999" stroke={OL} strokeWidth={SW} />
         {Array.from({length: 8}, (_, i) => <path key={i} d="M0,-120 L0,-170" stroke={OL} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45})`} />)}</g>
-      <Person x={480} y={2150} s={1.7} mood="shock" armL={-160} armR={-20} hold="paper" />
+      <Person look={H} x={480} y={2150} s={1.7} mood="shock" armL={-160} armR={-20} hold="paper" />
     </svg>;
   }
   if (kind === 'phone') {
@@ -151,7 +164,7 @@ export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
         return <g key={i} transform={`translate(${x},${y}) scale(${1 - t * 0.4}) rotate(${t * 40})`} opacity={1 - t * 0.6}><rect x={-40} y={-50} width={80} height={100} rx={8} fill="#fff" stroke={OL} strokeWidth={5} /><rect x={-26} y={-12} width={52} height={26} rx={4} fill="#D7263D" /><text y={8} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={20} fill="#fff">PDF</text></g>; })}
       {[0, 1].map(i => <Person key={i} x={150 + i * 760} y={1500} s={0.55} mood="happy" t0={i * 20} armR={-150} armL={20}
         look={i ? {skin: '#D9A07A', saree: '#2A9D8F', hair: OL} : {skin: '#C98B5E', shirt: '#E07A5F', vest: '#E07A5F', pants: '#3D405B', hair: OL}} />)}
-      <Person x={420} y={1880} s={1.15} mood="happy" talk armR={-115} armL={15} hold="phone" />
+      <Person look={H} x={420} y={1880} s={1.15} mood="happy" talk armR={-115} armL={15} hold="phone" />
     </svg>;
   }
   if (kind === 'home') {
@@ -167,7 +180,7 @@ export const FreeScene: React.FC<{kind: string}> = ({kind}) => {
       <rect x={0} y={1380} width={1080} height={540} fill="#C9A27A" stroke={OL} strokeWidth={SW} />
       <Person x={880} y={1420} s={0.62} mood="happy" look={{skin: '#D9A07A', saree: '#C1121F', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
       <Person x={980} y={1420} s={0.62} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
-      <Person x={walkX} y={1800} s={1.0} mood="happy" walk talk hold="bag" armR={10} armL={Math.sin(f * 0.35) * 20} />
+      <Person look={H} x={walkX} y={1800} s={1.0} mood="happy" walk talk hold="bag" armR={10} armL={Math.sin(f * 0.35) * 20} />
     </svg>;
   }
   return null;

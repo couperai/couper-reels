@@ -1,9 +1,9 @@
 import React from 'react';
-import {FreeScene} from './FreeArt';
+import {FreeScene, ArtOpt} from './FreeArt';
 import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile} from 'remotion';
 
 // "Toon Story" template: full-bleed cartoon scenes, punch-in cuts, karaoke captions, sticker headlines.
-export type ToonScene = {img?: string; art?: string; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
+export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
   badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string};
   msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]}};
@@ -48,7 +48,7 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
   const hp = pop(f, 3, fps, 9);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <AbsoluteFill style={{transform: `translate(${x + sh}px, ${sh * 0.6}px) scale(${punch * z})`, filter: `blur(${blur}px) ${s.dark ? 'brightness(0.45)' : ''}`}}>
-      {s.art ? <FreeScene kind={s.art} /> : <Img src={staticFile(s.img!)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />}
+      {s.art ? <FreeScene kind={s.art} opt={s.opt} /> : <Img src={staticFile(s.img!)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%)'}} />
     {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `scale(${hp}) rotate(${-3 + (idx % 2) * 6}deg)`}}>

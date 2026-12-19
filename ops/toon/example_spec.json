@@ -1,0 +1,128 @@
+{
+ "template": "toon",
+ "caption": "test",
+ "scenes": [
+  {
+   "head": "MARCH आ गया 😰",
+   "headTone": "yel",
+   "move": "in",
+   "cap": "आगरा, सुबह 9 बजे। CA साहब ने shutter उठाया... और March आ गया।",
+   "art": "street",
+   "say": "आगरा, सुबह नौ बजे। सीए साहब ने शटर उठाया... और मार्च आ गया।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  },
+  {
+   "head": "Documents कहाँ? 🤯",
+   "headTone": "red",
+   "move": "left",
+   "badge": {
+    "t": "clients pending",
+    "tone": "loss",
+    "num": 40
+   },
+   "cap": "Office में लाइन लग गई। पर 40 client के documents अभी तक नहीं आए।",
+   "art": "office",
+   "say": "ऑफ़िस में लाइन लग गई। पर चालीस क्लाइंट के डॉक्युमेंट अभी तक नहीं आए।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  },
+  {
+   "head": "TWIST 😳",
+   "headTone": "yel",
+   "move": "in",
+   "shake": true,
+   "cap": "Twist ये है... client आलसी नहीं थे। उन्हें किसी ने बताया ही नहीं कि कौन-सा कागज़ चाहिए।",
+   "art": "twist",
+   "say": "ट्विस्ट ये है... क्लाइंट आलसी नहीं थे। उन्हें किसी ने बताया ही नहीं कि कौन-सा कागज़ चाहिए।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  },
+  {
+   "head": "WhatsApp पर ✅",
+   "headTone": "green",
+   "move": "right",
+   "msgs": [
+    {
+     "from": "b",
+     "t": "Sharma ji, Form 16 bhejiye 📄"
+    },
+    {
+     "from": "c",
+     "t": "📎 Form16.pdf"
+    },
+    {
+     "from": "b",
+     "t": "Mil gaya ✅"
+    }
+   ],
+   "cap": "अब Couper Ai हर client को WhatsApp पर उसकी list भेजता है, और documents अपने आप file में।",
+   "art": "phone",
+   "say": "अब कूपर एआई हर क्लाइंट को व्हाट्सऐप पर उसकी लिस्ट भेजता है, और डॉक्युमेंट अपने आप फ़ाइल में।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  },
+  {
+   "head": "नतीजा 🎉",
+   "headTone": "green",
+   "move": "out",
+   "badge": {
+    "t": "files complete",
+    "tone": "gain",
+    "num": 38,
+    "suffix": "/40"
+   },
+   "cap": "नतीजा: 15 March तक 38 files पूरी, और CA साहब शाम 6 बजे घर।",
+   "art": "home",
+   "say": "नतीजा: पंद्रह मार्च तक अड़तीस फ़ाइलें पूरी, और सीए साहब शाम छह बजे घर।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  },
+  {
+   "dark": true,
+   "move": "in",
+   "cta": {
+    "kw": "FILE",
+    "contacts": [
+     {
+      "l": "WhatsApp",
+      "n": "96755 47948"
+     },
+     {
+      "l": "Ankita AI",
+      "n": "94294 91139"
+     }
+    ]
+   },
+   "cap": "CA office चलाते हो? Comment करो FILE, और अपना शहर लिखो।",
+   "art": "phone",
+   "say": "सीए ऑफ़िस चलाते हो, तो कमेंट करो फ़ाइल, और अपना शहर लिखो।",
+   "opt": {
+    "look": "sharma",
+    "sign": "CA OFFICE",
+    "cal": "31",
+    "calSub": "MARCH"
+   }
+  }
+ ]
+}

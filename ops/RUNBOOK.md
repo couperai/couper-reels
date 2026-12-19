@@ -128,3 +128,29 @@ LESSONS: (1) show the REAL product working (screen recording) + an EXACT price; 
 - Toon template: /home/claude/reel/src/auto/Toon.tsx (comp "Toon"), images in reel/public/toon, audio mix script pattern in /home/claude/toon. Props example ops/toon/toon.json.
 - User rule: NO paid APIs. OpenAI images = paid, Gemini image models = limit 0 on free tier. Free-only path being built (code-drawn SVG cartoon characters). Until user approves the free version, keep Bold for scheduled reels.
 - 21:40: FREE Toon sample made = Toon comp with scene "art" (street/office/twist/phone/home) drawn by code in reel/src/auto/FreeArt.tsx (Person rig: moods worry/happy/shock, talk, walk, hold phone/paper/bag). Zero API cost except Gemini TTS free. Awaiting user OK to switch daily reels to it.
+
+## ★ LOCKED 19 Dec 21:32 – TEMPLATE v5 "TOON FREE" for ALL reels (topic 5 + hiring 2 + partner 1) ★
+User: "ise lock karo next reels ke liye ToonFree… har reel me kuch na kuch improvement karte rehana."
+This REPLACES Bold Paper / Iso / OpenAI images for every reel. NO paid APIs (no OpenAI images, no paid Gemini). Voice: Gemini Puck free → Sarvam fallback (whole reel).
+Spec ("template":"toon"), built by build.py → comp Toon (reel/src/auto/Toon.tsx + FreeArt.tsx):
+{"template":"toon","caption":"...","scenes":[
+ {"art":"street|office|twist|phone|home","opt":{"look":"sharma|doctor|salon|teacher|owner_woman|shopkeeper|young|hotel","sign":"SHOP NAME","cal":"31","calSub":"MARCH","stack":"files|boxes"},
+  "head":"sticker headline + emoji","headTone":"yel|red|green","move":"in|out|left|right","shake":bool,
+  "badge":{"t":"label","tone":"loss|gain","num":40,"suffix":"/40"}, "msgs":[{"from":"b|c","t":"..."}],
+  "cap":"on-screen karaoke caption (Hinglish, digits ok)", "say":"Devanagari voice text, numbers as words"},
+ ... last scene: {"art":"phone","dark":true,"cta":{"kw":"WORD","contacts":[{"l":"WhatsApp","n":"96755 47948"},{"l":"Ankita AI","n":"94294 91139"}]},"cap":..,"say":..}]}
+Story = twist arc: 1 hook (street/office, problem) → 2 pain (loss badge red) → 3 TWIST (twist art, shake) → 4 solution (phone + WhatsApp msgs) → 5 result (home, gain badge green) → 6 CTA.
+Hiring/partner reels use the same template: hero look "young" (sales partner) / "shopkeeper"/"owner_woman" for agency owner; city cluster name in sign/caption.
+Audio bed files live in /home/claude/toon (drums.wav, bass.wav, whoosh.wav, pop.wav) – backup in ops/toon.
+Rules kept: never empty frame, gain green / loss dark red, India/₹ only, QA must PASS, comment KEYWORD + shehar.
+
+### CONTINUOUS IMPROVEMENT (mandatory every reel)
+Each reel must add at least ONE concrete improvement over the previous Toon reel and log it in /home/claude/auto/toon_improvements.md
+(date, reel, what changed, why, file touched). Rotate through ideas, test one at a time, keep what lifts views/comments (check perf.md):
+- new art kinds (clinic, school gate, restaurant, salon chair, shop counter, hotel desk, gym, site office) in FreeArt.tsx
+- more character poses/expressions (angry, crying-comic, celebrating jump), lip-sync to voice loudness, eye direction
+- props per niche (stethoscope, scissors, school bag, plates), crowd variety, weather/time-of-day
+- caption polish (emphasis words in green/red), emoji stickers, speed ramps, zoom punch on numbers
+- SFX variety (cash register on ₹ gain, phone ring, crowd murmur), music variations (tempo per mood)
+- hook tests: puzzle hook, question hook, shock number hook – compare in perf.md
+Never break existing art kinds/props schema (back-compatible changes only).

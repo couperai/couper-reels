@@ -1,0 +1,202 @@
+{
+ "template": "bold",
+ "tag": "HIRING · LUCKNOW",
+ "marquee": "LUCKNOW · JOB · SALES ·",
+ "caption": "Lucknow, Barabanki, Sitapur, Unnao Jobs 💼 | Couper Ai Sales Partner — apne shehar mein ₹30–35k+ (sirf 31 Dec tak)\n\nSabko lagta hai is kaam ke liye MBA ya coding chahiye 🎓 TWIST: agar aapne kabhi insurance, property, mobile ya coaching admission becha hai, toh aap already aadhe ready ho 👀\n\nCouper Ai businesses ke liye custom AI Employee banata hai: WhatsApp bot, AI call receptionist aur follow-up system ⏱️\n🛠️ Hum template product nahi bechte: har client ki requirement samajh kar custom-coded solution banate hain.\n\n✅ Kaise kaam karega:\n1️⃣ Mahina 1: product details + training (hum denge)\n2️⃣ Mahina 2: har sale par product-wise commission\n3️⃣ Mahina 3 se: fixed salary + fixed % commission, jab tak saath kaam karein\n\n💪 Jitni takat, utni kamai: ₹30–35k se aage bhi, koi upper limit nahi (fixed amount ki guarantee nahi).\n🎯 Padhe-likhe, sales ka experience, logon se milna-julna aata ho. Kaam professional aur thoda technical.\n\n❓ Aapne pehle kya becha hai? Comment mein batao 👇\n👇 Comment karo \"JOB\" + apna shehar/kasba (Lucknow, Barabanki, Sitapur, Unnao ya aas-paas)\n💬 WhatsApp (Jarvis): +91 96755 47948\n📞 Ankita (AI receptionist): +91 94294 91139\n⏳ Mauka sirf 31 Dec tak\n\n#lucknowjobs #lucknow #barabanki #sitapur #unnao #upjobs #salesjobs #jobsinlucknow #salespartner #CouperAi #hiring",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "लखनऊ · बाराबंकी",
+     "k": "red",
+     "size": 125
+    },
+    {
+     "t": "सीतापुर · उन्नाव",
+     "k": "red",
+     "size": 125
+    },
+    {
+     "t": "और आस-पास",
+     "k": "chip",
+     "size": 100
+    },
+    {
+     "t": "वालों के लिए JOB!",
+     "k": "sticker",
+     "size": 100
+    }
+   ],
+   "icons": [
+    "user",
+    "user",
+    "user",
+    "user",
+    "user"
+   ],
+   "cap": "लखनऊ, बाराबंकी, सीतापुर, उन्नाव और आस-पास के कस्बों के पढ़े-लिखे लोगों के लिए जॉब!"
+  },
+  {
+   "type": "circles",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "सबको लगता है",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "इसके लिए चाहिए...",
+     "k": "yellow",
+     "size": 95
+    }
+   ],
+   "items": [
+    {
+     "icon": "grad",
+     "t": "MBA"
+    },
+    {
+     "icon": "bolt",
+     "t": "Coding"
+    },
+    {
+     "icon": "bag",
+     "t": "बड़ा शहर"
+    }
+   ],
+   "cap": "सबको लगता है इस काम के लिए एमबीए, कोडिंग, या बड़ा शहर चाहिए।"
+  },
+  {
+   "type": "door",
+   "bg": "red",
+   "lines": [
+    {
+     "t": "पर सच",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "उल्टा है!",
+     "k": "sticker",
+     "size": 130
+    }
+   ],
+   "inside": "पहले कुछ बेचा?",
+   "insideSub": "insurance · property · coaching",
+   "cap": "पर सच उल्टा है... अगर आपने कभी इंश्योरेंस, प्रॉपर्टी, मोबाइल या कोचिंग एडमिशन बेचा है, तो आप आधे तैयार हो।"
+  },
+  {
+   "type": "cards",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "अब बेचोगे",
+     "k": "plain"
+    },
+    {
+     "t": "Custom AI Employee",
+     "k": "yellow",
+     "size": 90
+    }
+   ],
+   "items": [
+    {
+     "icon": "school",
+     "t": "School"
+    },
+    {
+     "icon": "hotel",
+     "t": "Hotel"
+    },
+    {
+     "icon": "food",
+     "t": "Restaurant"
+    },
+    {
+     "icon": "clinic",
+     "t": "Clinic"
+    }
+   ],
+   "cap": "अब बेचोगे कूपर एआई का कस्टम एआई एम्प्लॉई। हम टेम्पलेट नहीं बेचते, हर क्लाइंट की ज़रूरत समझकर कोड करते हैं।"
+  },
+  {
+   "type": "stairs",
+   "bg": "dark",
+   "lines": [
+    {
+     "t": "ऐसे बढ़ेगी",
+     "k": "plain"
+    },
+    {
+     "t": "कमाई",
+     "k": "yellow",
+     "size": 120
+    }
+   ],
+   "steps": [
+    "महीना 1: Training",
+    "महीना 2: Commission",
+    "महीना 3: Salary + %"
+   ],
+   "cap": "पहले महीने ट्रेनिंग, दूसरे महीने हर सेल पर कमीशन, और तीसरे महीने से फ़िक्स सैलरी के साथ कमीशन।"
+  },
+  {
+   "type": "reveal",
+   "bg": "paper",
+   "chips": [
+    "पढ़े-लिखे",
+    "Sales exp.",
+    "मिलनसार"
+   ],
+   "lines": [
+    {
+     "t": "जितनी ताकत",
+     "k": "red"
+    },
+    {
+     "t": "उतनी कमाई",
+     "k": "plain"
+    }
+   ],
+   "top": "महीने के",
+   "big": "₹30–35K+",
+   "sub": "मेहनत से आगे भी, कोई limit नहीं",
+   "note": "Fixed amount की guarantee नहीं — कमाई आपकी sales और मेहनत पर",
+   "cap": "जितनी ताकत, उतनी कमाई। तीस-पैंतीस हज़ार से आगे भी, कोई सीमा नहीं। काम प्रोफ़ेशनल और थोड़ा टेक्निकल है।"
+  },
+  {
+   "type": "cta",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "आपने पहले क्या बेचा?",
+     "k": "plain",
+     "size": 95
+    },
+    {
+     "t": "कमेंट करो",
+     "k": "hl",
+     "size": 100
+    }
+   ],
+   "kw": "JOB",
+   "kw2": "+ कस्बा",
+   "contacts": [
+    {
+     "icon": "wa",
+     "l": "WhatsApp",
+     "n": "96755 47948"
+    },
+    {
+     "icon": "phone",
+     "l": "Ankita से बात करें",
+     "n": "94294 91139"
+    }
+   ],
+   "cap": "आपने पहले क्या बेचा है, कमेंट में बताओ, और लिखो जॉब के साथ अपना कस्बा। मौका सिर्फ़ इकतीस दिसंबर तक।"
+  }
+ ]
+}

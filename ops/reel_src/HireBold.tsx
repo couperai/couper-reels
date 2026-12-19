@@ -293,7 +293,7 @@ const Body: React.FC<{s: any}> = ({s}) => {
       </div></Pop>;
     return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
       <Lines lines={s.lines} v={v} size={104} />
-      <div style={{display: 'flex', gap: 34, marginTop: 50}}>{card(s.left, false, 6)}{card(s.right, true, 14)}</div>
+      <div style={{display: 'flex', gap: 34, marginTop: 50}}>{card(s.left, !!s.neutral, 6)}{card(s.right, true, 14)}</div>
     </div>;
   }
   return null;

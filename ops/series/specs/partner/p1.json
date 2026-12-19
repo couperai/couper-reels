@@ -1,0 +1,244 @@
+{
+ "template": "bold",
+ "tag": "AGENCY PARTNERSHIP",
+ "marquee": "AGENCY · WHITE-LABEL · PARTNER ·",
+ "caption": "Digital agency owners: aapka sabse bada competitor doosri agency nahi hai… 👀 | White-label AI + commission partnership (sirf agencies ke liye)\n\nSabko lagta hai khatra bagal wali agency se hai. TWIST: asli khatra aapka apna client hai, jo ab khud AI tools try kar raha hai aur poochta hai: \"Aap ye WhatsApp bot / AI calling bana sakte ho?\" 😳 Agar aap 'na' bolo, woh kisi aur ke paas chala jaata hai.\n\n🤝 Couper Ai ke saath 2 raaste:\n1️⃣ WHITE-LABEL: hum banate hain, aap apne brand aur apni pricing par bechte ho\n2️⃣ COMMISSION: aap client laao, har closed deal par commission\n\n🛠️ Products: WhatsApp AI bot, AI call receptionist (Hindi), CRM follow-ups, custom automations. Hum template product nahi bechte: har client ki requirement samajh kar custom-coded system banate hain.\n\n❓ Pichhle mahine aapke kitne clients ne \"AI\" ke baare mein poocha?\n👇 Comment karo \"PARTNER\" + aapki agency ka shehar\n💬 WhatsApp: +91 96755 47948 | 📞 Ankita (AI receptionist): +91 94294 91139\n\n#digitalagency #marketingagency #whitelabel #agencyowner #agencygrowth #aiautomation #whatsappautomation #b2bpartnership #CouperAi #reelsindia",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "Agency owners",
+     "k": "chip",
+     "size": 90
+    },
+    {
+     "t": "आपका सबसे बड़ा",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "COMPETITOR",
+     "k": "red",
+     "size": 135
+    },
+    {
+     "t": "कौन है?",
+     "k": "sticker",
+     "size": 110
+    }
+   ],
+   "icons": [
+    "bag",
+    "bag",
+    "bag",
+    "bag",
+    "bag"
+   ],
+   "cap": "डिजिटल एजेंसी चलाते हो? बताओ, आपका सबसे बड़ा कॉम्पिटिटर कौन है?"
+  },
+  {
+   "type": "circles",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "सबको लगता है",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "बगल वाली agency",
+     "k": "yellow",
+     "size": 95
+    }
+   ],
+   "items": [
+    {
+     "icon": "chart",
+     "t": "सस्ता rate"
+    },
+    {
+     "icon": "bag",
+     "t": "Client छीने"
+    },
+    {
+     "icon": "talk",
+     "t": "Price war"
+    }
+   ],
+   "cap": "सबको लगता है ख़तरा बगल वाली एजेंसी से है, जो सस्ते रेट पर आपके क्लाइंट छीन लेती है।"
+  },
+  {
+   "type": "door",
+   "bg": "red",
+   "lines": [
+    {
+     "t": "पर असली ख़तरा",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "उल्टा है!",
+     "k": "sticker",
+     "size": 130
+    }
+   ],
+   "inside": "आपका CLIENT",
+   "insideSub": "जो खुद AI सीख रहा है",
+   "cap": "पर ट्विस्ट ये है... असली ख़तरा आपका अपना क्लाइंट है, जो पूछता है: आप एआई बॉट बना सकते हो? और आप ना बोलो, तो वो कहीं और चला जाता है।"
+  },
+  {
+   "type": "compare",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "Couper Ai के साथ",
+     "k": "plain"
+    },
+    {
+     "t": "2 रास्ते",
+     "k": "hl"
+    }
+   ],
+   "left": {
+    "t": "White-label",
+    "items": [
+     "Hum banate",
+     "Aapka brand",
+     "Aapki pricing"
+    ]
+   },
+   "right": {
+    "t": "Commission",
+    "items": [
+     "Aap client laao",
+     "Hum deliver",
+     "Har deal par %"
+    ]
+   },
+   "cap": "कूपर एआई के साथ दो रास्ते: व्हाइट-लेबल, जहाँ हम बनाते हैं और आप अपने ब्रांड और प्राइस पर बेचते हो। या कमीशन, जहाँ आप क्लाइंट लाओ और हर डील पर कमीशन।",
+   "neutral": true
+  },
+  {
+   "type": "cards",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "आपके clients को",
+     "k": "plain",
+     "size": 100
+    },
+    {
+     "t": "Custom AI",
+     "k": "yellow",
+     "size": 100
+    }
+   ],
+   "items": [
+    {
+     "icon": "wa",
+     "t": "WhatsApp bot"
+    },
+    {
+     "icon": "phone",
+     "t": "AI Calling"
+    },
+    {
+     "icon": "chart",
+     "t": "CRM"
+    },
+    {
+     "icon": "talk",
+     "t": "Follow-ups"
+    }
+   ],
+   "cap": "व्हाट्सऐप एआई बॉट, हिंदी में एआई कॉल रिसेप्शनिस्ट, सीआरएम और फ़ॉलो-अप। सब कस्टम-कोडेड, हर क्लाइंट की ज़रूरत के हिसाब से।"
+  },
+  {
+   "type": "stat",
+   "bg": "dark",
+   "lines": [
+    {
+     "t": "आपको tech",
+     "k": "plain",
+     "size": 100
+    },
+    {
+     "t": "नहीं सीखनी",
+     "k": "yellow"
+    }
+   ],
+   "num": 0,
+   "suffix": " developers",
+   "label": "hire karne ki zaroorat nahi",
+   "sub": "client aapka, tech humari",
+   "cap": "आपको डेवलपर रखने की ज़रूरत नहीं। क्लाइंट आपका रहेगा, टेक्नोलॉजी हमारी।"
+  },
+  {
+   "type": "hook",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "अब सवाल आपसे:",
+     "k": "plain",
+     "size": 100
+    },
+    {
+     "t": "पिछले महीने",
+     "k": "red",
+     "size": 120
+    },
+    {
+     "t": "कितने clients ने",
+     "k": "plain",
+     "size": 100
+    },
+    {
+     "t": "AI पूछा?",
+     "k": "sticker",
+     "size": 110
+    }
+   ],
+   "icons": [
+    "user",
+    "user",
+    "user",
+    "user",
+    "user"
+   ],
+   "cap": "अब सवाल आपसे... पिछले महीने आपके कितने क्लाइंट्स ने एआई के बारे में पूछा?"
+  },
+  {
+   "type": "cta",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "Agency चलाते हो?",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "कमेंट करो",
+     "k": "hl",
+     "size": 100
+    }
+   ],
+   "kw": "PARTNER",
+   "kw2": "+ शहर",
+   "contacts": [
+    {
+     "icon": "wa",
+     "l": "WhatsApp",
+     "n": "96755 47948"
+    },
+    {
+     "icon": "phone",
+     "l": "Ankita से बात करें",
+     "n": "94294 91139"
+    }
+   ],
+   "cap": "एजेंसी चलाते हो, तो कमेंट करो पार्टनर, और अपना शहर लिखो। डिटेल्स व्हाट्सऐप पर।"
+  }
+ ]
+}

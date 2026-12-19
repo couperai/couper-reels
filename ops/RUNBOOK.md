@@ -122,3 +122,9 @@ Use as a TWIST variant: 1 of the 5 topic reels/day may open with a 2-second owne
 LESSONS: (1) show the REAL product working (screen recording) + an EXACT price; (2) one hero offer repeated many times beats a new industry every reel; (3) value/checklist reels with "comment WORD -> get it" create mass comments; (4) puzzle hook; (5) founder face/voice builds trust.
 
 ## SCULTA 3D (installed 19 Dec, user asked): open-source GPL-3 pure-Rust 3D modeling engine for AI agents (github wrong-nebula/sculta, npm sculta-3d v0.4.7 in /home/claude/sculta). Write a .sculta script -> `npx sculta eval --strict --scene --out X.glb --render X.png --view iso file.sculta` -> copy GLB to reel/public/models/ -> HireBold scene type "model3d" (model: "models/X.glb", lines, badge) shows it rotating in 3D. text3d supports only A-Z 0-9. Sample: out/auto/Sample_Sculta3D.mp4. Restore: npm i sculta-3d in /home/claude/sculta; GLB backups in ops/reel_src/public_models/.
+
+## 19 Dec 21:27 – TOON template (user: "Sample toon best hai")
+- Reel 80 (topic 82 CA March) posted early as Toon style; the 22:00 slot of 19 Dec is DONE – the 21:20 run must SKIP posting.
+- Toon template: /home/claude/reel/src/auto/Toon.tsx (comp "Toon"), images in reel/public/toon, audio mix script pattern in /home/claude/toon. Props example ops/toon/toon.json.
+- User rule: NO paid APIs. OpenAI images = paid, Gemini image models = limit 0 on free tier. Free-only path being built (code-drawn SVG cartoon characters). Until user approves the free version, keep Bold for scheduled reels.
+- 21:40: FREE Toon sample made = Toon comp with scene "art" (street/office/twist/phone/home) drawn by code in reel/src/auto/FreeArt.tsx (Person rig: moods worry/happy/shock, talk, walk, hold phone/paper/bag). Zero API cost except Gemini TTS free. Awaiting user OK to switch daily reels to it.

@@ -1,6 +1,6 @@
 {
- "next_topic": 82,
- "next_reel": 80,
+ "next_topic": 83,
+ "next_reel": 81,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -239,5 +239,8 @@
    74,
    75
   ]
+ },
+ "slot_done": {
+  "2026-12-19 22:00": "Reel80 Toon CA March posted early 21:27 IST (IG 17920850973493094, FB 112922483752246_1503237991989109)"
  }
 }

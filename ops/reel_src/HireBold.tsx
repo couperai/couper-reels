@@ -1,5 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, spring, interpolate, Easing} from 'remotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile, delayRender, continueRender} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
 
 // "Bold Paper" template: neo-brutalist paper look, sticker headlines, hard shadows, outline marquee.
 export type BoldProps = {brand?: string; tag?: string; marquee?: string; scenes: any[]};
@@ -110,6 +113,23 @@ const Circle: React.FC<{n: string; bg: string; d: number; s?: number; label?: st
       <Ic n={n} s={s * 0.55} c={bg === '#fff' ? INK : '#fff'} a={bg === YEL ? RED : bg === '#fff' ? RED : YEL} /></div>
     {label && <div style={{fontFamily: S, fontWeight: 700, fontSize: 38, color: v === 'paper' ? INK : '#fff', textAlign: 'center', maxWidth: s + 60, lineHeight: 1.15}}>{label}</div>}
   </Pop>;
+
+/* ---------------- 3D model (Sculta GLB) ---------------- */
+const Model3D: React.FC<{src: string}> = ({src}) => {
+  const f = useCurrentFrame();
+  const [scene, setScene] = React.useState<THREE.Group | null>(null);
+  const [h] = React.useState(() => delayRender('glb'));
+  React.useEffect(() => { new GLTFLoader().load(staticFile(src), (g) => { setScene(g.scene); continueRender(h); }, undefined, () => continueRender(h)); }, [src, h]);
+  const intro = spring({frame: f, fps: 30, config: {damping: 12}});
+  return <ThreeCanvas width={1080} height={1100} camera={{position: [0, 0.6, 3.2], fov: 40}}>
+    <ambientLight intensity={0.9} />
+    <directionalLight position={[2, 3, 4]} intensity={2.2} />
+    <directionalLight position={[-3, 1, -2]} intensity={0.8} color={'#FFD600'} />
+    {scene && <group rotation={[0.1, interpolate(f, [0, 150], [-0.7, 0.7]), 0]} scale={interpolate(intro, [0, 1], [0.3, 0.95])} position={[-0.15, Math.sin(f / 18) * 0.05, 0]}>
+      <primitive object={scene} />
+    </group>}
+  </ThreeCanvas>;
+};
 
 /* ---------------- scenes ---------------- */
 const Body: React.FC<{s: any}> = ({s}) => {
@@ -238,6 +258,12 @@ const Body: React.FC<{s: any}> = ({s}) => {
       </div>
     </div>;
   }
+  if (s.type === 'model3d') return <>
+    <div style={{position: 'absolute', top: T, left: 60, right: 60, zIndex: 2}}><Lines lines={s.lines} v={v} size={100} /></div>
+    <div style={{position: 'absolute', top: 560, left: 0}}><Model3D src={s.model} /></div>
+    {s.badge && <Pop d={30} rot={-3} style={{position: 'absolute', bottom: 470, left: 0, right: 0, textAlign: 'center'}}><span style={{display: 'inline-block', background: '#0FA958', color: '#fff', border: `6px solid ${INK}`, padding: '12px 30px', fontFamily: S, fontWeight: 800, fontSize: 48, boxShadow: `10px 10px 0 ${INK}`}}>{s.badge}</span></Pop>}
+  </>;
+
   if (s.type === 'call') {
     const ring = (f % 30) / 30;
     return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>

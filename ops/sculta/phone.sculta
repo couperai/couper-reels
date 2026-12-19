@@ -1,0 +1,8 @@
+phone = box(0.8, 0.08, 1.6) | bevel(vertical, 0.1, segs=4) | mat("body", color=(0.07,0.07,0.08), metallic=0.6, roughness=0.3)
+screen = box(0.7, 0.01, 1.45, at=(0,-0.045,0)) | mat("screen", color=(0.92,0.97,0.93), emissive=(0.25,0.3,0.25))
+b1 = box(0.45, 0.02, 0.16, at=(-0.08,-0.06,0.45)) | bevel(vertical,0.06,segs=3) | mat("bot", color=(0.86,0.97,0.78))
+b2 = box(0.4, 0.02, 0.16, at=(0.1,-0.06,0.2)) | bevel(vertical,0.06,segs=3) | mat("me", color=(1,1,1))
+b3 = box(0.5, 0.02, 0.16, at=(-0.05,-0.06,-0.05)) | bevel(vertical,0.06,segs=3) | mat("bot2", color=(0.86,0.97,0.78))
+tick = box(0.12,0.025,0.12, at=(0.25,-0.065,-0.35)) | bevel(vertical,0.05,segs=3) | mat("green", color=(0.06,0.66,0.35), emissive=(0.02,0.25,0.1))
+coin = cyl(0.28, 0.06, segs=48, axis=y, at=(0.75,0.1,0.6)) | bevel(top_rim,0.02) | mat("gold", color=(1,0.78,0.1), metallic=0.9, roughness=0.25)
+rupee = text3d("AI", height=0.22, depth=0.04) | rot(90,0,0) | move(0.75,0.04,0.55) | mat("red", color=(0.9,0,0.17))

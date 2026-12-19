@@ -1,0 +1,478 @@
+{
+ "title": "Job Switch Ya Side Hustle? Apne Shehar Mein Sales Career, Koi Upper Limit Nahi (Hindi)",
+ "accent": "#E4002B",
+ "parts": [
+  {
+   "scenes": [
+    {
+     "chapter": "Twist: achhi kamai ke liye bada shehar zaroori?",
+     "type": "hook",
+     "chap": "TWIST",
+     "tag": "CAREER · SIDE HUSTLE",
+     "big": "DELHI JAANA ZAROORI?",
+     "sub": "ya apne shehar mein hi?",
+     "head": "Sabko yahi lagta hai",
+     "points": [
+      "Achhi kamai = bada shehar",
+      "Ghar chhodo, rent bharo"
+     ],
+     "cap": "सबको लगता है अच्छी कमाई के लिए दिल्ली, बैंगलोर या पुणे जाना ही पड़ेगा। घर छोड़ो, किराया भरो, और महीने के आख़िर में बचता कुछ नहीं।"
+    },
+    {
+     "type": "stat",
+     "chap": "TWIST",
+     "num": 63,
+     "suffix": " lakh+",
+     "label": "MSMEs in India (Udyam, approx.)",
+     "sub": "zyadatar chhote shehron mein",
+     "head": "Par asli demand kahan hai?",
+     "points": [
+      "Dukaan, clinic, school",
+      "Sab chhote shehron mein"
+     ],
+     "cap": "पर ट्विस्ट ये है... आज सबसे बड़ी नई डिमांड आपके अपने शहर की दुकानों, क्लिनिक और स्कूलों में है।"
+    },
+    {
+     "type": "steps",
+     "chap": "IS VIDEO MEIN",
+     "title": "Aaj kya samjhenge",
+     "items": [
+      "Kaunsa kaam badh raha hai",
+      "Bina coding AI field mein entry",
+      "Kamai ka asli tareeka"
+     ],
+     "head": "Is video mein",
+     "points": [
+      "Job switch ya side hustle",
+      "Sach + seedha hisaab"
+     ],
+     "cap": "इस वीडियो में समझेंगे: कौन-सा काम बढ़ रहा है, बिना कोडिंग एआई फ़ील्ड में कैसे आएँ, और कमाई का असली हिसाब।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Problem: job mein ruki hui salary",
+     "type": "compare",
+     "chap": "PROBLEM",
+     "left": {
+      "t": "Fixed job",
+      "items": [
+       "Salary fix",
+       "Increment 5–8%",
+       "Boss decide kare"
+      ]
+     },
+     "right": {
+      "t": "Sales career",
+      "items": [
+       "Mehnat = kamai",
+       "Har deal par income",
+       "Upper limit nahi"
+      ]
+     },
+     "head": "Fark kahan hai?",
+     "points": [
+      "Job mein kamai fix",
+      "Sales mein aapke haath"
+     ],
+     "cap": "नौकरी में सैलरी तय होती है, और साल में पाँच-आठ प्रतिशत इंक्रीमेंट। सेल्स में कमाई आपके हाथ में होती है।"
+    },
+    {
+     "type": "coins",
+     "chap": "PROBLEM",
+     "icon": "💼",
+     "big": "30 KE BAAD?",
+     "sub": "naya skill seekhna mushkil lagta hai",
+     "head": "Sabse bada darr",
+     "points": [
+      "Coding nahi aati",
+      "Umar nikal gayi?"
+     ],
+     "cap": "तीस के बाद बहुत लोग सोचते हैं, कोडिंग नहीं आती, अब नया क्या सीखें? यहीं सबसे बड़ी ग़लतफ़हमी है।"
+    },
+    {
+     "type": "stat",
+     "chap": "PROBLEM",
+     "num": 0,
+     "suffix": " coding",
+     "label": "zaroori hai is kaam ke liye",
+     "sub": "business samajhna zaroori hai",
+     "head": "AI field = sirf coders?",
+     "points": [
+      "Nahi",
+      "Samjhane wale chahiye"
+     ],
+     "cap": "एआई के काम के लिए हर किसी को कोडर होना ज़रूरी नहीं। जो बिज़नेस वालों को समझा सके, उसकी भी उतनी ही ज़रूरत है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Kaunsa kaam badh raha hai: business automation",
+     "type": "phone",
+     "chap": "DEMAND",
+     "title": "Sharma Clinic",
+     "time": "10:42 PM",
+     "msgs": [
+      {
+       "from": "c",
+       "t": "Kal 11 baje appointment?"
+      },
+      {
+       "from": "b",
+       "t": "Ji ✅ 11:00 book, Dr. Sharma"
+      },
+      {
+       "from": "c",
+       "t": "Thank you 🙏"
+      }
+     ],
+     "head": "Ye kaam AI karta hai",
+     "points": [
+      "Raat mein bhi jawab",
+      "Staff ka time bachta hai"
+     ],
+     "cap": "आज क्लिनिक, स्कूल और दुकानें ऐसे सिस्टम लगा रही हैं जो रात में भी व्हाट्सऐप पर जवाब देते हैं और अपॉइंटमेंट बुक करते हैं।"
+    },
+    {
+     "type": "call",
+     "chap": "DEMAND",
+     "name": "Ankita (AI receptionist)",
+     "status": "Call utha liya ✅",
+     "head": "AI call receptionist",
+     "points": [
+      "Hindi mein baat",
+      "Missed call khatam"
+     ],
+     "cap": "और एआई कॉल रिसेप्शनिस्ट, जो हिंदी में फ़ोन उठाती है, ताकि कोई ग्राहक मिस न हो।"
+    },
+    {
+     "type": "steps",
+     "chap": "DEMAND",
+     "title": "Owner ko kya chahiye",
+     "items": [
+      "Time bache",
+      "Lead na chhoote",
+      "Paisa time par aaye"
+     ],
+     "head": "Owner sirf 3 cheez chahta hai",
+     "points": [
+      "Product nahi, result",
+      "Isliye demand badh rahi"
+     ],
+     "cap": "दुकान का मालिक टेक्नोलॉजी नहीं ख़रीदता। उसे तीन चीज़ें चाहिए: समय बचे, ग्राहक न छूटे, और पैसा समय पर आए।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Twist 2: sales mein sabse zyada kaun kamata hai",
+     "type": "hook",
+     "chap": "TWIST 2",
+     "big": "SABSE ZYADA BOLNE WALA?",
+     "sub": "nahi…",
+     "head": "Sales ka sach",
+     "points": [
+      "Zyada bolna ≠ zyada bechna"
+     ],
+     "cap": "सेल्स में सबसे ज़्यादा कौन कमाता है? सबसे ज़्यादा बोलने वाला? नहीं..."
+    },
+    {
+     "type": "stat",
+     "chap": "TWIST 2",
+     "num": 70,
+     "suffix": "%",
+     "label": "time sunne mein (achha salesperson)",
+     "sub": "sawaal poochho, problem samjho",
+     "head": "Sabse achha sunne wala",
+     "points": [
+      "Problem samjho",
+      "Phir hal batao"
+     ],
+     "cap": "सबसे ज़्यादा वो कमाता है जो सबसे अच्छे से सुनता है। मालिक की परेशानी समझो, फिर हल बताओ।"
+    },
+    {
+     "type": "compare",
+     "chap": "TWIST 2",
+     "left": {
+      "t": "Purana tareeka",
+      "items": [
+       "Pitch ratna",
+       "Dhakke",
+       "Zabardasti"
+      ]
+     },
+     "right": {
+      "t": "Naya tareeka",
+      "items": [
+       "Problem suno",
+       "Demo dikhao",
+       "Client khud bole"
+      ]
+     },
+     "head": "Isliye ye aasaan hai",
+     "points": [
+      "Demo khud bolta hai",
+      "Custom solution"
+     ],
+     "cap": "और जब आपके पास ऐसा प्रोडक्ट हो जो सच में समय बचाता है, तो डेमो देखकर क्लाइंट ख़ुद पूछता है, ये कब लगेगा?"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Couper Ai Sales Partner kya hai",
+     "type": "steps",
+     "chap": "OFFER",
+     "title": "Couper Ai Sales Partner",
+     "items": [
+      "Apne shehar mein kaam",
+      "Businesses ko AI Employee",
+      "Hum banate, aap jodte"
+     ],
+     "head": "Kya karna hoga",
+     "points": [
+      "Custom-coded solutions",
+      "Template product nahi"
+     ],
+     "cap": "कूपर एआई सेल्स पार्टनर का काम है: अपने शहर के बिज़नेस को कूपर एआई का एआई एम्प्लॉई समझाना। बनाते हम हैं, जोड़ते आप हैं।"
+    },
+    {
+     "type": "coins",
+     "chap": "OFFER",
+     "icon": "🛠️",
+     "big": "CUSTOM-CODED",
+     "sub": "template product nahi",
+     "head": "Hum kya bechte hain",
+     "points": [
+      "Client ki zaroorat samjho",
+      "Uske hisaab se banta hai"
+     ],
+     "cap": "हम टेम्पलेट प्रोडक्ट नहीं बेचते। हर क्लाइंट की ज़रूरत समझकर उसका सिस्टम कोड किया जाता है। इसलिए हर डील की वैल्यू अच्छी होती है।"
+    },
+    {
+     "type": "steps",
+     "chap": "OFFER",
+     "title": "Kiske liye hai",
+     "items": [
+      "Padhe-likhe",
+      "Sales ka experience",
+      "Logon se milna aata ho"
+     ],
+     "head": "Kaun join kar sakta hai",
+     "points": [
+      "Professional kaam",
+      "Thoda technical"
+     ],
+     "cap": "ये काम पढ़े-लिखे लोगों के लिए है, जिन्हें सेल्स का अनुभव है और लोगों से मिलना आता है। काम प्रोफ़ेशनल है और थोड़ा टेक्निकल भी।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Kamai ka seedha hisaab (honest)",
+     "type": "steps",
+     "chap": "KAMAI",
+     "title": "3 mahine ka plan",
+     "items": [
+      "Mahina 1: training",
+      "Mahina 2: product-wise commission",
+      "Mahina 3 se: salary + % commission"
+     ],
+     "head": "Kaise badhegi kamai",
+     "points": [
+      "Pehle seekho",
+      "Phir kamao"
+     ],
+     "cap": "पहले महीने प्रोडक्ट और ट्रेनिंग, दूसरे महीने हर सेल पर प्रोडक्ट के हिसाब से कमीशन, और तीसरे महीने से फ़िक्स सैलरी के साथ फ़िक्स प्रतिशत कमीशन, जब तक साथ काम करें।"
+    },
+    {
+     "type": "stat",
+     "chap": "KAMAI",
+     "num": 35,
+     "prefix": "₹",
+     "suffix": "K+",
+     "label": "per month tak (mehnat par)",
+     "sub": "koi upper limit nahi",
+     "head": "Jitni mehnat, utni kamai",
+     "points": [
+      "₹30–35k se aage bhi",
+      "Limit nahi"
+     ],
+     "cap": "कमाई आपकी मेहनत के हिसाब से। जितनी ताक़त, उतनी कमाई। तीस-पैंतीस हज़ार से आगे भी, कोई ऊपरी सीमा नहीं।"
+    },
+    {
+     "type": "compare",
+     "chap": "KAMAI",
+     "left": {
+      "t": "Sach",
+      "items": [
+       "Fixed guarantee nahi",
+       "Pehle 2 mahine seekhna",
+       "Mehnat zaroori"
+      ]
+     },
+     "right": {
+      "t": "Fayda",
+      "items": [
+       "Apna shehar",
+       "Upper limit nahi",
+       "Lambi income"
+      ]
+     },
+     "head": "Saaf baat",
+     "points": [
+      "Guarantee nahi",
+      "Par limit bhi nahi"
+     ],
+     "cap": "साफ़ बात: कोई फ़िक्स रक़म की गारंटी नहीं है। पहले दो महीने सीखने के हैं। पर कमाई की कोई सीमा भी नहीं है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Side hustle ya full time?",
+     "type": "steps",
+     "chap": "CHOICE",
+     "title": "Dono raaste khule",
+     "items": [
+      "Side hustle: shaam/weekend",
+      "Full time: zyada deals",
+      "Pehle try, phir badho"
+     ],
+     "head": "Aapke hisaab se",
+     "points": [
+      "Shuruaat side se bhi",
+      "Phir full time"
+     ],
+     "cap": "चाहें तो शुरुआत शाम या वीकेंड में साइड से करें, और काम जमने पर फ़ुल टाइम आ जाएँ।"
+    },
+    {
+     "type": "steps",
+     "chap": "CHOICE",
+     "title": "Pehla mahina kaisa hoga",
+     "items": [
+      "Product samjho",
+      "Demo dekho + dikhao",
+      "Pehli 10 meetings"
+     ],
+     "head": "Shuruaat aasaan",
+     "points": [
+      "Training hum denge",
+      "Demo ready"
+     ],
+     "cap": "पहले महीने प्रोडक्ट समझना, डेमो देखना और दिखाना, और पहली दस मीटिंग्स करना। ट्रेनिंग हम देंगे।"
+    },
+    {
+     "type": "coins",
+     "chap": "CHOICE",
+     "icon": "🏙️",
+     "big": "APNA SHEHAR",
+     "sub": "rent bacha, ghar paas",
+     "head": "Sabse bada fayda",
+     "points": [
+      "Ghar ke paas kaam",
+      "Local log, local bharosa"
+     ],
+     "cap": "और सबसे बड़ा फ़ायदा: अपने शहर में, अपने लोगों के बीच, जहाँ लोग आप पर पहले से भरोसा करते हैं।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Kaun nahi join kare",
+     "type": "steps",
+     "chap": "SACH",
+     "title": "Ye aapke liye nahi hai agar",
+     "items": [
+      "Bina mehnat paisa chahiye",
+      "Logon se milna pasand nahi",
+      "Seekhna nahi chahte"
+     ],
+     "head": "Imaandari se",
+     "points": [
+      "Sabke liye nahi",
+      "Sahi logon ke liye"
+     ],
+     "cap": "ये काम उनके लिए नहीं है जिन्हें बिना मेहनत पैसा चाहिए, या जिन्हें लोगों से मिलना पसंद नहीं।"
+    },
+    {
+     "type": "hook",
+     "chap": "AAPSE SAWAAL",
+     "big": "AAP KAUN HO?",
+     "sub": "job mein ruke ya aage badhe?",
+     "head": "Ab sawaal aapse",
+     "points": [
+      "Ek saal baad kahan?"
+     ],
+     "cap": "अब सवाल आपसे... एक साल बाद आप कहाँ होना चाहते हो? उसी सैलरी पर, या अपनी मेहनत की कमाई पर?"
+    },
+    {
+     "type": "stat",
+     "chap": "DEADLINE",
+     "num": 31,
+     "suffix": " Dec",
+     "label": "tak joining",
+     "sub": "seemit seats, har shehar",
+     "head": "Mauka seemit hai",
+     "points": [
+      "Har shehar se kuch log",
+      "Pehle aao"
+     ],
+     "cap": "ये मौक़ा इकतीस दिसंबर तक है, और हर शहर से कुछ ही लोग लिए जाएँगे।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Kaise join karein",
+     "type": "cta",
+     "chap": "JOIN",
+     "kw": "JOB",
+     "big": "Comment JOB + shehar",
+     "sub": "WhatsApp 96755 47948 · Ankita 94294 91139",
+     "head": "Ab kya karein",
+     "points": [
+      "Comment JOB + shehar",
+      "WhatsApp par message"
+     ],
+     "cap": "जुड़ना है तो नीचे कमेंट करो जॉब और अपना शहर लिखो, या व्हाट्सऐप नंबर नौ छह सात पाँच पाँच, चार सात नौ चार आठ पर मैसेज करो।"
+    },
+    {
+     "type": "call",
+     "chap": "JOIN",
+     "name": "Ankita (AI receptionist)",
+     "status": "94294 91139",
+     "head": "Sawaal hai? Ankita se poochho",
+     "points": [
+      "24x7 call",
+      "Hindi mein"
+     ],
+     "cap": "या हमारी एआई रिसेप्शनिस्ट अंकिता से बात करो, नंबर नौ चार दो नौ चार, नौ एक एक तीन नौ। वो चौबीस घंटे फ़ोन उठाती है।"
+    },
+    {
+     "type": "coins",
+     "chap": "COUPER AI",
+     "icon": "🤝",
+     "big": "COUPER AI",
+     "sub": "apne shehar mein career",
+     "head": "Milte hain",
+     "points": [
+      "Subscribe karein",
+      "Kisi dost ko bhejein"
+     ],
+     "cap": "वीडियो काम का लगा तो उस दोस्त को भेजो जो नौकरी बदलना चाहता है। मिलते हैं, कूपर एआई के साथ।"
+    }
+   ]
+  }
+ ]
+}

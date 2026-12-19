@@ -42,3 +42,4 @@ CHANGE FOR REEL 74 (lab reports): hook line shortened to a 4-second question ("r
 CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money hook (₹1.2 lakh) instead of count; red stat scene for the result. Compare R74/R75 (bold) vs R72/R73 (story v3) on skip + watch time at the 06:50 run.
 - 19 Dec 07:30 Reel 76 banquet: FIRST TWIST reel (expected 'season full' -> twist 23 dates khaali), caption opens with question; Sarvam voice (Gemini quota out till 13:30).
 - 19 Dec 12:30 Reel 77 wedding enquiries: twist ('time-pass' enquiries -> 40 booked elsewhere), Sarvam voice.
+- 19 Dec Reel 78 salon: posted 16:08 (38 min late for 15:30 slot — session stalled). Twist: 'customer kam' -> 40 min evening waiting.

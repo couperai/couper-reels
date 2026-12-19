@@ -1,6 +1,6 @@
 {
- "next_topic": 80,
- "next_reel": 78,
+ "next_topic": 81,
+ "next_reel": 79,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -162,6 +162,17 @@
    "yt": "no (Sat long day)",
    "template": "bold v4 + twist",
    "voice": "sarvam"
+  },
+  {
+   "reel": 78,
+   "topic": 80,
+   "name": "Reel78_Salon_Chair",
+   "posted_ist": "2026-12-19 16:08 (late, slot 15:30)",
+   "ig": "18078856499784824",
+   "fb": "112922483752246_1502971662015742",
+   "yt": "no (Sat long day)",
+   "template": "bold v4 + twist",
+   "voice": "gemini"
   }
  ],
  "pending_post": [],

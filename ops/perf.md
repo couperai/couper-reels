@@ -43,3 +43,4 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 - 19 Dec 07:30 Reel 76 banquet: FIRST TWIST reel (expected 'season full' -> twist 23 dates khaali), caption opens with question; Sarvam voice (Gemini quota out till 13:30).
 - 19 Dec 12:30 Reel 77 wedding enquiries: twist ('time-pass' enquiries -> 40 booked elsewhere), Sarvam voice.
 - 19 Dec Reel 78 salon: posted 16:08 (38 min late for 15:30 slot — session stalled). Twist: 'customer kam' -> 40 min evening waiting.
+- 19 Dec 20:30 Reel 79 salon 30-day: first PUZZLE hook (kishanstudio idea) + twist + green result stat (new colour rule). Sarvam.

@@ -162,12 +162,22 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 1,
- "hire_posted": [],
- "hire_pending": "Hire01_Bold \u2014 REBUILD at 09:20 run with city cluster 0 (Etawah) in hook voice + headline + caption before posting at 10:00",
+ "hire_next": 3,
+ "hire_posted": [
+  {
+   "name": "Hire02_Etawah",
+   "spec": "hire/h2.json",
+   "city_idx": 0,
+   "posted_ist": "2026-12-19 10:00",
+   "ig": "18253206550323015",
+   "fb": "112922483752246_1502729728706602",
+   "twist": true
+  }
+ ],
+ "hire_pending": null,
  "partner_next": 1,
  "partner_posted": [],
- "hire_city_next": 0,
+ "hire_city_next": 1,
  "twist_experiment": {
   "start": "2026-12-19",
   "end": "2026-12-20",

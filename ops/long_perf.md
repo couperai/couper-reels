@@ -23,3 +23,5 @@ C0Ylnh68Lc4 voice agent: 1 view in 28 days -> SWAPPED thumb v3 ("MISSED CALL = �
 rEKni-VUmGE 33 (36%) OK. C0Ylnh68Lc4 1 view, 1n18B48oAFs 12 — swapped 18 Dec (<48 h), wait. p87BqoALu9U (L5) no data yet.
 tgbslRjnLrs school fee: 2 views (6.8%) 48 h after v3 -> SWAPPED v4 (twist style: relaxed principal, feet up, phone face-down + WhatsApp "Fee received ₹4,500" list; text "PHONE BAND KIYA… / FEES 100% AAYI!") + title "Principal Ne Phone Uthana Band Kiya… Phir Bhi Fees 100% Aayi? 😳 (WhatsApp Fee Reminder, Hindi)". Tests expected->unexpected curiosity title.
 Note: Windsor field is image_url (not thumbnail_url); wait ~2 min after push for GitHub Pages.
+
+## L6 professionals (19 Dec): built 3:21, all Gemini, twist cold open + mid twist; thumb thumbs/L6_professionals.jpg. Upload FAILED 14:15 (Windsor daily limit already used, likely Dukaan session). Retry scheduled 20 Dec 13:45 IST, publish 20 Dec 18:00.

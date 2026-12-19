@@ -1,0 +1,2 @@
+phone = box(0.5, 0.05, 1.0) | bevel(vertical, 0.03, segs=4) | mat("body", color=(0.07,0.07,0.08), metallic=0.6, roughness=0.3)
+screen = box(0.44, 0.01, 0.9, at=(0,-0.028,0)) | mat("screen", color=(0.03,0.37,0.33), emissive=(0.02,0.15,0.12))

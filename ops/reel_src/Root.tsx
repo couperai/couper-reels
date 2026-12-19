@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {ReelAuto, totalFrames, ReelProps} from './auto/ReelAuto';
 import {LongAuto, longFrames, LongProps} from './auto/LongAuto';
 import {HireBold, boldFrames, BoldProps} from './auto/HireBold';
+import {Toon, toonFrames, ToonProps} from './auto/Toon';
 
 const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
   {type: 'coins', dur: 75, chap: 'DENTAL CLINIC · USA', tag: 'DENTAL CLINIC · USA', icon: '🦷', big: '$4,800', sub: 'har mahine gayab', cap: 'हर महीने चार हज़ार आठ सौ डॉलर गायब... क्यों?'},
@@ -28,5 +29,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="HireBold" component={HireBold as any} width={1080} height={1920} fps={30}
     durationInFrames={boldFrames({scenes: demo.scenes as any})} defaultProps={{scenes: []} as any}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, boldFrames(props as BoldProps))})} />
+  <Composition id="Toon" component={Toon as any} width={1080} height={1920} fps={30}
+    durationInFrames={300} defaultProps={{scenes: []} as any}
+    calculateMetadata={({props}) => ({durationInFrames: Math.max(1, toonFrames(props as ToonProps))})} />
   </>
 );

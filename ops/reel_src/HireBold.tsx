@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile, delayRender, continueRender} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 
@@ -131,6 +132,42 @@ const Model3D: React.FC<{src: string}> = ({src}) => {
   </ThreeCanvas>;
 };
 
+
+/* ---------------- Isometric shop (Sculta GLBs) ---------------- */
+const useGLB = (src: string) => {
+  const [g, setG] = React.useState<THREE.Group | null>(null);
+  const [h] = React.useState(() => delayRender('glb ' + src));
+  React.useEffect(() => { new GLTFLoader().load(staticFile(src), (x) => { setG(x.scene); continueRender(h); }, undefined, () => continueRender(h)); }, [src, h]);
+  return g;
+};
+const CamRig: React.FC<{zoom: number; tx: number; ty: number}> = ({zoom, tx, ty}) => {
+  const {camera} = useThree();
+  camera.position.set(6 + tx, 5.2 + ty, 6 + tx);
+  (camera as any).zoom = zoom; camera.lookAt(tx, 0.9 + ty, tx); camera.updateProjectionMatrix();
+  return null;
+};
+const IsoShop: React.FC<{s: any}> = ({s}) => {
+  const f = useCurrentFrame();
+  const shop = useGLB('models/shop.glb'), shutter = useGLB('models/shutter.glb'), person = useGLB('models/person.glb');
+  const people = React.useMemo(() => person ? Array.from({length: 6}, () => person.clone(true)) : [], [person]);
+  const z = s.zoom || [95, 120];
+  const zoom = interpolate(f, [0, (s.dur || 90)], z, {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
+  const open = s.shutter === 'open' ? interpolate(f, [4, 30], [0, 2.6], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) : s.shutter === 'up' ? 2.6 : s.shutter === 'close' ? interpolate(f, [4, 30], [2.6, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+  const n = s.people || 0; const night = !!s.night;
+  const spots: [number, number][] = [[-0.9, 1.0], [-0.2, 1.3], [0.6, 1.1], [1.2, 1.5], [-1.3, 1.6], [0.1, 1.8]];
+  return <ThreeCanvas orthographic width={1080} height={1020} camera={{position: [6, 5.2, 6], zoom: z[0], near: 0.1, far: 100}} style={{background: 'transparent'}}>
+    <CamRig zoom={zoom} tx={s.tx || 0} ty={0} />
+    <ambientLight intensity={night ? 0.35 : 1.0} />
+    <directionalLight position={[4, 8, 5]} intensity={night ? 0.6 : 2.0} />
+    <directionalLight position={[-4, 3, 2]} intensity={0.6} color={night ? '#6688ff' : '#FFD600'} />
+    {night && <pointLight position={[0.2, 2.2, 0.5]} intensity={6} distance={5} color={'#FFE08A'} />}
+    {shop && <primitive object={shop} />}
+    {shutter && s.shutter !== 'up' && open < 2.55 && <group position={[0, open, 0]}><primitive object={shutter} /></group>}
+    {people.slice(0, n).map((p, i) => { const sp = spring({frame: f - 8 - i * 5, fps: 30, config: {damping: 10}}); const walk = s.walkOut ? interpolate(f, [20 + i * 4, 50 + i * 4], [0, 3], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
+      return <group key={i} position={[spots[i][0] + walk, (1 - sp) * 1.2 + Math.abs(Math.sin((f + i * 7) / 4)) * 0.04, spots[i][1] + walk]} scale={sp}><primitive object={p} /></group>; })}
+  </ThreeCanvas>;
+};
+
 /* ---------------- scenes ---------------- */
 const Body: React.FC<{s: any}> = ({s}) => {
   const f = useCurrentFrame(); const v = s.bg || 'paper';
@@ -258,6 +295,16 @@ const Body: React.FC<{s: any}> = ({s}) => {
       </div>
     </div>;
   }
+  if (s.type === 'iso') return <>
+    <div style={{position: 'absolute', top: T, left: 60, right: 60, zIndex: 2}}><Lines lines={s.lines} v={v} size={100} /></div>
+    <div style={{position: 'absolute', top: 560, left: 0}}><IsoShop s={s} /></div>
+    {s.chip && <Pop d={26} rot={-3} style={{position: 'absolute', top: 1380, left: 0, right: 0, textAlign: 'center', zIndex: 3}}><span style={{display: 'inline-block', background: s.chipTone === 'gain' ? '#0FA958' : s.chipTone === 'loss' ? RED : YEL, color: s.chipTone ? '#fff' : INK, border: `6px solid ${INK}`, padding: '12px 30px', fontFamily: S, fontWeight: 800, fontSize: 48, boxShadow: `10px 10px 0 ${INK}`}}>{s.chip}</span></Pop>}
+    {s.msgs && <div style={{position: 'absolute', right: 50, top: 800, width: 520, zIndex: 3, display: 'flex', flexDirection: 'column', gap: 16}}>
+      {s.msgs.map((m: any, i: number) => <Pop key={i} d={18 + i * 12} from={m.from === 'b' ? 'right' : 'left'} style={{alignSelf: m.from === 'b' ? 'flex-end' : 'flex-start'}}>
+        <div style={{background: m.from === 'b' ? '#DCF8C6' : '#fff', border: `4px solid ${INK}`, borderRadius: 22, padding: '14px 22px', fontFamily: S, fontWeight: 700, fontSize: 38, color: INK, boxShadow: `6px 6px 0 ${m.from === 'b' ? '#0FA958' : INK}`}}>{m.t}</div></Pop>)}
+    </div>}
+  </>;
+
   if (s.type === 'model3d') return <>
     <div style={{position: 'absolute', top: T, left: 60, right: 60, zIndex: 2}}><Lines lines={s.lines} v={v} size={100} /></div>
     <div style={{position: 'absolute', top: 560, left: 0}}><Model3D src={s.model} /></div>

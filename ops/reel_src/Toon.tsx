@@ -1,0 +1,90 @@
+import React from 'react';
+import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile} from 'remotion';
+
+// "Toon Story" template: full-bleed cartoon scenes, punch-in cuts, karaoke captions, sticker headlines.
+export type ToonScene = {img: string; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
+  move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
+  badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string};
+  msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]}};
+export type ToonProps = {brand?: string; scenes: ToonScene[]};
+export const toonFrames = (p: ToonProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
+
+const GREEN = '#12B76A', RED = '#B00020', YEL = '#FFD600', INK = '#111';
+const S = "'Poppins', sans-serif";
+
+const pop = (f: number, d: number, fps: number, damping = 10) => spring({frame: f - d, fps, config: {damping, stiffness: 200, mass: 0.6}});
+
+const Captions: React.FC<{text: string; frames: number}> = ({text, frames}) => {
+  const f = useCurrentFrame();
+  const words = text.split(/\s+/).filter(Boolean);
+  const total = words.reduce((a, w) => a + w.length + 2, 0);
+  let acc = 0;
+  const times = words.map((w) => { const t = (acc / total) * frames * 0.96; acc += w.length + 2; return t; });
+  let cur = 0; times.forEach((t, i) => { if (f >= t) cur = i; });
+  const chunk = 3; const start = Math.floor(cur / chunk) * chunk;
+  const shown = words.slice(start, start + chunk);
+  return <div style={{position: 'absolute', left: 50, right: 50, top: 1330, textAlign: 'center', lineHeight: 1.25}}>
+    {shown.map((w, j) => {
+      const i = start + j; const on = i === cur; const past = i < cur;
+      const s = on ? interpolate(f - times[i], [0, 4], [1.25, 1.08], {extrapolateRight: 'clamp'}) : 1;
+      return <span key={i} style={{display: 'inline-block', margin: '0 12px', transform: `scale(${s})`, fontFamily: S, fontWeight: 900, fontSize: 92,
+        color: on ? YEL : '#fff', opacity: past || on ? 1 : 0.85,
+        WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 rgba(0,0,0,0.55)'}}>{w}</span>;
+    })}
+  </div>;
+};
+
+const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const N = Math.round(s.dur * 30);
+  const punch = interpolate(pop(f, 0, fps, 14), [0, 1], [1.35, 1]);
+  const prog = interpolate(f, [0, N], [0, 1]);
+  const mv = s.move || (['in', 'left', 'out', 'right'] as const)[idx % 4];
+  const z = mv === 'in' ? 1 + prog * 0.12 : mv === 'out' ? 1.12 - prog * 0.12 : 1.08;
+  const x = mv === 'left' ? -prog * 90 : mv === 'right' ? -90 + prog * 90 : 0;
+  const sh = s.shake && f < 24 ? Math.sin(f * 2.3) * (24 - f) * 0.9 : 0;
+  const flash = interpolate(f, [0, 5], [0.9, 0], {extrapolateRight: 'clamp'});
+  const blur = interpolate(f, [0, 5], [18, 0], {extrapolateRight: 'clamp'});
+  const hp = pop(f, 3, fps, 9);
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `translate(${x + sh}px, ${sh * 0.6}px) scale(${punch * z})`, filter: `blur(${blur}px) ${s.dark ? 'brightness(0.45)' : ''}`}}>
+      <Img src={staticFile(s.img)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%)'}} />
+    {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `scale(${hp}) rotate(${-3 + (idx % 2) * 6}deg)`}}>
+      <span style={{display: 'inline-block', padding: '14px 40px', borderRadius: 26, background: s.headTone === 'red' ? RED : s.headTone === 'green' ? GREEN : YEL,
+        color: s.headTone === 'yel' || !s.headTone ? INK : '#fff', fontFamily: S, fontWeight: 900, fontSize: 84, border: '7px solid #000', boxShadow: '0 12px 0 #000'}}>{s.head}</span>
+    </div>}
+    {s.badge && (() => { const b = pop(f, 14, fps, 8); const n = s.badge.num !== undefined ? Math.round(interpolate(f, [14, 44], [0, s.badge.num], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) : null;
+      return <div style={{position: 'absolute', top: 330, right: 60, transform: `scale(${b}) rotate(4deg)`, background: s.badge.tone === 'gain' ? GREEN : RED, color: '#fff',
+        border: '7px solid #000', borderRadius: 30, padding: '18px 34px', boxShadow: '0 12px 0 #000', fontFamily: S, fontWeight: 900, textAlign: 'center'}}>
+        {n !== null && <div style={{fontSize: 120, lineHeight: 1}}>{n}{s.badge.suffix || ''}</div>}
+        <div style={{fontSize: 42}}>{s.badge.t}</div></div>; })()}
+    {s.msgs && <div style={{position: 'absolute', top: 360, left: 50, width: 600, display: 'flex', flexDirection: 'column', gap: 18}}>
+      {s.msgs.map((m, i) => { const p = pop(f, 10 + i * 14, fps, 10);
+        return <div key={i} style={{alignSelf: m.from === 'b' ? 'flex-start' : 'flex-end', transform: `scale(${p})`, transformOrigin: m.from === 'b' ? 'left' : 'right',
+          background: m.from === 'b' ? '#fff' : '#DCF8C6', border: '5px solid #000', borderRadius: 28, padding: '16px 26px', fontFamily: S, fontWeight: 800, fontSize: 44, color: INK, boxShadow: '0 8px 0 #000'}}>{m.t}</div>; })}
+    </div>}
+    {s.cta && <div style={{position: 'absolute', top: 360, left: 60, right: 60, textAlign: 'center', fontFamily: S}}>
+      <div style={{transform: `scale(${pop(f, 4, fps, 8)})`, display: 'inline-block', background: '#fff', border: '8px solid #000', borderRadius: 34, padding: '26px 50px', boxShadow: '0 14px 0 #000'}}>
+        <div style={{fontSize: 56, fontWeight: 800, color: INK}}>Comment करो 👇</div>
+        <div style={{fontSize: 150, fontWeight: 900, color: GREEN, lineHeight: 1.05, WebkitTextStroke: '6px #000', paintOrder: 'stroke fill'}}>{s.cta.kw}</div>
+        <div style={{fontSize: 52, fontWeight: 800, color: INK}}>+ अपना शहर</div></div>
+      <div style={{marginTop: 50, display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'center'}}>
+        {s.cta.contacts.map((c, i) => <div key={i} style={{transform: `translateX(${interpolate(pop(f, 16 + i * 8, fps, 12), [0, 1], [1200, 0])}px)`,
+          background: i === 0 ? '#25D366' : '#111', color: '#fff', border: '6px solid #000', borderRadius: 24, padding: '16px 34px', fontSize: 50, fontWeight: 800, boxShadow: '0 10px 0 #000'}}>{c.l}: {c.n}</div>)}
+      </div></div>}
+    <Captions text={s.cap} frames={N} />
+    <AbsoluteFill style={{background: '#fff', opacity: flash}} />
+  </AbsoluteFill>;
+};
+
+export const Toon: React.FC<ToonProps> = (p) => {
+  const f = useCurrentFrame(); const total = toonFrames(p);
+  let at = 0;
+  return <AbsoluteFill style={{background: '#000'}}>
+    {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><SceneView s={s} idx={i} /></Sequence>; at += d; return el; })}
+    <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: YEL}} />
+    <div style={{position: 'absolute', top: 50, left: 50, fontFamily: S, fontWeight: 900, fontSize: 38, color: '#fff', letterSpacing: 2, textShadow: '0 3px 8px #000'}}>
+      <span style={{color: YEL}}>●</span> {p.brand || 'COUPER AI'}</div>
+  </AbsoluteFill>;
+};

@@ -154,3 +154,13 @@ Each reel must add at least ONE concrete improvement over the previous Toon reel
 - SFX variety (cash register on ₹ gain, phone ring, crowd murmur), music variations (tempo per mood)
 - hook tests: puzzle hook, question hook, shock number hook – compare in perf.md
 Never break existing art kinds/props schema (back-compatible changes only).
+
+## ★ 19 Dec 23:45 – POSTING TOOL: Couper Poster replaces Windsor (user: "winsar hata kar ye add karo") ★
+Connector "Couperai Poster Social Automation" (tools mcp__Couperai_Poster_Social_Automation__*; skill anthropic-skills:couper-poster-autopilot).
+Every run: 1) call health. 2) For each platform where health.platforms.<p>==true AND posting_enabled==true → post ONLY via schedule_post
+   (video_url = GitHub Pages URL, cover_url, instagram_caption, facebook_caption, youtube_title/description/tags, type "reel", topic, niche,
+   scheduled_at = exact slot ISO "+05:30"; auto_approve is on). Then list_posts/get_post to confirm status; post_stats for performance analysis (replace Windsor get_data).
+3) TEMPORARY FALLBACK: if Poster says a platform is not connected or posting_enabled=false, post that platform via Windsor as before and tell the user
+   in the run message which platforms still need connecting in the Poster dashboard. Remove this fallback once health shows all 3 connected + live.
+Status at 23:45 19 Dec: posting_enabled=false, instagram/facebook/youtube = false (only repo connected), edition pro, auto_approve true.
+Never ask for or write the cp_ key.

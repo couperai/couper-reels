@@ -18,3 +18,8 @@ C0Ylnh68Lc4 voice agent: 1 view in 28 days -> SWAPPED thumb v3 ("MISSED CALL = �
 1n18B48oAFs AI search: 12 views (~2/day) -> SWAPPED thumb v3 ("AI NE MERA NAAM NAHI LIYA!") + title "ChatGPT Aapki Dukaan Ka Naam Kyun Nahi Leta? Google Ke Baad Ab AI Search (Hindi) 🤖".
 
 ## Long 5 (18 Dec): Restaurant WhatsApp ordering, p87BqoALu9U, 2:55, publish 18:00 IST. Choices from analytics: restaurants (top reel niche), search-style title with 'Zomato Swiggy commission', outcome+anger thumbnail 'COMMISSION BAND?'. Still under 4 min — next time 8–9 parts.
+
+## Daily check 19 Dec 10:25 IST (28d views)
+rEKni-VUmGE 33 (36%) OK. C0Ylnh68Lc4 1 view, 1n18B48oAFs 12 — swapped 18 Dec (<48 h), wait. p87BqoALu9U (L5) no data yet.
+tgbslRjnLrs school fee: 2 views (6.8%) 48 h after v3 -> SWAPPED v4 (twist style: relaxed principal, feet up, phone face-down + WhatsApp "Fee received ₹4,500" list; text "PHONE BAND KIYA… / FEES 100% AAYI!") + title "Principal Ne Phone Uthana Band Kiya… Phir Bhi Fees 100% Aayi? 😳 (WhatsApp Fee Reminder, Hindi)". Tests expected->unexpected curiosity title.
+Note: Windsor field is image_url (not thumbnail_url); wait ~2 min after push for GitHub Pages.

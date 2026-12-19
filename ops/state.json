@@ -184,7 +184,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 3,
+ "hire_next": 4,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -194,6 +194,15 @@
    "ig": "18253206550323015",
    "fb": "112922483752246_1502729728706602",
    "twist": true
+  },
+  {
+   "name": "Hire03_Lucknow",
+   "spec": "hire/h3.json",
+   "city_idx": 1,
+   "posted_ist": "2026-12-19 18:00",
+   "ig": "18108711890665738",
+   "fb": "112922483752246_1503055622007346",
+   "twist": "MBA/coding myth -> already sold something"
   }
  ],
  "hire_pending": null,
@@ -208,7 +217,7 @@
    "fb": "112922483752246_1502886648690910"
   }
  ],
- "hire_city_next": 1,
+ "hire_city_next": 2,
  "twist_experiment": {
   "start": "2026-12-19",
   "end": "2026-12-20",

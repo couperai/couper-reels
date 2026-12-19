@@ -113,3 +113,10 @@ Use as a TWIST variant: 1 of the 5 topic reels/day may open with a 2-second owne
 - Profit / gain / positive result numbers (bookings badhi, calls kam hone ka fayda, ₹ kamai, 3x, +17) = GREEN (#0FA958). Loss / problem numbers (₹ nuksaan, missed calls, khaali dates, waiting) = RED.
 - Use more green: every reel's RESULT stat must be green (spec "tone":"gain"); problem stats keep default red (or "tone":"loss"). Hook money-loss lines use k "red"; gain lines use k "green". Reveal (hiring earnings) is green by default.
 - LongAuto: same rule for stat/coins numbers (pass tone; if the long template lacks it, add it before the next long render).
+
+## COMPETITOR DATA (vidIQ, 19 Dec 2026) — what actually goes viral in our niche
+- @wabsyin 10.8K followers/153 posts. Top: 71.4K plays + 905 comments "Launch your startup without a huge server bill — budget tech stack" (value list, comment-to-get), 20.1K ".env file exposed", 10.6K "Play account exposes address", giveaway "10K Startup Spotlight". Their Hindi business-automation reels (restaurant 50 orders, AI voice agent ₹5,000) only 1.2–1.6K.
+- @shiva_kumar_promoted_services 510 followers/7 posts. Top: 41.5K plays, 528 likes, 980 comments "Restaurant QR ordering setup sirf ₹50,000" (real product demo + exact price + CTA), reposted 3 days later (3.4K/78). Medical store WhatsApp bot 3K/71 comments. (Spike with few followers may be paid boost — unconfirmed.)
+- @kishanstudio.in 221 followers. Top: 13.9K/76 comments "₹367 bill, ₹500 diye…" = puzzle hook + full tour of HIS OWN app (Hisab Kitab, ₹1,000), 9.7K "advance dene se pehle 3 sawaal", founder face in profile.
+- @couper_ai_in 145 followers/132 posts: last 12 reels 57–508 plays, 0–3 comments.
+LESSONS: (1) show the REAL product working (screen recording) + an EXACT price; (2) one hero offer repeated many times beats a new industry every reel; (3) value/checklist reels with "comment WORD -> get it" create mass comments; (4) puzzle hook; (5) founder face/voice builds trust.

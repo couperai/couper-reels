@@ -128,7 +128,7 @@ const Body: React.FC<{s: any}> = ({s}) => {
         <div style={{position: 'absolute', left: -170, right: -170, top: 640, height: 260, background: `linear-gradient(${YEL}, transparent)`, clipPath: 'polygon(30% 0, 70% 0, 100% 100%, 0 100%)', opacity: glow * 0.85}} />
         <div style={{position: 'absolute', inset: 0, background: YEL, border: `14px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
           <div style={{opacity: glow, transform: `scale(${0.6 + glow * 0.4})`, textAlign: 'center'}}>
-            {s.inside ? <div style={{fontFamily: H, fontWeight: 900, fontSize: 120, color: RED, lineHeight: 1}}>{s.inside}</div> : <Ic n={s.icon || 'chart'} s={220} c={INK} a={RED} />}
+            {s.inside ? <div style={{fontFamily: H, fontWeight: 900, fontSize: s.inside.length > 7 ? 78 : 120, color: RED, lineHeight: 1.1, paddingLeft: 40, paddingRight: 20}}>{s.inside}</div> : <Ic n={s.icon || 'chart'} s={220} c={INK} a={RED} />}
             {s.insideSub && <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: INK}}>{s.insideSub}</div>}
           </div>
         </div>

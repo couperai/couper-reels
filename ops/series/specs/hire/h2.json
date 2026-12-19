@@ -1,0 +1,202 @@
+{
+ "template": "bold",
+ "tag": "HIRING · ETAWAH",
+ "marquee": "ETAWAH · JOB · SALES ·",
+ "caption": "Etawah, Mainpuri, Auraiya, Firozabad Jobs 💼 | Couper Ai Sales Partner — apne shehar mein ₹30–35k+ (sirf 31 Dec tak)\n\nSabko lagta hai sales matlab dhoop mein dhakke aur target ka darr 😓 Yahan TWIST hai: dukaan, clinic aur school wale khud poochte hain \"ye AI wala system kab lagaoge?\" 👀\n\nCouper Ai businesses ke liye custom AI Employee banata hai: WhatsApp bot, AI call receptionist aur follow-up system, jo roz ka 3–4 ghanta bachata hai ⏱️\n🛠️ Hum template product nahi bechte: har client ki requirement samajh kar custom-coded solution banate hain.\n\n✅ Kaise kaam karega:\n1️⃣ Mahina 1: product details + training (hum denge)\n2️⃣ Mahina 2: har sale par product-wise commission\n3️⃣ Mahina 3 se: fixed salary + fixed % commission, jab tak saath kaam karein\n\n💪 Kamai aapki mehnat ke hisaab se: jitni takat, utni kamai. ₹30–35k se aage bhi, koi upper limit nahi (fixed amount ki guarantee nahi).\n\n🎯 Kiske liye: padhe-likhe, sales ka experience, logon se milna-julna aata ho. Kaam professional aur thoda technical hai.\n\n❓ Aap Etawah, Mainpuri, Auraiya, Firozabad ya aas-paas ke kasbe se ho?\n👇 Comment karo \"JOB\" + apna shehar/kasba\n💬 WhatsApp (Jarvis): +91 96755 47948\n📞 Ankita (AI receptionist) se baat karein: +91 94294 91139\n⏳ Mauka sirf 31 Dec tak\n\n#etawahjobs #etawah #mainpuri #auraiya #firozabad #upjobs #salesjobs #jobsinup #salespartner #parttimejob #CouperAi #hiring",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "इटावा · मैनपुरी",
+     "k": "red",
+     "size": 130
+    },
+    {
+     "t": "औरैया · फ़िरोज़ाबाद",
+     "k": "red",
+     "size": 110
+    },
+    {
+     "t": "और आस-पास",
+     "k": "chip",
+     "size": 100
+    },
+    {
+     "t": "वालों के लिए JOB!",
+     "k": "sticker",
+     "size": 100
+    }
+   ],
+   "icons": [
+    "user",
+    "user",
+    "user",
+    "user",
+    "user"
+   ],
+   "cap": "इटावा, मैनपुरी, औरैया, फ़िरोज़ाबाद और आस-पास के कस्बों के पढ़े-लिखे लोगों के लिए जॉब!"
+  },
+  {
+   "type": "circles",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "सबको लगता है",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "Sales मतलब...",
+     "k": "yellow",
+     "size": 100
+    }
+   ],
+   "items": [
+    {
+     "icon": "bag",
+     "t": "धूप में धक्के"
+    },
+    {
+     "icon": "chart",
+     "t": "Target का डर"
+    },
+    {
+     "icon": "phone",
+     "t": "कोई सुनता नहीं"
+    }
+   ],
+   "cap": "सबको लगता है सेल्स मतलब धूप में धक्के, टारगेट का डर, और कोई सुनता नहीं।"
+  },
+  {
+   "type": "door",
+   "bg": "red",
+   "lines": [
+    {
+     "t": "पर यहाँ",
+     "k": "plain",
+     "size": 110
+    },
+    {
+     "t": "उल्टा है!",
+     "k": "sticker",
+     "size": 130
+    }
+   ],
+   "inside": "\"कब लगाओगे?\"",
+   "insideSub": "client खुद पूछता है",
+   "cap": "पर यहाँ उल्टा है... दुकान और क्लिनिक वाले ख़ुद पूछते हैं, ये एआई वाला सिस्टम कब लगाओगे?"
+  },
+  {
+   "type": "cards",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "आप बेचोगे",
+     "k": "plain"
+    },
+    {
+     "t": "Custom AI Employee",
+     "k": "yellow",
+     "size": 90
+    }
+   ],
+   "items": [
+    {
+     "icon": "school",
+     "t": "School"
+    },
+    {
+     "icon": "hotel",
+     "t": "Hotel"
+    },
+    {
+     "icon": "food",
+     "t": "Restaurant"
+    },
+    {
+     "icon": "clinic",
+     "t": "Clinic"
+    }
+   ],
+   "cap": "आप बेचोगे कूपर एआई का कस्टम एआई एम्प्लॉई। हम टेम्पलेट नहीं बेचते, हर क्लाइंट की ज़रूरत समझकर कोड करते हैं।"
+  },
+  {
+   "type": "stairs",
+   "bg": "dark",
+   "lines": [
+    {
+     "t": "ऐसे बढ़ेगी",
+     "k": "plain"
+    },
+    {
+     "t": "कमाई",
+     "k": "yellow",
+     "size": 120
+    }
+   ],
+   "steps": [
+    "महीना 1: Training",
+    "महीना 2: Commission",
+    "महीना 3: Salary + %"
+   ],
+   "cap": "पहले महीने ट्रेनिंग, दूसरे महीने हर सेल पर कमीशन, और तीसरे महीने से फ़िक्स सैलरी के साथ कमीशन।"
+  },
+  {
+   "type": "reveal",
+   "bg": "paper",
+   "chips": [
+    "पढ़े-लिखे",
+    "Sales exp.",
+    "मिलनसार"
+   ],
+   "lines": [
+    {
+     "t": "जितनी ताकत",
+     "k": "red"
+    },
+    {
+     "t": "उतनी कमाई",
+     "k": "plain"
+    }
+   ],
+   "top": "महीने के",
+   "big": "₹30–35K+",
+   "sub": "मेहनत से आगे भी, कोई limit नहीं",
+   "note": "Fixed amount की guarantee नहीं — कमाई आपकी sales और मेहनत पर",
+   "cap": "पढ़े-लिखे हो, सेल्स आती है, तो जितनी ताकत उतनी कमाई। तीस-पैंतीस हज़ार से आगे भी, कोई सीमा नहीं।"
+  },
+  {
+   "type": "cta",
+   "bg": "paper",
+   "lines": [
+    {
+     "t": "इटावा के आस-पास?",
+     "k": "plain",
+     "size": 105
+    },
+    {
+     "t": "कमेंट करो",
+     "k": "hl",
+     "size": 100
+    }
+   ],
+   "kw": "JOB",
+   "kw2": "+ कस्बा",
+   "contacts": [
+    {
+     "icon": "wa",
+     "l": "WhatsApp",
+     "n": "96755 47948"
+    },
+    {
+     "icon": "phone",
+     "l": "Ankita से बात करें",
+     "n": "94294 91139"
+    }
+   ],
+   "cap": "इटावा या आस-पास से हो, तो कमेंट करो जॉब और अपना कस्बा। मौका सिर्फ़ इकतीस दिसंबर तक।"
+  }
+ ]
+}

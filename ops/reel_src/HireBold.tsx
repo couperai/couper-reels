@@ -5,7 +5,7 @@ import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, spring, interpo
 export type BoldProps = {brand?: string; tag?: string; marquee?: string; scenes: any[]};
 export const boldFrames = (p: BoldProps) => p.scenes.reduce((a, s) => a + (s.dur || 75), 0);
 
-const RED = '#E4002B', YEL = '#FFD600', INK = '#111111', PAPER = '#F4F1EA', DARK = '#1E1F24';
+const GREEN = '#0FA958', RED = '#E4002B', YEL = '#FFD600', INK = '#111111', PAPER = '#F4F1EA', DARK = '#1E1F24';
 const H = "'Bitter', 'Poppins', serif";
 const S = "'Poppins', sans-serif";
 
@@ -94,11 +94,12 @@ const Line: React.FC<{l: any; v: string; size?: number; d: number; align?: strin
   let el: React.ReactNode;
   if (k === 'plain') el = <span style={{...base, color: light ? '#fff' : INK, textShadow: v === 'red' ? '6px 6px 0 #111' : undefined}}>{l.t}</span>;
   else if (k === 'red') el = <span style={{...base, color: v === 'red' ? YEL : v === 'dark' ? '#FF3355' : RED, textShadow: v === 'red' ? '6px 6px 0 #111' : undefined}}>{l.t}</span>;
+  else if (k === 'green') el = <span style={{...base, color: v === 'paper' ? GREEN : '#3DDC84', textShadow: v === 'red' ? '6px 6px 0 #111' : undefined}}>{l.t}</span>;
   else if (k === 'yellow') el = <span style={{...base, color: INK, background: YEL, padding: '4px 28px', border: `6px solid ${INK}`, boxShadow: `12px 12px 0 ${RED}`, transform: 'rotate(-2deg)'}}>{l.t}</span>;
   else if (k === 'hl') el = <span style={{...base, color: RED, backgroundImage: `linear-gradient(transparent 55%, ${YEL} 55%, ${YEL} 92%, transparent 92%)`, padding: '0 14px'}}>{l.t}</span>;
   else if (k === 'sticker') el = <span style={{...base, color: INK, background: '#fff', padding: '2px 26px', border: `6px solid ${INK}`, boxShadow: `10px 10px 0 ${INK}`, transform: 'rotate(-3deg)'}}>{l.t}</span>;
   else if (k === 'chip') el = <span style={{...base, fontFamily: S, fontSize: sz * 0.55, color: '#fff', background: INK, padding: '6px 26px', borderRadius: 14, boxShadow: `6px 6px 0 ${YEL}`, transform: 'rotate(-2deg)'}}>{l.t}</span>;
-  return <Pop d={d} from={l.from || (k === 'plain' || k === 'red' ? 'up' : 'scale')} style={{textAlign: align as any, margin: '10px 0'}}>{el}</Pop>;
+  return <Pop d={d} from={l.from || (k === 'plain' || k === 'red' || k === 'green' ? 'up' : 'scale')} style={{textAlign: align as any, margin: '10px 0'}}>{el}</Pop>;
 };
 const Lines: React.FC<{lines: any[]; v: string; size?: number; d?: number; gap?: number; align?: string}> = ({lines, v, size, d = 2, gap = 6, align}) =>
   <div style={{display: 'flex', flexDirection: 'column', alignItems: align === 'center' ? 'center' : 'flex-start'}}>{lines.map((l, i) => <Line key={i} l={l} v={v} size={size} d={d + i * gap} align={align} />)}</div>;
@@ -199,7 +200,7 @@ const Body: React.FC<{s: any}> = ({s}) => {
             {f < 34 && [0, 1].map(k => <div key={k} style={{height: 100, margin: '16px 0', border: `5px dashed ${RED}`, borderRadius: 20, background: '#FDEFF2', position: 'relative', overflow: 'hidden'}}>
               <div style={{position: 'absolute', left: shim, top: 0, width: 140, height: '100%', background: 'linear-gradient(90deg, transparent, rgba(228,0,43,0.25), transparent)', transform: 'skewX(-20deg)'}} /></div>)}
             {f >= 30 && <div style={{transform: `scale(${interpolate(rv, [0, 1], [0.5, 1])})`, opacity: rv, transformOrigin: 'left center'}}>
-              <div style={{fontFamily: H, fontWeight: 900, fontSize: 170, color: RED, lineHeight: 1.05}}>{s.big}</div>
+              <div style={{fontFamily: H, fontWeight: 900, fontSize: 170, color: s.tone === 'loss' ? RED : GREEN, lineHeight: 1.05}}>{s.big}</div>
               <div style={{fontFamily: S, fontWeight: 800, fontSize: 56, color: INK}}>{s.sub}</div></div>}
           </div>
           <div style={{height: 60, backgroundImage: `repeating-linear-gradient(-45deg, ${YEL} 0 28px, #FFF3A6 28px 56px)`, backgroundPosition: `${f * 3}px 0`, borderTop: `6px solid ${INK}`}} />
@@ -275,8 +276,8 @@ const Body: React.FC<{s: any}> = ({s}) => {
     return <div style={{position: 'absolute', top: T, left: 60, right: 60}}>
       <Lines lines={s.lines} v={v} size={104} />
       <Pop d={6} style={{marginTop: 80, textAlign: 'center'}}>
-        <div style={{display: 'inline-block', background: '#fff', border: `8px solid ${INK}`, borderRadius: 36, padding: '40px 60px', boxShadow: `18px 18px 0 ${RED}`, transform: 'rotate(-2deg)'}}>
-          <div style={{fontFamily: H, fontWeight: 900, fontSize: 230, color: RED, lineHeight: 1}}>{s.prefix || ''}{n.toLocaleString('en-IN')}<span style={{fontSize: (s.suffix || '').length > 3 ? 90 : 230}}>{s.suffix || ''}</span></div>
+        <div style={{display: 'inline-block', background: '#fff', border: `8px solid ${INK}`, borderRadius: 36, padding: '40px 60px', boxShadow: `18px 18px 0 ${s.tone === 'gain' ? GREEN : RED}`, transform: 'rotate(-2deg)'}}>
+          <div style={{fontFamily: H, fontWeight: 900, fontSize: 230, color: s.tone === 'gain' ? GREEN : RED, lineHeight: 1}}>{s.prefix || ''}{n.toLocaleString('en-IN')}<span style={{fontSize: (s.suffix || '').length > 3 ? 90 : 230}}>{s.suffix || ''}</span></div>
           <div style={{fontFamily: S, fontWeight: 800, fontSize: 54, color: INK, marginTop: 10}}>{s.label}</div>
         </div>
       </Pop>

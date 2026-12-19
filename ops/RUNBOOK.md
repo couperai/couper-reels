@@ -108,3 +108,8 @@ EVALUATION (06:50 run on Mon 21 Dec): compare twist reels (posted 19–20 Dec) v
 ## IDEA BANK (19 Dec): kishanstudio.in (verified, sells websites to shopkeepers, posts daily, label "AI content")
 Reel DhFzUyDyHwT: hook = shopkeeper math puzzle "₹367 ka bill, grahak ne ₹500 diye… kitna wapas karna hai? 🤔" -> 70 comments in 21 h (people comment the answer). Pattern: a tiny puzzle/quiz from the owner's daily life in frame 1 + caption question = easy comment, then the product. Grid = tweet/screenshot-style text posts + offer creatives with WhatsApp number.
 Use as a TWIST variant: 1 of the 5 topic reels/day may open with a 2-second owner puzzle ("100 enquiry, 20% reply late… kitne grahak gaye?") and ask the answer in comments; reveal answer in the reel + product. Evaluate on 21 Dec with the twist test.
+
+## NUMBER COLOURS (user, 19 Dec 18:08) — all reels + long videos
+- Profit / gain / positive result numbers (bookings badhi, calls kam hone ka fayda, ₹ kamai, 3x, +17) = GREEN (#0FA958). Loss / problem numbers (₹ nuksaan, missed calls, khaali dates, waiting) = RED.
+- Use more green: every reel's RESULT stat must be green (spec "tone":"gain"); problem stats keep default red (or "tone":"loss"). Hook money-loss lines use k "red"; gain lines use k "green". Reveal (hiring earnings) is green by default.
+- LongAuto: same rule for stat/coins numbers (pass tone; if the long template lacks it, add it before the next long render).

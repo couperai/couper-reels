@@ -40,3 +40,4 @@ WINNER: story v3 (big Hindi karaoke headline on top + character + B2B/manufactur
 Lessons: B2B owner-pain stories (export 3.1k, Surat 1.2k, wedding 507) beat clinic/healthcare (130–243). Skip ~40% when frame 1 is a big number + question.
 CHANGE FOR REEL 74 (lab reports): hook line shortened to a 4-second question ("roz 150 call… kaun-sa sawaal?"), a call scene added right after the hook so frame 1–2 change fast, and the CTA asks for intent (LAB + shehar).
 CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money hook (₹1.2 lakh) instead of count; red stat scene for the result. Compare R74/R75 (bold) vs R72/R73 (story v3) on skip + watch time at the 06:50 run.
+- 19 Dec 07:30 Reel 76 banquet: FIRST TWIST reel (expected 'season full' -> twist 23 dates khaali), caption opens with question; Sarvam voice (Gemini quota out till 13:30).

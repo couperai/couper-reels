@@ -1,6 +1,6 @@
 {
- "next_topic": 79,
- "next_reel": 77,
+ "next_topic": 80,
+ "next_reel": 78,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -148,6 +148,17 @@
    "posted_ist": "2026-12-19 07:30",
    "ig": "18124933133471227",
    "fb": "112922483752246_1502625212050387",
+   "yt": "no (Sat long day)",
+   "template": "bold v4 + twist",
+   "voice": "sarvam"
+  },
+  {
+   "reel": 77,
+   "topic": 79,
+   "name": "Reel77_Wedding_Enquiry",
+   "posted_ist": "2026-12-19 12:30",
+   "ig": "18020924300953674",
+   "fb": "112922483752246_1502828525363389",
    "yt": "no (Sat long day)",
    "template": "bold v4 + twist",
    "voice": "sarvam"

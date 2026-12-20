@@ -6,3 +6,4 @@
 - 2026-12-20 Partner02 (14:00): +yellow comment-question sticker on CTA card (cta.q) to push number-comments. Hero 'young' agency owner.
 - 2026-12-20 Reel83 (Goa travel, 15:30): +NEW art kind 'beach' (sea waves, palms, moving clouds, family) for travel/holiday results; hero look 'hotel'; CTA question sticker.
 - 2026-12-20 Hire05 Jaipur (18:00): first female hero (teacher look, Priya), travel-pain angle, CTA question sticker 'roz kitna travel?'.
+- 2026-12-20 Reel84 (Char Dham, 20:30): +NEW art kind 'hills' (snow mountains, hill temple, yatra bus driving across, family incl. elder). Hero shopkeeper as tour operator.

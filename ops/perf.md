@@ -60,3 +60,4 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 => TOON is a clear winner: 2.5–10x views vs Bold, longer watch. Keep Toon. Still 0 comments on almost all → next improvement focus: comment trigger (question sticker in CTA + puzzle/poll line).
 - 20 Dec 12:30 Reel 82 insurance renewal (Toon): ₹ comma badge + pulse, comment-question in caption. Next focus: comments (still 0).
 - 20 Dec 15:30 Reel 83 Goa travel (Toon): new beach scene. 
+- 20 Dec 20:30 Reel 84 Char Dham (Toon): new hills scene.

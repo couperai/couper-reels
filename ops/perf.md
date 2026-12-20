@@ -44,3 +44,4 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 - 19 Dec 12:30 Reel 77 wedding enquiries: twist ('time-pass' enquiries -> 40 booked elsewhere), Sarvam voice.
 - 19 Dec Reel 78 salon: posted 16:08 (38 min late for 15:30 slot — session stalled). Twist: 'customer kam' -> 40 min evening waiting.
 - 19 Dec 20:30 Reel 79 salon 30-day: first PUZZLE hook (kishanstudio idea) + twist + green result stat (new colour rule). Sarvam.
+- 20 Dec 07:30 Reel 81 GST reminder: first scheduled TOON FREE reel (code-drawn cartoon). Improvement: coloured emphasis words + cha-ching SFX on result. Posted via Windsor (Poster posting_enabled=false). Compare vs Reel 80 (Toon OpenAI images) + R76–R79 (Bold) at next runs.

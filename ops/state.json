@@ -195,7 +195,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 5,
+ "hire_next": 6,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -234,7 +234,7 @@
    "date": "2026-12-20"
   }
  ],
- "hire_city_next": 3,
+ "hire_city_next": 4,
  "twist_experiment": {
   "start": "2026-12-19",
   "end": "2026-12-20",
@@ -254,6 +254,7 @@
   "Reel81 GST 20 Dec 07:30 toon IG 18088040006718525 FB 112922483752246_1503634748616100 (Windsor fallback)",
   "Hire04 Kanpur 20 Dec 10:00 toon IG 17888638680523100 FB 112922483752246_1503734795272762",
   "Reel82 Insurance 20 Dec 12:30 toon IG 18140784412662057 FB 112922483752246_1503840188595556",
-  "Reel83 Goa 20 Dec 15:30 toon IG 18134397577946367 FB 112922483752246_1503962411916667"
+  "Reel83 Goa 20 Dec 15:30 toon IG 18134397577946367 FB 112922483752246_1503962411916667",
+  "Hire05 Jaipur 20 Dec 18:00 toon IG 18160168330532267 FB 112922483752246_1504077045238537"
  ]
 }

@@ -5,7 +5,7 @@ import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, in
 // "Toon Story" template: full-bleed cartoon scenes, punch-in cuts, karaoke captions, sticker headlines.
 export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: string[]; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
-  badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string};
+  badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string; inr?: boolean};
   msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]}};
 export type ToonProps = {brand?: string; scenes: ToonScene[]};
 export const toonFrames = (p: ToonProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
@@ -58,9 +58,10 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
         color: s.headTone === 'yel' || !s.headTone ? INK : '#fff', fontFamily: S, fontWeight: 900, fontSize: 84, border: '7px solid #000', boxShadow: '0 12px 0 #000'}}>{s.head}</span>
     </div>}
     {s.badge && (() => { const b = pop(f, 14, fps, 8); const n = s.badge.num !== undefined ? Math.round(interpolate(f, [14, 44], [0, s.badge.num], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})) : null;
-      return <div style={{position: 'absolute', top: 330, right: 60, transform: `scale(${b}) rotate(4deg)`, background: s.badge.tone === 'gain' ? GREEN : RED, color: '#fff',
+      const pulse = 1 + 0.12 * Math.max(0, 1 - Math.abs(f - 46) / 6);
+      return <div style={{position: 'absolute', top: 330, right: 60, transform: `scale(${b * pulse}) rotate(4deg)`, background: s.badge.tone === 'gain' ? GREEN : RED, color: '#fff',
         border: '7px solid #000', borderRadius: 30, padding: '18px 34px', boxShadow: '0 12px 0 #000', fontFamily: S, fontWeight: 900, textAlign: 'center'}}>
-        {n !== null && <div style={{fontSize: 120, lineHeight: 1}}>{s.badge.pre || ''}{n}{s.badge.suffix || ''}</div>}
+        {n !== null && <div style={{fontSize: 120, lineHeight: 1}}>{s.badge.pre || ''}{s.badge.inr && n !== null ? n.toLocaleString('en-IN') : n}{s.badge.suffix || ''}</div>}
         <div style={{fontSize: 42}}>{s.badge.t}</div></div>; })()}
     {s.msgs && <div style={{position: 'absolute', top: 360, left: 50, width: 600, display: 'flex', flexDirection: 'column', gap: 18}}>
       {s.msgs.map((m, i) => { const p = pop(f, 10 + i * 14, fps, 10);

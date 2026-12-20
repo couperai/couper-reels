@@ -45,3 +45,16 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 - 19 Dec Reel 78 salon: posted 16:08 (38 min late for 15:30 slot — session stalled). Twist: 'customer kam' -> 40 min evening waiting.
 - 19 Dec 20:30 Reel 79 salon 30-day: first PUZZLE hook (kishanstudio idea) + twist + green result stat (new colour rule). Sarvam.
 - 20 Dec 07:30 Reel 81 GST reminder: first scheduled TOON FREE reel (code-drawn cartoon). Improvement: coloured emphasis words + cha-ching SFX on result. Posted via Windsor (Poster posting_enabled=false). Compare vs Reel 80 (Toon OpenAI images) + R76–R79 (Bold) at next runs.
+
+## 20 Dec 12:00 IST — TOON vs BOLD (IG views / avg watch)
+| reel | template | views | watch s | saves |
+|---|---|---|---|---|
+| 81 GST (Toon FREE, 07:30) | toon code-drawn | 1257 (4.5 h) | 11.6 | 2 |
+| 80 CA March (Toon OpenAI img, 21:27) | toon | 1179 | 14.4 | 8 |
+| 75 home sample | bold | 497 | 7.9 | 1 |
+| 78 salon | bold twist | 363 | 12.5 | 1 (3 comments) |
+| 74 lab | bold | 327 | 9.3 | 0 |
+| 76 banquet | bold twist | 258 | 10.4 | 1 |
+| 79 salon puzzle / 77 wedding | bold | 126 / 159 | 5.3 / 7.9 | 0 |
+| Hire04 Kanpur (Toon, 2 h) / Hire02-03 (bold) | | 144 / 159 / 126 | 9.3 / 6.2 / 4.0 | |
+=> TOON is a clear winner: 2.5–10x views vs Bold, longer watch. Keep Toon. Still 0 comments on almost all → next improvement focus: comment trigger (question sticker in CTA + puzzle/poll line).

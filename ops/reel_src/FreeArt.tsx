@@ -183,5 +183,25 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <Person look={H} x={walkX} y={1800} s={1.0} mood="happy" walk talk hold="bag" armR={10} armL={Math.sin(f * 0.35) * 20} />
     </svg>;
   }
+
+  if (kind === 'beach') {
+    const wave = (k: number) => `M0,${1180 + k * 60} ` + Array.from({length: 12}, (_, i) => `q45,${(i % 2 ? 1 : -1) * 18} 90,0`).join(' ') + ` L1080,1920 L0,1920 Z`;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#4FC3F7" bot="#FFE0B2" />
+      <circle cx={820} cy={380} r={110} fill="#FFD84D" stroke={OL} strokeWidth={SW} />
+      {[0, 1, 2].map(i => <g key={i} transform={`translate(${(f * (1.5 + i * 0.5) + i * 380) % 1300 - 200},${220 + i * 90})`}><ellipse rx={90} ry={34} fill="#fff" /><ellipse cx={50} cy={-20} rx={60} ry={34} fill="#fff" /></g>)}
+      <g transform={`translate(${Math.sin(f / 20) * 10},0)`}><path d={wave(0)} fill="#1E88E5" stroke={OL} strokeWidth={5} /></g>
+      <g transform={`translate(${-Math.sin(f / 16) * 14},0)`}><path d={wave(1)} fill="#42A5F5" stroke={OL} strokeWidth={5} /></g>
+      <path d="M0,1420 Q540,1330 1080,1420 L1080,1920 L0,1920 Z" fill="#F6D7A7" stroke={OL} strokeWidth={SW} />
+      {[[90, 1450, 1], [990, 1430, -1]].map(([x, y, d], i) => <g key={i} transform={`translate(${x},${y}) scale(${d},1)`}>
+        <path d="M0,0 Q40,-300 10,-560" fill="none" stroke="#8B5A2B" strokeWidth={30} strokeLinecap="round" />
+        {[-60, -20, 20, 60, 100].map((a, j) => <path key={j} d="M10,-560 q120,-40 220,60 q-110,-10 -220,-60 Z" fill="#2E9E4F" stroke={OL} strokeWidth={5} transform={`rotate(${a + Math.sin(f / 15 + j) * 4},10,-560)`} />)}
+      </g>)}
+      <g transform="translate(760,1560)"><path d="M0,0 L160,-180 L320,0 Z" fill="#E53935" stroke={OL} strokeWidth={SW} /><path d="M160,-180 L160,40" stroke={OL} strokeWidth={10} /></g>
+      <Person x={330} y={1820} s={0.95} mood="happy" talk look={H} armR={-150 + Math.sin(f / 4) * 20} armL={20} />
+      <Person x={560} y={1800} s={0.6} mood="happy" look={{skin: '#D9A07A', saree: '#7209B7', hair: OL}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
+      <Person x={660} y={1800} s={0.6} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
+    </svg>;
+  }
   return null;
 };

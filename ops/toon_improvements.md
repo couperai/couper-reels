@@ -1,3 +1,4 @@
 # Toon reel improvement log
 - 2026-12-19 Reel80 (CA March): first Toon reel (OpenAI images, posted). Then FREE version: code-drawn SVG art + Person rig; looks presets, sign/cal/stack options, toon pipeline in build.py.
 - 2026-12-20 Reel81 (GST, 07:30): +coloured emphasis words in karaoke captions (*green gain / ~red loss), +₹ prefix on badges, +cash-register "cha-ching" SFX on green result badge (build.py, Toon.tsx, toon/cha.wav). Hero look "shopkeeper", sign GUPTA TRADERS, boxes stack. Gemini Puck voice.
+- 2026-12-20 Hire04 Kanpur (10:00): +city 📍 chips popping on twist scene (Toon.tsx 'chips' field) so every town in the cluster is seen, not just heard. Hero look 'young'.

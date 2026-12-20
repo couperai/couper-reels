@@ -222,5 +222,25 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
         look={[{skin: '#D9A07A', saree: '#E65100', hair: OL}, {skin: '#C98B5E', shirt: '#FFF', vest: '#FFF', pants: '#FFF', hair: '#ddd', moustache: true}, {skin: '#D9A07A', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, kid: true}][i]} />)}
     </svg>;
   }
+
+  if (kind === 'room') {
+    const lamp = 0.6 + Math.sin(f / 10) * 0.1;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#F3E5D8" />
+      <rect x={0} y={0} width={1080} height={1350} fill="#B2DFDB" />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 120} y={0} width={60} height={1350} fill="#A5D6D0" />)}
+      <rect x={0} y={1350} width={1080} height={570} fill="#D7B899" stroke={OL} strokeWidth={SW} />
+      {Array.from({length: 6}, (_, i) => <path key={i} d={`M${i * 200},1350 L${i * 200 - 160},1920`} stroke="#C4A27F" strokeWidth={6} />)}
+      <g transform="translate(330,520)"><rect width={420} height={300} fill="#FFF8E1" stroke={OL} strokeWidth={SW} /><path d="M20,280 L150,120 L240,220 L300,160 L400,280 Z" fill="#81C784" stroke={OL} strokeWidth={5} /><circle cx={320} cy={80} r={36} fill="#FFB74D" stroke={OL} strokeWidth={5} /></g>
+      <g transform="translate(900,700)"><rect x={-8} y={0} width={16} height={560} fill={OL} /><path d="M-90,0 L90,0 L60,-120 L-60,-120 Z" fill="#FFE082" stroke={OL} strokeWidth={6} /><ellipse cx={0} cy={60} rx={160} ry={90} fill="#FFF59D" opacity={lamp * 0.5} /></g>
+      <g transform="translate(140,1000)"><rect x={0} y={120} width={640} height={200} rx={40} fill="#5C6BC0" stroke={OL} strokeWidth={SW} /><rect x={-30} y={40} width={110} height={290} rx={40} fill="#3F51B5" stroke={OL} strokeWidth={SW} /><rect x={560} y={40} width={110} height={290} rx={40} fill="#3F51B5" stroke={OL} strokeWidth={SW} />
+        <rect x={60} y={20} width={520} height={140} rx={40} fill="#7986CB" stroke={OL} strokeWidth={SW} />{[0, 1].map(i => <rect key={i} x={110 + i * 280} y={60} width={140} height={110} rx={24} fill={i ? '#FFB74D' : '#E57373'} stroke={OL} strokeWidth={5} transform={`rotate(${i ? 6 : -6},${180 + i * 280},115)`} />)}</g>
+      <g transform="translate(60,1240)"><path d="M0,0 L40,-170 L80,0 Z" fill="#8D6E63" stroke={OL} strokeWidth={5} />{[-40, 0, 40].map((a, i) => <path key={i} d="M40,-170 q-60,-80 -10,-180 q50,90 10,180 Z" fill="#43A047" stroke={OL} strokeWidth={4} transform={`rotate(${a + Math.sin(f / 18 + i) * 3},40,-170)`} />)}</g>
+      <ellipse cx={540} cy={1560} rx={360} ry={70} fill="#E57373" stroke={OL} strokeWidth={5} opacity={0.85} />
+      <Person x={360} y={1860} s={0.95} mood="happy" talk look={H} armR={-140 + Math.sin(f / 4) * 15} armL={20} />
+      <Person x={720} y={1830} s={0.62} mood="happy" t0={7} look={{skin: '#D9A07A', saree: '#00897B', hair: OL}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
+      <Person x={830} y={1830} s={0.62} mood="happy" t0={14} look={{skin: '#C98B5E', shirt: '#90A4AE', vest: '#37474F', pants: '#3D405B', hair: OL, moustache: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
+    </svg>;
+  }
   return null;
 };

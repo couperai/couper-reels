@@ -31,3 +31,4 @@ rEKni-VUmGE 34 (36%) OK. tgbslRjnLrs 3 views (v4 swap 19 Dec, <48 h) wait. p87Bq
 C0Ylnh68Lc4 still 1 view 48 h after v3 -> SWAPPED v4 FREE code-drawn thumb (doctor + ringing phone, "PHONE BAJTA RAHA… / KISI NE NAHI UTHAYA / AI NE UTHAYA!") + title "Clinic Ka Phone Bajta Raha… Kisi Ne Nahi Uthaya? 😳 AI Receptionist 24x7 (Hindi)".
 1n18B48oAFs 12 views, +0 in 48 h after v3 -> SWAPPED v4 FREE thumb (shocked shopkeeper, "GOOGLE PE HAI… / AI PE NAAM NAHI? / AB AAYEGA!") + title "Google Pe Dukaan Hai… Par ChatGPT Naam Kyun Nahi Leta? 😳 AI Search SEO (Hindi)".
 NEW RULE: thumbnails now FREE (user: no paid APIs) — /home/claude/thumbs/free/mk.py (Toon still + PIL text, 1280x720). Do not use OpenAI thumb_gen.py any more.
+- L6 uploaded 20 Dec 14:05 IST: NyjMl3m_8WM, scheduled public 20 Dec 18:00, thumb set.

@@ -178,7 +178,7 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <rect x={780} y={1060} width={120} height={320} fill="#7A4A2A" stroke={OL} strokeWidth={SW} />
       <rect x={660} y={900} width={100} height={100} fill="#FFE9A8" stroke={OL} strokeWidth={SW} />
       <rect x={0} y={1380} width={1080} height={540} fill="#C9A27A" stroke={OL} strokeWidth={SW} />
-      <Person x={880} y={1420} s={0.62} mood="happy" look={{skin: '#D9A07A', saree: '#C1121F', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
+      <Person x={880} y={1420} s={0.62} mood="happy" look={H.saree ? {skin: '#C98B5E', shirt: '#F2CC8F', vest: '#5C4033', pants: '#3D405B', hair: OL, moustache: true} : {skin: '#D9A07A', saree: '#7209B7', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
       <Person x={980} y={1420} s={0.62} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
       <Person look={H} x={walkX} y={1800} s={1.0} mood="happy" walk talk hold="bag" armR={10} armL={Math.sin(f * 0.35) * 20} />
     </svg>;

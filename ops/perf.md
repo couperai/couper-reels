@@ -58,3 +58,4 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 | 79 salon puzzle / 77 wedding | bold | 126 / 159 | 5.3 / 7.9 | 0 |
 | Hire04 Kanpur (Toon, 2 h) / Hire02-03 (bold) | | 144 / 159 / 126 | 9.3 / 6.2 / 4.0 | |
 => TOON is a clear winner: 2.5–10x views vs Bold, longer watch. Keep Toon. Still 0 comments on almost all → next improvement focus: comment trigger (question sticker in CTA + puzzle/poll line).
+- 20 Dec 12:30 Reel 82 insurance renewal (Toon): ₹ comma badge + pulse, comment-question in caption. Next focus: comments (still 0).

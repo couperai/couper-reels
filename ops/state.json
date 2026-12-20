@@ -1,6 +1,6 @@
 {
- "next_topic": 84,
- "next_reel": 82,
+ "next_topic": 85,
+ "next_reel": 83,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -246,6 +246,7 @@
  "template": "toon",
  "log": [
   "Reel81 GST 20 Dec 07:30 toon IG 18088040006718525 FB 112922483752246_1503634748616100 (Windsor fallback)",
-  "Hire04 Kanpur 20 Dec 10:00 toon IG 17888638680523100 FB 112922483752246_1503734795272762"
+  "Hire04 Kanpur 20 Dec 10:00 toon IG 17888638680523100 FB 112922483752246_1503734795272762",
+  "Reel82 Insurance 20 Dec 12:30 toon IG 18140784412662057 FB 112922483752246_1503840188595556"
  ]
 }

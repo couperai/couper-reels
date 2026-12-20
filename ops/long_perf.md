@@ -25,3 +25,9 @@ tgbslRjnLrs school fee: 2 views (6.8%) 48 h after v3 -> SWAPPED v4 (twist style:
 Note: Windsor field is image_url (not thumbnail_url); wait ~2 min after push for GitHub Pages.
 
 ## L6 professionals (19 Dec): built 3:21, all Gemini, twist cold open + mid twist; thumb thumbs/L6_professionals.jpg. Upload FAILED 14:15 (Windsor daily limit already used, likely Dukaan session). Retry scheduled 20 Dec 13:45 IST, publish 20 Dec 18:00.
+
+## Daily check 20 Dec 10:20 IST (28d views)
+rEKni-VUmGE 34 (36%) OK. tgbslRjnLrs 3 views (v4 swap 19 Dec, <48 h) wait. p87BqoALu9U (L5) no data yet (<48 h).
+C0Ylnh68Lc4 still 1 view 48 h after v3 -> SWAPPED v4 FREE code-drawn thumb (doctor + ringing phone, "PHONE BAJTA RAHA… / KISI NE NAHI UTHAYA / AI NE UTHAYA!") + title "Clinic Ka Phone Bajta Raha… Kisi Ne Nahi Uthaya? 😳 AI Receptionist 24x7 (Hindi)".
+1n18B48oAFs 12 views, +0 in 48 h after v3 -> SWAPPED v4 FREE thumb (shocked shopkeeper, "GOOGLE PE HAI… / AI PE NAAM NAHI? / AB AAYEGA!") + title "Google Pe Dukaan Hai… Par ChatGPT Naam Kyun Nahi Leta? 😳 AI Search SEO (Hindi)".
+NEW RULE: thumbnails now FREE (user: no paid APIs) — /home/claude/thumbs/free/mk.py (Toon still + PIL text, 1280x720). Do not use OpenAI thumb_gen.py any more.

@@ -134,7 +134,7 @@ User: "ise lock karo next reels ke liye ToonFree… har reel me kuch na kuch imp
 This REPLACES Bold Paper / Iso / OpenAI images for every reel. NO paid APIs (no OpenAI images, no paid Gemini). Voice: Gemini Puck free → Sarvam fallback (whole reel).
 Spec ("template":"toon"), built by build.py → comp Toon (reel/src/auto/Toon.tsx + FreeArt.tsx):
 {"template":"toon","caption":"...","scenes":[
- {"art":"street|office|twist|phone|home|beach","opt":{"look":"sharma|doctor|salon|teacher|owner_woman|shopkeeper|young|hotel","sign":"SHOP NAME","cal":"31","calSub":"MARCH","stack":"files|boxes"},
+ {"art":"street|office|twist|phone|home|beach|hills","opt":{"look":"sharma|doctor|salon|teacher|owner_woman|shopkeeper|young|hotel","sign":"SHOP NAME","cal":"31","calSub":"MARCH","stack":"files|boxes"},
   "head":"sticker headline + emoji","headTone":"yel|red|green","move":"in|out|left|right","shake":bool,
   "badge":{"t":"label","tone":"loss|gain","num":40,"suffix":"/40"}, "msgs":[{"from":"b|c","t":"..."}],
   "cap":"on-screen karaoke caption (Hinglish, digits ok)", "say":"Devanagari voice text, numbers as words"},

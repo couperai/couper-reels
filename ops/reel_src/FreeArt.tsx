@@ -203,5 +203,24 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <Person x={660} y={1800} s={0.6} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
     </svg>;
   }
+
+  if (kind === 'hills') {
+    const busX = interpolate(f, [0, 150], [-260, 1180], clamp);
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#81D4FA" bot="#E1F5FE" />
+      <circle cx={180} cy={330} r={80} fill="#FFE082" stroke={OL} strokeWidth={SW} />
+      {[0, 1].map(i => <g key={i} transform={`translate(${(f * (1 + i) + i * 500) % 1300 - 200},${260 + i * 120})`}><ellipse rx={100} ry={36} fill="#fff" /><ellipse cx={60} cy={-22} rx={64} ry={34} fill="#fff" /></g>)}
+      <path d="M-50,1150 L260,560 L460,900 L640,480 L920,960 L1130,700 L1130,1300 L-50,1300 Z" fill="#78909C" stroke={OL} strokeWidth={SW} strokeLinejoin="round" />
+      <path d="M260,560 L320,675 L280,660 L230,700 L210,655 Z M640,480 L710,610 L660,590 L610,630 L590,580 Z" fill="#fff" stroke={OL} strokeWidth={5} />
+      <path d="M-50,1300 Q300,1100 600,1250 T1130,1200 L1130,1500 L-50,1500 Z" fill="#43A047" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(820,1000)"><rect x={-60} y={0} width={120} height={140} fill="#FFF3E0" stroke={OL} strokeWidth={6} /><path d="M-75,0 L0,-120 L75,0 Z" fill="#FF7043" stroke={OL} strokeWidth={6} /><path d="M0,-120 L0,-170 L40,-155 L0,-140" fill="#FF9800" stroke={OL} strokeWidth={5} /><rect x={-18} y={70} width={36} height={70} fill="#8D6E63" /></g>
+      <path d="M-50,1520 Q540,1440 1130,1520 L1130,1600 Q540,1520 -50,1600 Z" fill="#616161" stroke={OL} strokeWidth={5} />
+      <g transform={`translate(${busX},${1470 + Math.sin(f / 3) * 3})`}><rect width={260} height={110} rx={18} fill="#FDD835" stroke={OL} strokeWidth={SW} />{[0, 1, 2, 3].map(i => <rect key={i} x={20 + i * 58} y={18} width={44} height={40} rx={6} fill="#B3E5FC" stroke={OL} strokeWidth={4} />)}<circle cx={60} cy={112} r={24} fill={OL} /><circle cx={200} cy={112} r={24} fill={OL} /></g>
+      <rect x={0} y={1600} width={1080} height={320} fill="#A1887F" stroke={OL} strokeWidth={SW} />
+      <Person x={330} y={1850} s={0.95} mood="happy" talk look={H} armR={-150 + Math.sin(f / 4) * 20} armL={20} />
+      {[0, 1, 2].map(i => <Person key={i} x={560 + i * 120} y={1830} s={i === 2 ? 0.5 : 0.58} mood="happy" t0={i * 9} armR={-150 + Math.sin(f / 4 + i) * 25}
+        look={[{skin: '#D9A07A', saree: '#E65100', hair: OL}, {skin: '#C98B5E', shirt: '#FFF', vest: '#FFF', pants: '#FFF', hair: '#ddd', moustache: true}, {skin: '#D9A07A', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, kid: true}][i]} />)}
+    </svg>;
+  }
   return null;
 };

@@ -1,0 +1,15 @@
+{"template":"toon","cover_t":7.5,
+"caption":"Char Dham yatra season mein 900 enquiry… 400 ko jawab hi nahi mila 😰 | Tour operator WhatsApp + AI call automation\n\nHaridwar ke Rawat ji (tour operator) ka phone April–May mein band hi nahi hota tha 📞 Phir bhi 400 parivaron ko callback nahi gaya 💸\nTWIST: yatri April mein nahi, January–February mein hi plan karna shuru kar dete hain 😳\n\n✅ Couper Ai ne kya kiya:\n1️⃣ WhatsApp par turant: yatra dates, package PDF, kitne log, kahan se 🚌\n2️⃣ Registration aur zaroori documents ki list apne aap 📄\n3️⃣ Phone na utha paaye toh Ankita AI call uthati hai, phir follow-up 📞\n\n📈 Nateeja: March se pehle hi 320 bookings 🎉\n\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke paas season mein kitni enquiry aati hain? Number comment karo 👇\n👇 Ya comment karo \"YATRA\" + aapka shehar, demo bhejenge.\n📞 WhatsApp: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#CharDham #CharDhamYatra #TourOperator #Haridwar #Rishikesh #Uttarakhand #TravelAgent #tourpackage #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
+"scenes":[
+{"art":"street","opt":{"look":"shopkeeper","sign":"RAWAT YATRA","cal":"900","calSub":"ENQUIRY","stack":"files"},"head":"Yatra season 🚌","headTone":"yel","move":"in",
+ "cap":"Haridwar के Rawat जी... Char Dham season में 900 enquiry।","say":"हरिद्वार के रावत जी... चार धाम सीज़न में नौ सौ एन्क्वायरी।"},
+{"art":"office","opt":{"look":"shopkeeper","stack":"files"},"head":"Phone busy 😰","headTone":"red","move":"left","badge":{"t":"परिवारों को callback नहीं","tone":"loss","num":400},
+ "cap":"Phone बजता रहा... और ~400 परिवारों को callback ही नहीं गया।","say":"फ़ोन बजता रहा... और चार सौ परिवारों को कॉलबैक ही नहीं गया।"},
+{"art":"twist","opt":{"look":"shopkeeper"},"head":"TWIST 😳","headTone":"yel","move":"in","shake":true,
+ "cap":"Twist ये है... यात्री April में नहीं, *January–February में ही plan करते हैं।","say":"ट्विस्ट ये है... यात्री अप्रैल में नहीं, जनवरी और फ़रवरी में ही प्लान करना शुरू कर देते हैं।"},
+{"art":"phone","opt":{"look":"shopkeeper"},"head":"WhatsApp पर ✅","headTone":"green","move":"right","msgs":[{"from":"c","t":"Char Dham, 6 log, May?"},{"from":"b","t":"📄 Package + dates"},{"from":"b","t":"Documents list ✅"}],
+ "cap":"अब Couper Ai तुरंत *package, dates और documents की list भेजता है, और phone न उठे तो *Ankita *AI।","say":"अब कूपर एआई तुरंत पैकेज, तारीख़ें और डॉक्युमेंट्स की लिस्ट भेजता है, और फ़ोन न उठे, तो अंकिता एआई कॉल उठाती है।"},
+{"art":"hills","opt":{"look":"shopkeeper"},"head":"नतीजा 🎉","headTone":"green","move":"out","badge":{"t":"bookings, March से पहले","tone":"gain","num":320},
+ "cap":"नतीजा: March से पहले ही *320 bookings... और Rawat जी की bus भरी हुई।","say":"नतीजा: मार्च से पहले ही तीन सौ बीस बुकिंग... और रावत जी की बस भरी हुई।"},
+{"art":"phone","opt":{"look":"shopkeeper"},"dark":true,"move":"in","cta":{"kw":"YATRA","q":"Season में कितनी enquiry?","contacts":[{"l":"WhatsApp","n":"96755 47948"},{"l":"Ankita AI","n":"94294 91139"}]},
+ "cap":"Tour operator हो? Comment करो *YATRA + अपना शहर।","say":"टूर ऑपरेटर हो? कमेंट करो यात्रा, और अपना शहर लिखो।"}]}

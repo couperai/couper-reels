@@ -6,7 +6,7 @@ import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, in
 export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: string[]; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
   badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string; inr?: boolean};
-  msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]}};
+  msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]; q?: string}};
 export type ToonProps = {brand?: string; scenes: ToonScene[]};
 export const toonFrames = (p: ToonProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
@@ -76,7 +76,10 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
       <div style={{marginTop: 50, display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'center'}}>
         {s.cta.contacts.map((c, i) => <div key={i} style={{transform: `translateX(${interpolate(pop(f, 16 + i * 8, fps, 12), [0, 1], [1200, 0])}px)`,
           background: i === 0 ? '#25D366' : '#111', color: '#fff', border: '6px solid #000', borderRadius: 24, padding: '16px 34px', fontSize: 50, fontWeight: 800, boxShadow: '0 10px 0 #000'}}>{c.l}: {c.n}</div>)}
-      </div></div>}
+      </div>
+      {s.cta.q && <div style={{marginTop: 34, display: 'inline-block', transform: `scale(${pop(f, 34, fps, 7)}) rotate(-2deg)`, background: YEL, color: INK, border: '6px solid #000', borderRadius: 26,
+        padding: '14px 30px', fontSize: 46, fontWeight: 900, boxShadow: '0 10px 0 #000'}}>💬 {s.cta.q}</div>}
+      </div>}
     {s.chips && <div style={{position: 'absolute', top: 320, left: 40, right: 40, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18}}>
       {s.chips.map((c, i) => { const p = pop(f, 18 + i * 9, fps, 8); return <div key={i} style={{transform: `scale(${p}) rotate(${(i % 2 ? 3 : -3)}deg)`, background: '#fff', color: INK, border: '6px solid #000',
         borderRadius: 40, padding: '10px 28px', fontFamily: S, fontWeight: 900, fontSize: 50, boxShadow: '0 8px 0 #000'}}>📍 {c}</div>; })}

@@ -35,6 +35,8 @@ def toon(S, name, vd, pieces):
         ins.append(f'-i {vd}/p{i}.wav'); flt.append(f'[{k}]adelay={int((at + 0.1) * 1000)}:all=1,volume=1.7[v{i}]'); mix.append(f'[v{i}]'); k += 1
         if i: ins.append(f'-i {T}/whoosh.wav'); flt.append(f'[{k}]adelay={int(max(0, at - 0.25) * 1000)}:all=1,volume=0.6[w{i}]'); mix.append(f'[w{i}]'); k += 1
         ins.append(f'-i {T}/pop.wav'); flt.append(f'[{k}]adelay={int((at + 0.15) * 1000)}:all=1[p{i}]'); mix.append(f'[p{i}]'); k += 1
+        if (S['scenes'][i].get('badge') or {}).get('tone') == 'gain':  # 20 Dec: cash-register ping on green result
+            ins.append(f'-i {T}/cha.wav'); flt.append(f'[{k}]adelay={int((at + 1.2) * 1000)}:all=1,volume=0.8[c{i}]'); mix.append(f'[c{i}]'); k += 1
         at += du
     open(f'{vd}/mix.txt', 'w').write(';'.join(flt) + ';' + ''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,afade=t=out:st={tot - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[o]')
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')

@@ -4,3 +4,4 @@
 - 2026-12-20 Hire04 Kanpur (10:00): +city 📍 chips popping on twist scene (Toon.tsx 'chips' field) so every town in the cluster is seen, not just heard. Hero look 'young'.
 - 2026-12-20 Reel82 (Insurance, 12:30): +Indian ₹ comma format on badges (₹4,20,000), +badge pulse when counter lands, +question line in caption ("kitni policies lapse? number likho") to trigger comments. Hero look owner_woman. Also fixed: home-scene family no longer duplicates hero look (FreeArt.tsx).
 - 2026-12-20 Partner02 (14:00): +yellow comment-question sticker on CTA card (cta.q) to push number-comments. Hero 'young' agency owner.
+- 2026-12-20 Reel83 (Goa travel, 15:30): +NEW art kind 'beach' (sea waves, palms, moving clouds, family) for travel/holiday results; hero look 'hotel'; CTA question sticker.

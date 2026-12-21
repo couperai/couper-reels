@@ -222,3 +222,7 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 ## ★ 22 Dec 00:26 user approved Kinetic + 3D avatar ("Done") — backgrounds must be WHITE + LIGHT NAVY
 - Kinetic.tsx now uses only light palettes (white → light navy tints, navy/blue accents, dark navy text, green/red numbers). Do not bring back the dark gradients.
 - Reel91 (light version) is approved for 07:30 22 Dec — post it as is.
+
+## ★ 22 Dec 00:35 user: background theme = Couper AI LOGO colours (overrides the light-navy note)
+- White background (very light #F2F6FA / #EEF7F7 tints), navy #143A64 text, teal #2AB2A8 highlights/accent, light grey #C9D4E0 rings like the logo border. Brand bar shows the real logo mark (public/couper_mark.png) + "COUPER AI TECHNOLOGIES". Green/red only for numbers.
+- Reel91 re-rendered in this theme = the 07:30 post.

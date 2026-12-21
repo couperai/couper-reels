@@ -16,10 +16,12 @@ export const kFrames = (p: KProps) => p.scenes.reduce((a, s) => a + Math.round(s
 const S = "'Poppins', sans-serif";
 const GREEN = '#12B76A', RED = '#B00020';
 // 22 Dec user: white + light navy backgrounds
-const INK = '#0B1F3A', NAVY = '#113660';
+const INK = '#143A64', NAVY = '#143A64';
+// 22 Dec 00:35 user: background theme = Couper AI logo (white, navy #143A64, teal #2AB2A8, light grey rings)
+const TEAL = '#2AB2A8';
 const PAL = [
-  {a: '#FFFFFF', b: '#DDE7F6', acc: '#1F4FB8'}, {a: '#F7FAFF', b: '#CFDDF2', acc: '#113660'}, {a: '#FFFFFF', b: '#E2ECFA', acc: '#0E6BA8'},
-  {a: '#F4F8FE', b: '#D6E2F5', acc: '#1D3F7A'}, {a: '#FFFFFF', b: '#D9E6F8', acc: '#2563EB'}, {a: '#F8FBFF', b: '#CCDAF0', acc: '#16407F'}];
+  {a: '#FFFFFF', b: '#F2F6FA', acc: '#143A64'}, {a: '#FFFFFF', b: '#EEF7F7', acc: TEAL}, {a: '#FFFFFF', b: '#F2F6FA', acc: '#143A64'},
+  {a: '#FFFFFF', b: '#EEF7F7', acc: '#1F9E95'}, {a: '#FFFFFF', b: '#F2F6FA', acc: '#143A64'}, {a: '#FFFFFF', b: '#EEF7F7', acc: TEAL}];
 const pop = (f: number, d: number, fps: number, damping = 10) => spring({frame: f - d, fps, config: {damping, stiffness: 190, mass: 0.6}});
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 
@@ -28,17 +30,17 @@ const Bg: React.FC<{pal: typeof PAL[0]; side: 'l' | 'r'}> = ({pal, side}) => {
   const hx = side === 'r' ? 760 : 320;
   return <AbsoluteFill style={{background: `linear-gradient(160deg, ${pal.a} 0%, ${pal.b} 100%)`, overflow: 'hidden'}}>
     {/* drifting blobs */}
-    {[0, 1, 2].map(i => <div key={i} style={{position: 'absolute', width: 620, height: 620, borderRadius: '50%', background: i === 1 ? pal.acc : NAVY, opacity: i === 1 ? 0.10 : 0.06, filter: 'blur(60px)',
+    {[0, 1, 2].map(i => <div key={i} style={{position: 'absolute', width: 620, height: 620, borderRadius: '50%', background: i === 1 ? TEAL : NAVY, opacity: i === 1 ? 0.07 : 0.035, filter: 'blur(60px)',
       left: 540 + Math.cos(f / 40 + i * 2.1) * 380 - 310, top: 700 + Math.sin(f / 33 + i * 1.7) * 520 - 310}} />)}
     {/* diagonal moving stripes */}
-    <div style={{position: 'absolute', inset: -400, backgroundImage: 'repeating-linear-gradient(-30deg, rgba(17,54,96,0.045) 0 40px, transparent 40px 120px)', transform: `translateX(${(f * 2) % 139}px)`}} />
+    <div style={{position: 'absolute', inset: -400, backgroundImage: 'repeating-linear-gradient(-30deg, rgba(20,58,100,0.025) 0 40px, transparent 40px 120px)', transform: `translateX(${(f * 2) % 139}px)`}} />
     {/* spotlight rings behind presenter */}
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      {[0, 1, 2].map(i => <circle key={i} cx={hx} cy={1480} r={260 + i * 90 + Math.sin(f / 15 + i) * 8} fill="none" stroke={i === 0 ? pal.acc : NAVY} strokeOpacity={0.30 - i * 0.08} strokeWidth={i === 0 ? 8 : 4}
+      {[0, 1, 2].map(i => <circle key={i} cx={hx} cy={1480} r={260 + i * 90 + Math.sin(f / 15 + i) * 8} fill="none" stroke={i === 0 ? TEAL : '#C9D4E0'} strokeOpacity={i === 0 ? 0.45 : 0.9} strokeWidth={i === 0 ? 8 : 4}
         strokeDasharray={i === 1 ? '18 22' : undefined} transform={`rotate(${f * (i % 2 ? -0.8 : 0.6)} ${hx} 1480)`} />)}
     </svg>
     {/* floating particles */}
-    {Array.from({length: 14}, (_, i) => { const y = (1920 - ((f * (1.5 + (i % 4) * 0.6) + i * 160) % 2100)); return <div key={i} style={{position: 'absolute', left: (i * 211) % 1040, top: y, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6, borderRadius: i % 2 ? 3 : '50%', background: i % 3 ? NAVY : pal.acc, opacity: 0.18, transform: `rotate(${f * 2 + i * 30}deg)`}} />; })}
+    {Array.from({length: 14}, (_, i) => { const y = (1920 - ((f * (1.5 + (i % 4) * 0.6) + i * 160) % 2100)); return <div key={i} style={{position: 'absolute', left: (i * 211) % 1040, top: y, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6, borderRadius: i % 2 ? 3 : '50%', background: i % 3 ? '#C9D4E0' : TEAL, opacity: 0.5, transform: `rotate(${f * 2 + i * 30}deg)`}} />; })}
   </AbsoluteFill>;
 };
 
@@ -143,7 +145,7 @@ const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n,
     {s.kicker && <div style={{position: 'absolute', top: 250, left: 0, right: 0, textAlign: 'center'}}><span style={{display: 'inline-block', background: acc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 32, letterSpacing: 4, padding: '6px 22px', borderRadius: 10,
       transform: `scaleX(${i === 0 ? 1 : ease(f, 2, 10)})`}}>{s.kicker}</span></div>}
     <div style={{position: 'absolute', top: 320, left: 40, right: 40, textAlign: 'center', fontFamily: S, fontWeight: 900, fontSize: 80, lineHeight: 1.05, color: INK, textShadow: '0 6px 0 rgba(17,54,96,0.12)',
-      transform: `translateY(${(1 - tIn) * -120}px) scale(${0.7 + tIn * 0.3})`, opacity: tIn}}>{title[0]}{s.hl && <span style={{color: acc}}>{s.hl}</span>}{title[1] || ''}</div>
+      transform: `translateY(${(1 - tIn) * -120}px) scale(${0.7 + tIn * 0.3})`, opacity: tIn}}>{title[0]}{s.hl && <span style={{color: TEAL}}>{s.hl}</span>}{title[1] || ''}</div>
     {s.kind !== 'cta' && <Graphic s={s} acc={acc} />}
     {s.kind === 'cta' && s.cta && <div style={{position: 'absolute', top: 520, left: 30, right: 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
       <div style={{transform: `scale(${pop(f, 4, fps, 8)}) rotate(-2deg)`, background: '#fff', border: '4px solid #D5DEEC', borderRadius: 34, padding: '20px 40px', textAlign: 'center', boxShadow: `0 14px 0 ${acc}`}}>
@@ -171,8 +173,8 @@ export const Kinetic: React.FC<KProps> = (p) => {
     {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><Scene s={s} i={i} n={p.scenes.length} p={p} /></Sequence>; at += d; return el; })}
     <div style={{position: 'absolute', top: 0, left: 0, height: 12, width: `${(f / total) * 100}%`, background: acc}} />
     <div style={{position: 'absolute', top: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><div style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: '3px solid #113660', borderRadius: 999, boxShadow: '0 6px 18px rgba(11,31,58,0.15)', padding: '6px 24px 6px 8px'}}>
-      <div style={{width: 52, height: 52, borderRadius: 999, background: NAVY, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>CA</div>
-      <div style={{fontFamily: S, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: NAVY}}>COUPER AI <span style={{color: '#FF7200'}}>TECHNOLOGIES</span></div>
+      <Img src={staticFile('couper_mark.png')} style={{height: 54, width: 'auto'}} />
+      <div style={{fontFamily: S, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: NAVY}}>COUPER <span style={{color: TEAL}}>AI</span> TECHNOLOGIES</div>
       <div style={{fontFamily: S, fontWeight: 700, fontSize: 24, color: '#5B6B82'}}>· {p.handle || '@couper_ai_in'}</div></div></div>
   </AbsoluteFill>;
 };

@@ -216,7 +216,7 @@
   }
  ],
  "hire_pending": null,
- "partner_next": 3,
+ "partner_next": 4,
  "partner_posted": [
   {
    "name": "Partner01_Competitor",
@@ -231,6 +231,11 @@
    "ig": "18069041036548163",
    "fb": "112922483752246_1503899435256298",
    "date": "2026-12-20"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-21",
+   "template": "explain+ankit"
   }
  ],
  "hire_city_next": 5,

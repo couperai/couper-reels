@@ -9,3 +9,4 @@
 - 2026-12-20 Reel84 (Char Dham, 20:30): +NEW art kind 'hills' (snow mountains, hill temple, yatra bus driving across, family incl. elder). Hero shopkeeper as tour operator.
 - 2026-12-20 Reel85 (Interior, 22:00): +NEW art kind 'room' (finished living room: sofa, cushions, lamp glow, painting, plant, rug, happy clients). Hero look 'salon' as designer.
 - 2026-12-21 Reel86 (Factory, 07:30): +NEW art kind 'factory' (sheds, smoking chimneys, moving conveyor boxes, DISPATCH truck driving out). Hero sharma look as factory owner.
+- 2026-12-21 Hire06 Agra: skill-transfer angle (showroom salesman → B2B AI sales), CTA sticker 'aapne pehle kya becha?'.

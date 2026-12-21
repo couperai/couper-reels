@@ -195,7 +195,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 6,
+ "hire_next": 7,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -234,7 +234,7 @@
    "date": "2026-12-20"
   }
  ],
- "hire_city_next": 4,
+ "hire_city_next": 5,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },
@@ -250,6 +250,7 @@
   "Hire05 Jaipur 20 Dec 18:00 toon IG 18160168330532267 FB 112922483752246_1504077045238537",
   "Reel84 CharDham 20 Dec 20:30 toon IG 18082106411448756 FB 112922483752246_1504208521892056",
   "Reel85 Interior 20 Dec 22:00 toon IG 18352412896248580 FB 112922483752246_1504290775217164",
-  "Reel86 Factory 21 Dec 07:30 toon IG 18001324947109934 FB 112922483752246_1504658715180370"
+  "Reel86 Factory 21 Dec 07:30 toon IG 18001324947109934 FB 112922483752246_1504658715180370",
+  "Hire06 Agra 21 Dec ~10:00 toon IG 18490018609119761 FB 112922483752246_1504764688503106"
  ]
 }

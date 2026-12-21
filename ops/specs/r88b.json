@@ -1,0 +1,136 @@
+{
+ "template": "explain",
+ "look": "shopkeeper",
+ "chip": "couper-ai · price-bot",
+ "accent": "#FF7A1A",
+ "cover_t": 1.2,
+ "caption": "Subah 9 baje se 800 dealers ka ek hi sawaal: \"Bhaiya aaj ka rate kya hai?\" 📞😩 | Distributor price list WhatsApp automation\n\nSurat ke kapda wholesaler Mehta ji ka subah ka pehla ghanta sirf rate batane mein jaata tha… aur jab tak jawab gaya, dealer doosre se order de chuka tha 💸\nTWIST: dealers ko baat nahi chahiye — bas fresh rate list chahiye 😳\n\n✅ Couper Ai ne kya kiya:\n1️⃣ Roz subah 9 baje 800 dealers ko WhatsApp par aaj ki rate list 📋\n2️⃣ Dealer reply kare toh stock + order seedha WhatsApp par 📦\n3️⃣ Malik ko shaam ko poori summary 📊\n\n📈 Nateeja: rate calls 300 se 20, aur subah ke orders 2.5 guna 🎉\n\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapko roz kitne \"rate kya hai\" message aate hain? Comment karo 👇\n🔁 Share karo us wholesaler dost ko jo subah se phone par hai, aur ➕ FOLLOW karo @couper_ai_in\n👇 Comment karo \"RATE\" + aapka shehar, demo bhejenge.\n📞 WhatsApp: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#Wholesaler #Distributor #Surat #TextileBusiness #Dealers #B2B #MSME #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
+ "scenes": [
+  {
+   "dark": true,
+   "chap": "subah 9 baje",
+   "kicker": "SUBAH 9 BAJE",
+   "title": "800 dealers, 1 ही सवाल",
+   "hl": "1 ही सवाल",
+   "win": "INCOMING • WHATSAPP",
+   "kind": "big",
+   "calls": [
+    "Aaj ka rate?",
+    "Bhaiya rate bhejo",
+    "Rate kya hai?",
+    "Stock hai?",
+    "Aaj ka bhav?"
+   ],
+   "pose": "shock",
+   "bubble": "Phir se rate?!",
+   "cap": "भाई, सच बताना... आपके phone पर भी सुबह 9 बजे से यही आता है? *आज *का *rate?",
+   "say": "भाई, सच बताना... आपके फ़ोन पर भी सुबह नौ बजे से यही आता है ना? भैया, आज का रेट क्या है?",
+   "mode": "center",
+   "big": ""
+  },
+  {
+   "dark": true,
+   "chap": "nuksaan",
+   "kicker": "SURAT • MEHTA JI",
+   "title": "पहला घंटा = सिर्फ rate",
+   "hl": "सिर्फ rate",
+   "win": "TIME LOST / DAY",
+   "kind": "stat",
+   "stat": {
+    "n": 300,
+    "label": "rate calls रोज़",
+    "tone": "loss"
+   },
+   "pose": "think",
+   "bubble": "300 calls roz!",
+   "cap": "Surat के Mehta जी... रोज़ ~300 calls, और जब तक जवाब गया, dealer ~दूसरे से order दे चुका।",
+   "say": "सूरत के मेहता जी के साथ रोज़ यही होता था... तीन सौ कॉल्स, और जब तक जवाब गया, डीलर दूसरे से ऑर्डर दे चुका था।",
+   "mode": "corner"
+  },
+  {
+   "dark": false,
+   "chap": "twist",
+   "kicker": "ASLI BAAT",
+   "title": "Dealer को बात नहीं चाहिए",
+   "hl": "बात नहीं",
+   "kind": "big",
+   "big": "बस fresh rate list ✅",
+   "pose": "point",
+   "bubble": "Asli baat ye hai 👇",
+   "cap": "Twist ये है... dealer को बात नहीं करनी थी। बस *fresh *rate *list चाहिए थी।",
+   "say": "और यहाँ ट्विस्ट है... डीलर को आपसे बात नहीं करनी। उसे बस फ़्रेश रेट लिस्ट चाहिए।",
+   "mode": "left"
+  },
+  {
+   "dark": true,
+   "chap": "couper ai system",
+   "kicker": "ROZ SUBAH 9:00",
+   "title": "Rate list अपने आप",
+   "hl": "अपने आप",
+   "win": "AUTO BROADCAST",
+   "kind": "flow",
+   "nodes": [
+    {
+     "t": "Aaj ka rate",
+     "ic": "📋"
+    },
+    {
+     "t": "Couper Ai",
+     "ic": "🤖"
+    },
+    {
+     "t": "800 dealers",
+     "ic": "👥"
+    }
+   ],
+   "badge": "✓ 9:00 AM sent to 800",
+   "pose": "phone",
+   "bubble": "Ban chuka hai!",
+   "cap": "अब Couper Ai रोज़ सुबह 9 बजे *800 dealers को WhatsApp पर rate list भेजता है, और order भी वहीं।",
+   "say": "इसलिए हमने मेहता जी के लिए ये बनाया... रोज़ सुबह नौ बजे आठ सौ डीलर्स को व्हाट्सऐप पर रेट लिस्ट अपने आप, और ऑर्डर भी वहीं।",
+   "mode": "corner"
+  },
+  {
+   "dark": false,
+   "chap": "nateeja",
+   "kicker": "30 DIN BAAD",
+   "title": "Calls कम, orders ज़्यादा",
+   "hl": "orders ज़्यादा",
+   "win": "RESULT",
+   "kind": "bars",
+   "bars": [
+    {
+     "l": "पहले",
+     "v": 300,
+     "tone": "loss"
+    },
+    {
+     "l": "अब",
+     "v": 20,
+     "tone": "gain"
+    }
+   ],
+   "pose": "celebrate",
+   "bubble": "Ab chai garam! ☕",
+   "cap": "नतीजा: rate calls *300 *से *20... और सुबह के orders *ढाई *गुना।",
+   "say": "नतीजा देखो... रेट कॉल्स तीन सौ से बीस, और सुबह के ऑर्डर ढाई गुना।",
+   "mode": "corner"
+  },
+  {
+   "dark": true,
+   "chap": "aapki baari",
+   "title": "आपको कितने आते हैं?",
+   "hl": "कितने",
+   "kind": "cta",
+   "cta": {
+    "kw": "RATE",
+    "q": "रोज़ कितने 'rate kya hai'?"
+   },
+   "pose": "happy",
+   "cap": "Comment करो *RATE + शहर... दोस्त को *share करो, और *follow करो।",
+   "say": "आपको रोज़ कितने रेट वाले मैसेज आते हैं? कमेंट में लिखो रेट और अपना शहर, मैं ख़ुद डेमो भेजूँगा। उस होलसेलर दोस्त को शेयर करो, और ऐसे तरीक़ों के लिए पेज को फ़ॉलो करो।",
+   "mode": "corner"
+  }
+ ],
+ "presenter": "ankit"
+}

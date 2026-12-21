@@ -28,8 +28,18 @@ def toon(S, name, vd, pieces):
     d = [round(LEAD + p['dur'] + 0.25, 2) for p in pieces]
     if S['scenes'][-1].get('cta'): d[-1] = max(d[-1] + 1.2, 4.2)
     scenes = []
-    for s, du in zip(S['scenes'], d):
-        s2 = {k: v for k, v in s.items() if k != 'say'}; s2['dur'] = du; scenes.append(s2)
+    import wave, numpy as np
+    for i, (s, du) in enumerate(zip(S['scenes'], d)):
+        s2 = {k: v for k, v in s.items() if k != 'say'}; s2['dur'] = du
+        try:  # 21 Dec: per-frame voice loudness so the presenter 'talks'
+            w = wave.open(f'{vd}/p{i}.wav'); sr = w.getframerate(); ch = w.getnchannels(); x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+            if ch > 1: x = x.reshape(-1, ch).mean(1)
+            hop = sr // 30; env = [float(np.sqrt(np.mean(x[j:j + hop] ** 2))) for j in range(0, len(x), hop)]
+            m = max(env) or 1; lead = int((LEAD + 0.1) * 30)
+            s2['amp'] = [0.0] * lead + [round(min(1, e / m * 1.3), 2) for e in env]
+        except Exception as e:
+            pass
+        scenes.append(s2)
     tot = sum(d); ins = [f'-i {T}/drums.wav', f'-i {T}/bass.wav']; flt = [f'[0]atrim=0:{tot:.2f},volume=0.22[d]', f'[1]atrim=0:{tot:.2f},volume=0.18[b]']; mix = ['[d]', '[b]']; k = 2; at = 0
     for i, du in enumerate(d):
         ins.append(f'-i {vd}/p{i}.wav'); flt.append(f'[{k}]adelay={int((at + 0.1) * 1000)}:all=1,volume=1.7[v{i}]'); mix.append(f'[v{i}]'); k += 1

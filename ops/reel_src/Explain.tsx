@@ -9,7 +9,7 @@ export type ExScene = {dur: number; cap: string; say?: string; dark?: boolean; c
   win?: string; kind: 'calls' | 'stat' | 'flow' | 'bars' | 'big' | 'list' | 'cta';
   calls?: string[]; stat?: {n: number; pre?: string; suf?: string; label: string; tone: 'loss' | 'gain'}; nodes?: Node[]; badge?: string;
   bars?: {l: string; v: number; tone: 'loss' | 'gain'}[]; big?: string; list?: string[]; cta?: {kw: string; q?: string};
-  pose?: 'worry' | 'shock' | 'point' | 'happy' | 'think'; bubble?: string};
+  pose?: string; bubble?: string; mode?: 'corner' | 'center' | 'left'; amp?: number[]};
 export type ExProps = {scenes: ExScene[]; handle?: string; chip?: string; look?: string; accent?: string; presenter?: string};
 export const exFrames = (p: ExProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
@@ -76,17 +76,31 @@ const Diagram: React.FC<{s: ExScene; acc: string}> = ({s, acc}) => {
   return null;
 };
 
-const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: string}> = ({pose, bubble, look, src}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const p = sp(f, 4, fps, 9); const bob = Math.sin(f / 10) * 6;
-  const arms: Record<string, [number, number]> = {worry: [20, -20], shock: [-150, 150], point: [20, -165], happy: [30, -140], think: [20, -120]};
-  const [aL, aR] = arms[pose] || arms.happy; const mood = pose === 'point' ? 'happy' : pose === 'think' ? 'neutral' : pose;
+const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: string; mode?: string; amp?: number[]; dark?: boolean}> = ({pose, bubble, look, src, mode = 'corner', amp, dark}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const a = amp ? (amp[Math.min(amp.length - 1, f)] || 0) : 0.5 + 0.5 * Math.sin(f / 3);
+  const a2 = amp ? (amp[Math.min(amp.length - 1, f + 2)] || 0) : a;
+  const ent = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.8}});
+  const squash = 1 + 0.08 * Math.max(0, 1 - f / 8) * Math.sin(f * 1.4);
+  const geo = mode === 'center' ? {w: 820, h: 1180, right: 130, bottom: 120} : mode === 'left' ? {w: 560, h: 820, right: 470, bottom: 150} : {w: 560, h: 820, right: -30, bottom: 150};
+  const fromX = mode === 'left' ? -900 : 900;
+  const talkY = -a * 16, talkS = 1 + a * 0.035, talkR = (a2 - a) * 30 + Math.sin(f / 19) * 1.2;
+  const arms: Record<string, [number, number]> = {worry: [20, -20], shock: [-150, 150], point: [20, -165], happy: [30, -140], think: [20, -120], phone: [20, -120], celebrate: [-150, 150]};
+  const [aL, aR] = arms[pose] || arms.happy;
   return <>
-    <div style={{position: 'absolute', right: -40, bottom: 160, width: 520, height: 760, transform: `translateY(${(1 - p) * 400 + bob}px) rotate(${Math.sin(f / 17) * 1.5}deg)`, transformOrigin: 'bottom center'}}>
+    <div style={{position: 'absolute', right: geo.right, bottom: geo.bottom, width: geo.w, height: geo.h, transformOrigin: 'bottom center',
+      transform: `translateX(${(1 - ent) * fromX}px) translateY(${talkY}px) scale(${talkS * squash}, ${talkS / squash}) rotate(${talkR}deg)`,
+      filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.35))'}}>
       {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom'}} />
-        : <svg width={520} height={760} viewBox="0 0 520 760"><Person x={260} y={1000} s={1.0} mood={mood} talk look={LOOKS[look] || LOOKS.young} armL={aL} armR={aR + (pose === 'happy' ? Math.sin(f / 4) * 15 : 0)} /></svg>}
+        : <svg width={geo.w} height={geo.h} viewBox="0 0 520 760"><Person x={260} y={1000} s={1.0} mood={pose === 'point' ? 'happy' : pose} talk look={LOOKS[look] || LOOKS.young} armL={aL} armR={aR} /></svg>}
     </div>
-    {bubble && <div style={{position: 'absolute', right: 330, bottom: 680, transform: `scale(${sp(f, 14, fps, 8)}) rotate(-3deg)`, background: '#111', color: '#fff', border: '3px solid #FF7A1A', borderRadius: 18,
-      padding: '12px 22px', fontFamily: S, fontWeight: 800, fontSize: 34, whiteSpace: 'nowrap'}}>{bubble}</div>}</>;
+    {bubble && <div style={{position: 'absolute', right: mode === 'center' ? 560 : mode === 'left' ? 120 : 360, bottom: mode === 'center' ? 1180 : 860,
+      transform: `scale(${spring({frame: f - 12, fps, config: {damping: 8}})}) rotate(-3deg)`, transformOrigin: 'bottom right',
+      background: '#111', color: '#fff', border: '4px solid #FF7A1A', borderRadius: 22, padding: '14px 26px', fontFamily: S, fontWeight: 800, fontSize: 40, whiteSpace: 'nowrap', boxShadow: '0 10px 0 rgba(0,0,0,0.3)'}}>
+      {bubble}
+      <div style={{display: 'inline-flex', gap: 5, marginLeft: 14, alignItems: 'center', height: 30, verticalAlign: 'middle'}}>{[0, 1, 2, 3].map(k => {
+        const v = amp ? (amp[Math.min(amp.length - 1, Math.max(0, f - k * 2))] || 0) : 0.5; return <div key={k} style={{width: 6, height: 6 + v * 24, borderRadius: 3, background: '#FF7A1A'}} />; })}</div>
+    </div>}</>;
 };
 
 const Scene: React.FC<{s: ExScene; i: number; n: number; p: ExProps}> = ({s, i, n, p}) => {
@@ -102,18 +116,18 @@ const Scene: React.FC<{s: ExScene; i: number; n: number; p: ExProps}> = ({s, i, 
     {s.kicker && <div style={{position: 'absolute', left: 0, right: 0, top: 255, textAlign: 'center', fontFamily: S, fontWeight: 800, fontSize: 28, letterSpacing: 6, color: acc, opacity: tIn}}>{s.kicker}</div>}
     <div style={{position: 'absolute', left: 50, right: 50, top: 300, textAlign: 'center', fontFamily: S, fontWeight: 900, fontSize: s.kind === 'big' ? 120 : 92, lineHeight: 1.1, color: dark ? '#fff' : '#111',
       transform: `scale(${interpolate(tIn, [0, 1], [1.4, 1])})`, opacity: tIn}}>{title[0]}{s.hl && <span style={{color: acc}}>{s.hl}</span>}{title[1] || ''}</div>
-    {s.kind !== 'big' && s.kind !== 'cta' && <Win title={s.win || s.chap.toUpperCase()} dark={dark} p={wp}><Diagram s={s} acc={acc} /></Win>}
+    {s.kind !== 'big' && s.kind !== 'cta' && s.mode !== 'center' && <Win title={s.win || s.chap.toUpperCase()} dark={dark} p={wp}><Diagram s={s} acc={acc} /></Win>}
     {s.kind === 'big' && <div style={{position: 'absolute', left: 60, right: 60, top: 640, textAlign: 'center', fontFamily: S, fontWeight: 900, fontSize: 82, color: acc, transform: `scale(${sp(f, 12, fps, 7)})`}}>{s.big}</div>}
-    {s.kind === 'cta' && s.cta && <div style={{position: 'absolute', left: 60, right: 60, top: 560, textAlign: 'center'}}>
+    {s.kind === 'cta' && s.cta && <div style={{position: 'absolute', left: 40, right: 400, top: 560, textAlign: 'center'}}>
       <div style={{display: 'inline-block', transform: `scale(${sp(f, 6, fps, 8)})`, background: dark ? '#17191C' : '#fff', border: `4px solid ${acc}`, borderRadius: 32, padding: '26px 56px'}}>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 50, color: dark ? '#fff' : '#111'}}>Comment करो 👇</div>
         <div style={{fontFamily: S, fontWeight: 900, fontSize: 150, color: acc, lineHeight: 1.05}}>{s.cta.kw}</div>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: dark ? '#fff' : '#111'}}>+ अपना शहर</div></div>
-      <div style={{marginTop: 30, display: 'flex', justifyContent: 'center', gap: 16}}>{['❤️ Like', '💬 Comment', '🔁 Share', '➕ Follow'].map((b, k) =>
+      <div style={{marginTop: 30, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 16}}>{['❤️ Like', '💬 Comment', '🔁 Share', '➕ Follow'].map((b, k) =>
         <div key={k} style={{transform: `translateY(${Math.sin((f - k * 6) / 5) * 8}px) scale(${sp(f, 20 + k * 7, fps, 7)})`, background: k === 3 ? acc : (dark ? '#23262A' : '#fff'), color: k === 3 ? '#111' : (dark ? '#fff' : '#111'),
           border: `3px solid ${dark ? '#3A3F44' : '#ddd'}`, borderRadius: 999, padding: '10px 20px', fontFamily: S, fontWeight: 800, fontSize: 32}}>{b}</div>)}</div>
       {s.cta.q && <div style={{marginTop: 26, fontFamily: S, fontWeight: 800, fontSize: 40, color: acc, transform: `scale(${sp(f, 46, fps, 7)})`}}>💬 {s.cta.q}</div>}</div>}
-    <Presenter pose={s.pose || 'happy'} bubble={s.bubble} look={p.look || 'young'} src={p.presenter ? `${p.presenter}_${s.pose || 'happy'}.png` : undefined} />
+    <Presenter pose={s.pose || 'happy'} bubble={s.bubble} look={p.look || 'young'} src={p.presenter ? `${p.presenter}/${s.pose || 'happy'}.png` : undefined} mode={s.mode} amp={s.amp} dark={dark} />
     <div style={{position: 'absolute', left: 50, bottom: 230, display: 'flex', alignItems: 'center', gap: 12, background: dark ? '#17191C' : '#fff', border: `2px solid ${acc}`, borderRadius: 16, padding: '10px 18px'}}>
       <div style={{width: 46, height: 46, borderRadius: 10, background: acc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>CA</div>
       <div><div style={{fontFamily: M, fontSize: 24, color: dark ? '#fff' : '#111'}}>{p.chip || 'couper-ai'}</div><div style={{fontFamily: M, fontSize: 18, color: GREEN}}>● AI EMPLOYEE LIVE</div></div></div>

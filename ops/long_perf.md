@@ -32,3 +32,10 @@ C0Ylnh68Lc4 still 1 view 48 h after v3 -> SWAPPED v4 FREE code-drawn thumb (doct
 1n18B48oAFs 12 views, +0 in 48 h after v3 -> SWAPPED v4 FREE thumb (shocked shopkeeper, "GOOGLE PE HAI… / AI PE NAAM NAHI? / AB AAYEGA!") + title "Google Pe Dukaan Hai… Par ChatGPT Naam Kyun Nahi Leta? 😳 AI Search SEO (Hindi)".
 NEW RULE: thumbnails now FREE (user: no paid APIs) — /home/claude/thumbs/free/mk.py (Toon still + PIL text, 1280x720). Do not use OpenAI thumb_gen.py any more.
 - L6 uploaded 20 Dec 14:05 IST: NyjMl3m_8WM, scheduled public 20 Dec 18:00, thumb set.
+
+## Daily check 21 Dec 10:20 IST
+rEKni 35 OK. C0/1n swapped 20 Dec (<48 h) wait. L6 NyjMl3m_8WM no data yet.
+tgbslRjnLrs 4 views (+1 in 48 h after v4) -> thumb v5 FREE ("FEES KA TENSION? / PARENTS KO 1 MESSAGE / 100% FEES AAYI!") set. Title change FAILED: Windsor daily YouTube API quota used up -> retry title tomorrow: "School Fees Time Par Nahi Aati? Parents Ko 1 WhatsApp Message … 100% Fees Aayi 😳 (Hindi)".
+p87BqoALu9U (L5) 2 views in ~64 h -> thumb v2 FREE ("ZOMATO 30% LE GAYA / APNA WHATSAPP ORDER / PAISA BACHA!") + title "Zomato Ko 30% Commission Kyun Dein? Apna WhatsApp Order System Banao 🍛 (Hindi)".
+mk.py improved: character crop now shows face, text auto-shrinks to fit.
+WARNING: Windsor YouTube API quota hit at 10:20 IST — today's Monday long upload (11:30 chain) may fail.

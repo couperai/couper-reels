@@ -226,3 +226,8 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 ## ★ 22 Dec 00:35 user: background theme = Couper AI LOGO colours (overrides the light-navy note)
 - White background (very light #F2F6FA / #EEF7F7 tints), navy #143A64 text, teal #2AB2A8 highlights/accent, light grey #C9D4E0 rings like the logo border. Brand bar shows the real logo mark (public/couper_mark.png) + "COUPER AI TECHNOLOGIES". Green/red only for numbers.
 - Reel91 re-rendered in this theme = the 07:30 post.
+
+## ★★ 22 Dec 00:50 user: "kal se 8 reels isi format" (Kinetic + 3D avatar pack + logo theme) + 3 MUST rules for EVERY reel (topic, hiring, partner)
+1. THUMBNAIL: every spec needs "thumb": {"pose","l1" (2–3 word hook, navy),"l2" (teal pill, may end with emoji),"badge" (red loss / green gain line),"tone","emoji"}. build.py renders KThumb → <Name>_cover.jpg; ALWAYS pass it as cover_url when posting. Check the cover image before posting (avatar not covered, text inside y 285–1635).
+2. CAPTION = SEO-rich + emojis: line 1 = niche keywords + problem + "| <Service> WhatsApp Automation …" with 2–3 emojis; story lines with emojis; ✅ feature list (each line starts with an emoji); custom-coded line; question + share + follow + 🎁 FREE AI Audit + comment keyword + contacts; 12–15 hashtags (niche, city if any, #WhatsAppAutomation #AIforBusiness #BusinessAutomation #SmallBusinessIndia #CouperAi #ReelsIndia).
+3. ICONS for spoken words: Kinetic shows an icon bubble for the word being spoken (auto map in Kinetic.tsx KW). Add scene "say_icons": {"word":"emoji"} for niche words the auto map misses. Each scene's graphic must show the problem visually (chat / icons / compare / steps / stat).

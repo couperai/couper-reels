@@ -5,7 +5,7 @@ import {LongAuto, longFrames, LongProps} from './auto/LongAuto';
 import {HireBold, boldFrames, BoldProps} from './auto/HireBold';
 import {Toon, toonFrames, ToonProps} from './auto/Toon';
 import {Explain, exFrames, ExProps} from './auto/Explain';
-import {Kinetic, kFrames, KProps} from './auto/Kinetic';
+import {Kinetic, kFrames, KProps, KThumb} from './auto/Kinetic';
 
 const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
   {type: 'coins', dur: 75, chap: 'DENTAL CLINIC · USA', tag: 'DENTAL CLINIC · USA', icon: '🦷', big: '$4,800', sub: 'har mahine gayab', cap: 'हर महीने चार हज़ार आठ सौ डॉलर गायब... क्यों?'},
@@ -34,6 +34,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Toon" component={Toon as any} width={1080} height={1920} fps={30}
     durationInFrames={300} defaultProps={{scenes: []} as any}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, toonFrames(props as ToonProps))})} />
+  <Composition id="KThumb" component={KThumb as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{l1: ""} as any} />
   <Composition id="Kinetic" component={Kinetic as any} width={1080} height={1920} fps={30} defaultProps={{scenes: []} as any}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, kFrames(props as KProps))})} />
   <Composition id="Explain" component={Explain as any} width={1080} height={1920} fps={30}

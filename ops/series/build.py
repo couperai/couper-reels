@@ -59,6 +59,11 @@ def toon(S, name, vd, pieces):
     sh(f'ffmpeg -y -i {vd}/v.mp4 -i {vd}/mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart {OUT}/{name}.mp4')
     cov = S.get('cover_t', round(sum(d[:2]) + 1.2, 2))
     sh(f'ffmpeg -y -ss {cov} -i {OUT}/{name}.mp4 -frames:v 1 -q:v 2 {OUT}/{name}_cover.jpg')
+    if S.get('thumb'):  # 22 Dec: designed cover (thumbnail) for every reel
+        tp = dict(S['thumb']); tp.setdefault('presenter', S.get('presenter', 'av_orange_full'))
+        json.dump(tp, open(f'{vd}/thumb.json', 'w'), ensure_ascii=False)
+        sh(f'cd {REEL} && npx remotion still src/index.ts KThumb {vd}/thumb.png --props={vd}/thumb.json --browser-executable={B} --log=error')
+        sh(f'ffmpeg -y -i {vd}/thumb.png -q:v 2 {OUT}/{name}_cover.jpg')
     open(f'{OUT}/{name}_caption.txt', 'w').write(S.get('caption', ''))
     print('DONE', f'{OUT}/{name}.mp4', f'{tot:.1f}s', [p['src'] for p in pieces][:1])
 

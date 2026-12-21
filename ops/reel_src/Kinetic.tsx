@@ -9,7 +9,7 @@ export type KScene = {dur: number; cap: string; say?: string; kicker?: string; t
   words?: string[]; chat?: {from: 'c' | 'b'; t: string}[]; icons?: {e: string; t: string}[];
   stat?: {n: number; pre?: string; suf?: string; label: string; tone: 'loss' | 'gain'};
   compare?: {l: string; v: number; tone: 'loss' | 'gain'}[]; steps?: string[];
-  cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; amp?: number[]};
+  cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; amp?: number[]; say_icons?: Record<string, string>};
 export type KProps = {scenes: KScene[]; palette?: number; handle?: string; presenter?: string};
 export const kFrames = (p: KProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
@@ -76,7 +76,15 @@ const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]; pack: 
 };
 
 // stacked karaoke words in the free column beside the presenter
-const SideCap: React.FC<{text: string; frames: number; side: 'l' | 'r'; acc: string}> = ({text, frames, side, acc}) => {
+// 22 Dec user: show an icon for what is being said. Spec can add scene "say_icons": {"word": "emoji"}.
+const KW: [RegExp, string][] = [[/call|कॉल|फ़ोन|फोन|phone|ringing|बज/i, '📞'], [/whatsapp|व्हाट्स|message|मैसेज|msg|chat/i, '💬'], [/रात|night|12|सो\s?ग|नींद|sleep/i, '🌙'],
+  [/₹|rent|रेंट|पैसा|पैसे|payment|पेमेंट|fees|फ़ीस|कमाई|commission|लाख|हज़ार|price|रेट|rate/i, '💰'], [/book|बुक|visit|विज़िट|appointment|slot|date/i, '📅'],
+  [/student|स्टूडेंट|बच्च|parents|पैरेंट/i, '🎓'], [/photo|फ़ोटो|फोटो/i, '📸'], [/location|लोकेशन|address|map/i, '📍'], [/time|टाइम|मिनट|minute|घंटे|second|सेकंड|देर|late/i, '⏰'],
+  [/customer|ग्राहक|client|क्लाइंट|लोग|party|पार्टी|dealer|डीलर/i, '🧑‍🤝‍🧑'], [/order|ऑर्डर|stock|स्टॉक|maal|माल/i, '📦'], [/bill|बिल|invoice|receipt/i, '🧾'], [/school|स्कूल|class|क्लास|teacher|टीचर/i, '🏫'],
+  [/hotel|होटल|room|रूम|pg|पीजी|hostel/i, '🏠'], [/doctor|clinic|क्लिनिक|patient|मरीज़/i, '🩺'], [/reminder|रिमाइंडर|याद/i, '🔔'], [/गया|गई|lost|खो|दूसरे|competitor/i, '💨'],
+  [/couper|कूपर|ai|एआई|system|सिस्टम|automatic|अपने\s?आप/i, '🤖'], [/report|list|लिस्ट|summary|dashboard/i, '📊'], [/follow|फ़ॉलो|share|शेयर|comment|कमेंट/i, '❤️'], [/job|जॉब|sales|सेल्स|salary|सैलरी/i, '💼'], [/audit|ऑडिट|free|फ़्री/i, '🎁']];
+export const iconFor = (w: string, extra?: Record<string, string>) => { if (extra) for (const k of Object.keys(extra)) if (w.toLowerCase().includes(k.toLowerCase())) return extra[k]; for (const [r, e] of KW) if (r.test(w)) return e; return null; };
+const SideCap: React.FC<{text: string; frames: number; side: 'l' | 'r'; acc: string; icons?: Record<string, string>}> = ({text, frames, side, acc, icons}) => {
   const f = useCurrentFrame();
   const raw = text.split(/\s+/).filter(Boolean);
   const tone = raw.map(w => (w.startsWith('*') ? GREEN : w.startsWith('~') ? '#FF4D5E' : null));
@@ -85,12 +93,19 @@ const SideCap: React.FC<{text: string; frames: number; side: 'l' | 'r'; acc: str
   const times = words.map(w => { const t = (acc2 / total) * frames * 0.95; acc2 += w.length + 2; return t; });
   let cur = 0; times.forEach((t, i) => { if (f >= t) cur = i; });
   const start = Math.floor(cur / 3) * 3; const shown = words.slice(start, start + 3);
-  return <div style={{position: 'absolute', top: 1180, ...(side === 'r' ? {left: 40} : {right: 40}), width: 470, display: 'flex', flexDirection: 'column', alignItems: side === 'r' ? 'flex-start' : 'flex-end', gap: 10}}>
+  // latest spoken word that has an icon (stays up until the next one)
+  let ic: string | null = null, icAt = 0; for (let k = 0; k <= cur; k++) { const e = iconFor(words[k], icons); if (e) { ic = e; icAt = times[k]; } }
+  const ip = ic ? spring({frame: f - icAt, fps: 30, config: {damping: 8, stiffness: 180}}) : 0;
+  return <>
+  {ic && <div style={{position: 'absolute', top: 1010, ...(side === 'r' ? {left: 60} : {right: 60}), width: 150, height: 150, borderRadius: '50%', background: '#fff', border: `6px solid ${TEAL}`,
+    boxShadow: '0 12px 30px rgba(20,58,100,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 88,
+    transform: `scale(${ip}) rotate(${(1 - ip) * -30 + Math.sin(f / 9) * 4}deg) translateY(${Math.sin(f / 12) * 6}px)`}}>{ic}</div>}
+  <div style={{position: 'absolute', top: 1180, ...(side === 'r' ? {left: 40} : {right: 40}), width: 470, display: 'flex', flexDirection: 'column', alignItems: side === 'r' ? 'flex-start' : 'flex-end', gap: 10}}>
     {shown.map((w, j) => { const i = start + j; const on = i === cur; const vis = i <= cur; const p = ease(f, times[i], times[i] + 5);
       return <div key={i} style={{fontFamily: S, fontWeight: 900, fontSize: 82, lineHeight: 1.05, color: tone[i] ? '#fff' : on ? '#fff' : INK, opacity: vis ? 1 : 0,
         background: tone[i] ? tone[i]! : on ? acc : 'rgba(255,255,255,0.92)', padding: '4px 22px', borderRadius: 18, transform: `translateX(${(1 - p) * (side === 'r' ? 40 : -40)}px) scale(${on ? 1.06 : 1}) rotate(${on ? (side === 'r' ? -2 : 2) : 0}deg)`,
         boxShadow: on ? '0 8px 0 rgba(11,31,58,0.25)' : '0 4px 14px rgba(11,31,58,0.12)', maxWidth: 470, wordBreak: 'break-word'}}>{w}</div>; })}
-  </div>;
+  </div></>;
 };
 
 const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
@@ -158,7 +173,7 @@ const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n,
       {s.cta.q && <div style={{transform: `scale(${pop(f, 52, fps, 7)})`, fontFamily: S, fontWeight: 900, fontSize: 40, color: NAVY, textAlign: 'center'}}>💬 {s.cta.q}</div>}
     </div>}
     <Presenter pose={s.pose || 'happy'} side={side} amp={s.amp} pack={p.presenter || 'ankit'} />
-    {s.kind !== 'cta' && <SideCap text={s.cap} frames={N} side={side} acc={acc} />}
+    {s.kind !== 'cta' && <SideCap text={s.cap} frames={N} side={side} acc={acc} icons={s.say_icons} />}
     {/* transitions: circle-from-presenter / diagonal bars / punch flash */}
     {i > 0 && tr === 0 && f < 10 && <AbsoluteFill style={{background: acc, clipPath: `circle(${interpolate(f, [0, 10], [150, 0])}% at ${side === 'r' ? 70 : 30}% 78%)`}} />}
     {i > 0 && tr === 1 && f < 12 && [0, 1, 2, 3].map(k => <div key={k} style={{position: 'absolute', left: -200, right: -200, top: k * 520 - 200, height: 520, background: k % 2 ? acc : NAVY, transform: `skewY(-12deg) translateX(${interpolate(f, [k, 10 + k], [0, k % 2 ? 140 : -140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}%)`}} />)}
@@ -176,5 +191,30 @@ export const Kinetic: React.FC<KProps> = (p) => {
       <Img src={staticFile('couper_mark.png')} style={{height: 54, width: 'auto'}} />
       <div style={{fontFamily: S, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: NAVY}}>COUPER <span style={{color: TEAL}}>AI</span> TECHNOLOGIES</div>
       <div style={{fontFamily: S, fontWeight: 700, fontSize: 24, color: '#5B6B82'}}>· {p.handle || '@couper_ai_in'}</div></div></div>
+  </AbsoluteFill>;
+};
+
+// 22 Dec: designed reel cover (thumbnail). Key content kept inside the 4:5 grid crop (y 285–1635).
+export type KThumbProps = {presenter?: string; pose?: string; l1: string; l2?: string; badge?: string; tone?: 'loss' | 'gain'; emoji?: string};
+export const KThumb: React.FC<KThumbProps> = (p) => {
+  const pack = p.presenter || 'av_orange_full'; const src = resolvePose(pack, p.pose || 'shock');
+  const ar = (AR as Record<string, number>)[src] || 1.58; const full = pack.includes('full');
+  const h = full ? 1000 : 760; const w = h / ar;
+  const bc = p.tone === 'gain' ? GREEN : RED;
+  return <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%)', overflow: 'hidden'}}>
+    <svg width={1080} height={1920} style={{position: 'absolute'}}>
+      {[0, 1, 2].map(i => <circle key={i} cx={800} cy={1250} r={300 + i * 110} fill="none" stroke={i === 0 ? TEAL : '#C9D4E0'} strokeWidth={i === 0 ? 10 : 5} strokeDasharray={i === 1 ? '20 22' : undefined} opacity={i === 0 ? 0.55 : 0.9} />)}
+      <path d="M-40 1700 Q 540 1560 1120 1720 L1120 1960 L-40 1960 Z" fill="#143A64" opacity={0.06} />
+    </svg>
+    <div style={{position: 'absolute', top: 300, left: 50, display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: '3px solid #143A64', borderRadius: 999, padding: '6px 22px 6px 12px', boxShadow: '0 6px 18px rgba(11,31,58,0.15)'}}>
+      <Img src={staticFile('couper_mark.png')} style={{height: 50, width: 'auto'}} />
+      <div style={{fontFamily: S, fontWeight: 900, fontSize: 28, letterSpacing: 2, color: NAVY}}>COUPER <span style={{color: TEAL}}>AI</span></div></div>
+    <div style={{position: 'absolute', top: 400, left: 50, right: 50, fontFamily: S, fontWeight: 900, lineHeight: 1.02}}>
+      <div style={{fontSize: 122, color: NAVY, textShadow: '0 8px 0 rgba(20,58,100,0.12)'}}>{p.l1}</div>
+      {p.l2 && <div style={{display: 'inline-block', marginTop: 14, fontSize: 118, color: '#fff', background: TEAL, padding: '4px 26px', borderRadius: 22, transform: 'rotate(-2deg)', boxShadow: '0 10px 0 #143A64'}}>{p.l2}</div>}
+    </div>
+    {p.badge && <div style={{position: 'absolute', top: 960, left: 40, maxWidth: 470, background: bc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 64, lineHeight: 1.1, padding: '16px 30px', borderRadius: 26, transform: 'rotate(-3deg)', border: '6px solid #fff', boxShadow: '0 14px 30px rgba(0,0,0,0.25)'}}>{p.badge}</div>}
+    {p.emoji && <div style={{position: 'absolute', top: 1220, left: 110, width: 210, height: 210, borderRadius: '50%', background: '#fff', border: `8px solid ${TEAL}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 130, boxShadow: '0 16px 36px rgba(20,58,100,0.22)'}}>{p.emoji}</div>}
+    <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: full ? 280 : 285, right: 30, width: w, height: h, filter: 'drop-shadow(0 22px 34px rgba(0,0,0,0.35))'}} />
   </AbsoluteFill>;
 };

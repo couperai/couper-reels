@@ -71,3 +71,10 @@ VERDICT: twist storytelling + Toon is a clear win (2–6x views, longer watch, f
 Comment lever: CTA question sticker + number-question in caption got the first real comments (Partner02: 4). Keep on every reel.
 Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if it stays lowest for 3 days.
 - 21 Dec 18:00 Hire07_Patna (Explain v2: avatar fully visible, brand bar, follow gift) IG 18105852011559300 FB 112922483752246_1505115171801391
+
+## 21 Dec 19:55 analysis (IG, last 3 days)
+- Toon reels (1–2 days old): 770–1280 views, skip 0.32–0.37, avg watch 10–12 s.
+- New avatar/Explain reels (hours old): Reel88 143 views skip 0.47; Partner03 124 skip 0.72; Hire07 94 skip 0.47. Too young to judge views, but skip rate is clearly higher.
+- Cause found: Explain frame 0 was almost empty (title + avatar faded in over the first frames) → the first frame people see in feed had no hook.
+- Fix in Reel89: scene 1 title + avatar fully visible from frame 0. Re-check skip rate for Reel89 vs Reel88 tomorrow.
+- 21 Dec 20:30 Reel89_Ankit (topic 91 payment pending) IG 18118424345580722 FB 112922483752246_1505253431787565 (YouTube skipped: daily upload limit used)

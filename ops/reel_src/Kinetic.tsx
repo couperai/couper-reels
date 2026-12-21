@@ -1,0 +1,156 @@
+import React from 'react';
+import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile} from 'remotion';
+
+// "Kinetic Host" (22 Dec): ONE character only = Ankit's avatar exactly as drawn (waist-up, no additions),
+// standing at the bottom edge like a presenter. Top half = bold kinetic motion graphics; side column = stacked karaoke words.
+export type KScene = {dur: number; cap: string; say?: string; kicker?: string; title: string; hl?: string;
+  kind: 'words' | 'chat' | 'icons' | 'stat' | 'compare' | 'steps' | 'cta';
+  words?: string[]; chat?: {from: 'c' | 'b'; t: string}[]; icons?: {e: string; t: string}[];
+  stat?: {n: number; pre?: string; suf?: string; label: string; tone: 'loss' | 'gain'};
+  compare?: {l: string; v: number; tone: 'loss' | 'gain'}[]; steps?: string[];
+  cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; amp?: number[]};
+export type KProps = {scenes: KScene[]; palette?: number; handle?: string};
+export const kFrames = (p: KProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
+
+const S = "'Poppins', sans-serif";
+const GREEN = '#12B76A', RED = '#B00020';
+const PAL = [
+  {a: '#1B1464', b: '#6A11CB', acc: '#FFD23F'}, {a: '#0B3D2E', b: '#0F9B8E', acc: '#FFE066'}, {a: '#3A0CA3', b: '#F72585', acc: '#4CC9F0'},
+  {a: '#14213D', b: '#1F6FEB', acc: '#FCA311'}, {a: '#5F0F40', b: '#E36414', acc: '#FFF3B0'}, {a: '#03045E', b: '#0077B6', acc: '#90E0EF'}];
+const pop = (f: number, d: number, fps: number, damping = 10) => spring({frame: f - d, fps, config: {damping, stiffness: 190, mass: 0.6}});
+const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+
+const Bg: React.FC<{pal: typeof PAL[0]; side: 'l' | 'r'}> = ({pal, side}) => {
+  const f = useCurrentFrame();
+  const hx = side === 'r' ? 760 : 320;
+  return <AbsoluteFill style={{background: `linear-gradient(160deg, ${pal.a} 0%, ${pal.b} 100%)`, overflow: 'hidden'}}>
+    {/* drifting blobs */}
+    {[0, 1, 2].map(i => <div key={i} style={{position: 'absolute', width: 620, height: 620, borderRadius: '50%', background: i === 1 ? pal.acc : '#fff', opacity: i === 1 ? 0.16 : 0.07, filter: 'blur(60px)',
+      left: 540 + Math.cos(f / 40 + i * 2.1) * 380 - 310, top: 700 + Math.sin(f / 33 + i * 1.7) * 520 - 310}} />)}
+    {/* diagonal moving stripes */}
+    <div style={{position: 'absolute', inset: -400, backgroundImage: 'repeating-linear-gradient(-30deg, rgba(255,255,255,0.045) 0 40px, transparent 40px 120px)', transform: `translateX(${(f * 2) % 139}px)`}} />
+    {/* spotlight rings behind presenter */}
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      {[0, 1, 2].map(i => <circle key={i} cx={hx} cy={1480} r={260 + i * 90 + Math.sin(f / 15 + i) * 8} fill="none" stroke={i === 0 ? pal.acc : '#fff'} strokeOpacity={0.35 - i * 0.09} strokeWidth={i === 0 ? 8 : 4}
+        strokeDasharray={i === 1 ? '18 22' : undefined} transform={`rotate(${f * (i % 2 ? -0.8 : 0.6)} ${hx} 1480)`} />)}
+    </svg>
+    {/* floating particles */}
+    {Array.from({length: 14}, (_, i) => { const y = (1920 - ((f * (1.5 + (i % 4) * 0.6) + i * 160) % 2100)); return <div key={i} style={{position: 'absolute', left: (i * 211) % 1040, top: y, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6, borderRadius: i % 2 ? 3 : '50%', background: i % 3 ? '#fff' : pal.acc, opacity: 0.25, transform: `rotate(${f * 2 + i * 30}deg)`}} />; })}
+  </AbsoluteFill>;
+};
+
+// avatar exactly as provided: no extra drawing. Only a very small talk bob + entry slide.
+const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]}> = ({pose, side, amp}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const a = amp ? (amp[Math.min(amp.length - 1, f)] || 0) : 0;
+  const ent = spring({frame: f, fps, config: {damping: 14, stiffness: 140}});
+  const w = 640;
+  return <div style={{position: 'absolute', bottom: -14, ...(side === 'r' ? {right: -50} : {left: -50}), width: w, height: 1020, display: 'flex', alignItems: 'flex-end',
+    transform: `translateY(${(1 - ent) * 90 - a * 2}px)`, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.45))'}}>
+    <Img src={staticFile(`ankit/${pose}.png`)} style={{width: w, height: 'auto', maxHeight: 1020, objectFit: 'contain', objectPosition: 'bottom'}} />
+  </div>;
+};
+
+// stacked karaoke words in the free column beside the presenter
+const SideCap: React.FC<{text: string; frames: number; side: 'l' | 'r'; acc: string}> = ({text, frames, side, acc}) => {
+  const f = useCurrentFrame();
+  const raw = text.split(/\s+/).filter(Boolean);
+  const tone = raw.map(w => (w.startsWith('*') ? GREEN : w.startsWith('~') ? '#FF4D5E' : null));
+  const words = raw.map(w => w.replace(/^[*~]/, ''));
+  const total = words.reduce((a, w) => a + w.length + 2, 0); let acc2 = 0;
+  const times = words.map(w => { const t = (acc2 / total) * frames * 0.95; acc2 += w.length + 2; return t; });
+  let cur = 0; times.forEach((t, i) => { if (f >= t) cur = i; });
+  const start = Math.floor(cur / 3) * 3; const shown = words.slice(start, start + 3);
+  return <div style={{position: 'absolute', top: 1180, ...(side === 'r' ? {left: 40} : {right: 40}), width: 470, display: 'flex', flexDirection: 'column', alignItems: side === 'r' ? 'flex-start' : 'flex-end', gap: 10}}>
+    {shown.map((w, j) => { const i = start + j; const on = i === cur; const vis = i <= cur; const p = ease(f, times[i], times[i] + 5);
+      return <div key={i} style={{fontFamily: S, fontWeight: 900, fontSize: 82, lineHeight: 1.05, color: tone[i] ? '#fff' : on ? '#111' : '#fff', opacity: vis ? 1 : 0,
+        background: tone[i] ? tone[i]! : on ? acc : 'rgba(0,0,0,0.35)', padding: '4px 22px', borderRadius: 18, transform: `translateX(${(1 - p) * (side === 'r' ? 40 : -40)}px) scale(${on ? 1.06 : 1}) rotate(${on ? (side === 'r' ? -2 : 2) : 0}deg)`,
+        boxShadow: on ? '0 8px 0 rgba(0,0,0,0.35)' : 'none', maxWidth: 470, wordBreak: 'break-word'}}>{w}</div>; })}
+  </div>;
+};
+
+const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const box: React.CSSProperties = {position: 'absolute', left: 50, right: 50, top: 505, height: 415};
+  if (s.kind === 'words') return <div style={{...box, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: '14px 22px'}}>
+    {(s.words || []).map((w, i) => { const p = pop(f, 6 + i * 6, fps, 9); return <div key={i} style={{fontFamily: S, fontWeight: 900, fontSize: 96, color: i % 2 ? acc : '#fff',
+      transform: `translateY(${(1 - p) * 140}px) scale(${0.4 + p * 0.6}) rotate(${(1 - p) * (i % 2 ? 12 : -12)}deg)`, opacity: Math.min(1, p * 2), textShadow: '0 10px 0 rgba(0,0,0,0.3)'}}>{w}</div>; })}</div>;
+  if (s.kind === 'chat') return <div style={{...box, display: 'flex', justifyContent: 'center'}}>
+    <div style={{width: 560, height: 415, borderRadius: 50, background: '#ECE5DD', border: '14px solid #111', overflow: 'hidden', transform: `translateY(${(1 - pop(f, 2, fps, 12)) * 300}px) rotate(${-3 + Math.sin(f / 30) * 1}deg)`, boxShadow: '0 30px 60px rgba(0,0,0,0.4)'}}>
+      <div style={{background: '#075E54', color: '#fff', fontFamily: S, fontWeight: 800, fontSize: 30, padding: '16px 26px'}}>💬 WhatsApp</div>
+      <div style={{padding: 20, display: 'flex', flexDirection: 'column', gap: 14}}>
+        {(s.chat || []).map((m, i) => { const p = pop(f, 10 + i * 14, fps, 9); return <div key={i} style={{alignSelf: m.from === 'c' ? 'flex-start' : 'flex-end', maxWidth: 420, transform: `scale(${p})`, transformOrigin: m.from === 'c' ? 'left' : 'right',
+          background: m.from === 'c' ? '#fff' : '#DCF8C6', borderRadius: 22, padding: '12px 20px', fontFamily: S, fontWeight: 700, fontSize: 32, color: '#111', boxShadow: '0 4px 0 rgba(0,0,0,0.12)'}}>{m.t}</div>; })}
+      </div></div></div>;
+  if (s.kind === 'icons') { const ic = s.icons || []; return <div style={{...box, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26, flexWrap: 'wrap'}}>
+    {ic.map((x, i) => { const p = pop(f, 6 + i * 9, fps, 8); return <div key={i} style={{width: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, transform: `scale(${p}) translateY(${Math.sin((f - i * 8) / 10) * 6}px)`}}>
+      <div style={{width: 190, height: 190, borderRadius: 52, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 110, boxShadow: `0 12px 0 ${acc}`, transform: `rotate(${(i % 2 ? 6 : -6)}deg)`}}>{x.e}</div>
+      <div style={{fontFamily: S, fontWeight: 900, fontSize: 36, color: '#fff', textAlign: 'center', lineHeight: 1.1}}>{x.t}</div></div>; })}</div>; }
+  if (s.kind === 'stat' && s.stat) { const st = s.stat; const p = ease(f, 8, 40); const c = st.tone === 'gain' ? GREEN : RED; const n = Math.round(st.n * p);
+    const R = 210, C = 2 * Math.PI * R;
+    return <div style={{...box, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+      <svg width={520} height={520} style={{position: 'absolute', transform: 'scale(0.8)'}}><circle cx={260} cy={260} r={R} fill="rgba(0,0,0,0.25)" stroke="rgba(255,255,255,0.2)" strokeWidth={26} />
+        <circle cx={260} cy={260} r={R} fill="none" stroke={c} strokeWidth={26} strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} transform="rotate(-90 260 260)" /></svg>
+      <div style={{textAlign: 'center', transform: `scale(${pop(f, 4, fps, 8) * (1 + 0.08 * Math.max(0, 1 - Math.abs(f - 42) / 6))})`}}>
+        <div style={{fontFamily: S, fontWeight: 900, fontSize: 130, color: '#fff', lineHeight: 1}}>{st.pre || ''}{n.toLocaleString('en-IN')}<span style={{color: c === GREEN ? '#5CFFAE' : '#FF6B7A'}}>{st.suf || ''}</span></div>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 34, color: '#fff', maxWidth: 360, margin: '8px auto 0'}}>{st.label}</div></div></div>; }
+  if (s.kind === 'compare') { const b = s.compare || []; const mx = Math.max(...b.map(x => x.v));
+    return <div style={{...box, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 90, paddingBottom: 10}}>
+      {b.map((x, i) => { const p = ease(f, 8 + i * 14, 30 + i * 14); const c = x.tone === 'gain' ? GREEN : RED;
+        return <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+          <div style={{fontFamily: S, fontWeight: 900, fontSize: 80, color: '#fff'}}>{Math.round(x.v * p)}</div>
+          <div style={{width: 210, height: 30 + (x.v / mx) * 240 * p, background: c, borderRadius: '24px 24px 6px 6px', border: '6px solid rgba(255,255,255,0.85)'}} />
+          <div style={{fontFamily: S, fontWeight: 900, fontSize: 40, color: '#fff'}}>{x.l}</div></div>; })}</div>; }
+  if (s.kind === 'steps') { const st = s.steps || [];
+    return <div style={{...box, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22}}>
+      {st.map((t, i) => { const p = pop(f, 6 + i * 12, fps, 11); return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, transform: `translateX(${(1 - p) * (i % 2 ? 700 : -700)}px)`}}>
+        <div style={{width: 92, height: 92, borderRadius: '50%', background: acc, color: '#111', fontFamily: S, fontWeight: 900, fontSize: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{i + 1}</div>
+        <div style={{flex: 1, background: 'rgba(255,255,255,0.95)', borderRadius: 26, padding: '18px 28px', fontFamily: S, fontWeight: 800, fontSize: 42, color: '#111'}}>{t}</div></div>; })}</div>; }
+  return null;
+};
+
+const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n, p}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const N = Math.round(s.dur * 30);
+  const pal = PAL[((p.palette || 0) + i) % PAL.length]; const acc = pal.acc;
+  const side: 'l' | 'r' = s.cta ? 'r' : (s.side || (i % 2 ? 'l' : 'r'));
+  const tIn = i === 0 ? 1 : pop(f, 0, fps, 12);
+  const title = s.hl ? s.title.split(s.hl) : [s.title];
+  const tr = i % 3;
+  return <AbsoluteFill>
+    <Bg pal={pal} side={side} />
+    {s.kicker && <div style={{position: 'absolute', top: 250, left: 0, right: 0, textAlign: 'center'}}><span style={{display: 'inline-block', background: acc, color: '#111', fontFamily: S, fontWeight: 900, fontSize: 32, letterSpacing: 4, padding: '6px 22px', borderRadius: 10,
+      transform: `scaleX(${i === 0 ? 1 : ease(f, 2, 10)})`}}>{s.kicker}</span></div>}
+    <div style={{position: 'absolute', top: 320, left: 40, right: 40, textAlign: 'center', fontFamily: S, fontWeight: 900, fontSize: 80, lineHeight: 1.05, color: '#fff', textShadow: '0 8px 0 rgba(0,0,0,0.35)',
+      transform: `translateY(${(1 - tIn) * -120}px) scale(${0.7 + tIn * 0.3})`, opacity: tIn}}>{title[0]}{s.hl && <span style={{color: acc}}>{s.hl}</span>}{title[1] || ''}</div>
+    {s.kind !== 'cta' && <Graphic s={s} acc={acc} />}
+    {s.kind === 'cta' && s.cta && <div style={{position: 'absolute', top: 520, left: 30, right: 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
+      <div style={{transform: `scale(${pop(f, 4, fps, 8)}) rotate(-2deg)`, background: '#fff', borderRadius: 34, padding: '20px 40px', textAlign: 'center', boxShadow: `0 14px 0 ${acc}`}}>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: '#111'}}>Comment करो 👇</div>
+        <div style={{fontFamily: S, fontWeight: 900, fontSize: 120, color: GREEN, lineHeight: 1.05}}>{s.cta.kw}</div>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 38, color: '#111'}}>+ अपना शहर</div></div>
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>{['❤️ Like', '💬 Comment', '🔁 Share', '➕ Follow'].map((b, k) =>
+        <div key={k} style={{transform: `scale(${pop(f, 18 + k * 7, fps, 7)}) translateY(${Math.sin((f - k * 6) / 5) * 6}px)`, background: k === 3 ? acc : '#fff', color: '#111', borderRadius: 999, padding: '10px 22px', fontFamily: S, fontWeight: 900, fontSize: 34}}>{b}</div>)}</div>
+      {s.cta.gift && <div style={{transform: `scale(${pop(f, 40, fps, 7) * (1 + Math.sin(f / 6) * 0.025)})`, background: GREEN, color: '#fff', borderRadius: 24, padding: '14px 24px', fontFamily: S, fontWeight: 900, fontSize: 36, textAlign: 'center', lineHeight: 1.2, border: '4px solid #fff'}}>🎁 {s.cta.gift}</div>}
+      {s.cta.q && <div style={{transform: `scale(${pop(f, 52, fps, 7)})`, fontFamily: S, fontWeight: 900, fontSize: 40, color: acc, textAlign: 'center'}}>💬 {s.cta.q}</div>}
+    </div>}
+    <Presenter pose={s.pose || 'happy'} side={side} amp={s.amp} />
+    {s.kind !== 'cta' && <SideCap text={s.cap} frames={N} side={side} acc={acc} />}
+    {/* transitions: circle-from-presenter / diagonal bars / punch flash */}
+    {i > 0 && tr === 0 && f < 10 && <AbsoluteFill style={{background: acc, clipPath: `circle(${interpolate(f, [0, 10], [150, 0])}% at ${side === 'r' ? 70 : 30}% 78%)`}} />}
+    {i > 0 && tr === 1 && f < 12 && [0, 1, 2, 3].map(k => <div key={k} style={{position: 'absolute', left: -200, right: -200, top: k * 520 - 200, height: 520, background: k % 2 ? acc : '#111', transform: `skewY(-12deg) translateX(${interpolate(f, [k, 10 + k], [0, k % 2 ? 140 : -140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}%)`}} />)}
+    {i > 0 && tr === 2 && f < 6 && <AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 6], [0.9, 0])}} />}
+  </AbsoluteFill>;
+};
+
+export const Kinetic: React.FC<KProps> = (p) => {
+  const f = useCurrentFrame(); const total = kFrames(p); let at = 0;
+  const acc = PAL[(p.palette || 0) % PAL.length].acc;
+  return <AbsoluteFill style={{background: '#000'}}>
+    {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><Scene s={s} i={i} n={p.scenes.length} p={p} /></Sequence>; at += d; return el; })}
+    <div style={{position: 'absolute', top: 0, left: 0, height: 12, width: `${(f / total) * 100}%`, background: acc}} />
+    <div style={{position: 'absolute', top: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><div style={{display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(0,0,0,0.55)', border: '3px solid rgba(255,255,255,0.8)', borderRadius: 999, padding: '6px 24px 6px 8px'}}>
+      <div style={{width: 52, height: 52, borderRadius: 999, background: '#FF7200', color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 22, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>CA</div>
+      <div style={{fontFamily: S, fontWeight: 900, fontSize: 30, letterSpacing: 2, color: '#fff'}}>COUPER AI <span style={{color: '#FF9A3D'}}>TECHNOLOGIES</span></div>
+      <div style={{fontFamily: S, fontWeight: 700, fontSize: 24, color: '#ddd'}}>· {p.handle || '@couper_ai_in'}</div></div></div>
+  </AbsoluteFill>;
+};

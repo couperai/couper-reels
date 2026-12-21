@@ -261,9 +261,9 @@
  ],
  "pending_post": {
   "name": "Reel91_Ankit",
-  "spec": "specs/r91.json",
+  "spec": "specs/r91k.json",
   "topic": 93,
   "slot": "07:30 22 Dec",
-  "note": "new full-body ToonHost style sample, shown to user 21 Dec 22:55"
+  "note": "Kinetic sample v2 (one character = Ankit avatar as-is), shown 21 Dec 23:20; waiting for user OK"
  }
 }

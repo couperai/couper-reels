@@ -1,0 +1,126 @@
+{
+"template": "kinetic",
+"presenter": "ankit",
+"palette": 0,
+"cover_t": 1.4,
+"caption": "Raat 12 baje: \"Bhaiya room khaali hai? Rent kitna?\" 📲😩 | PG / Hostel enquiry WhatsApp automation\n\nPG malik ka phone raat bhar bajta hai… aur subah tak student kisi aur PG mein shift 🏠\nTWIST: student ko call nahi chahiye — room ki photo, rent aur location turant chahiye 👀\n\nCouper Ai ka PG system:\n✅ Enquiry aate hi WhatsApp par room photos, rent, facilities aur Google location\n✅ Visit ka time ek tap mein book + reminder\n✅ Har mahine rent reminder + payment link apne aap\n✅ Malik ko roz ek list: kaun aaya, kis room ka sawaal, kiska rent baaki\n\n🛠️ Hum template product nahi bechte – aapke PG ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke PG mein raat ko kitni enquiry aati hain? Comment karo 👇\n🔁 Share karo kisi PG / hostel owner ko, aur ➕ FOLLOW karo @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"PG\" + aapka shehar, demo bhejenge.\n📞 WhatsApp Jarvis: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#PG #Hostel #PGOwner #StudentHostel #Kota #RentalBusiness #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
+"scenes": [
+{
+"kicker": "PG • HOSTEL • RAAT 12:07",
+"title": "रात 12 बजे फिर call 😩",
+"hl": "फिर call",
+"kind": "chat",
+"chat": [
+{
+"from": "c",
+"t": "Bhaiya room khaali hai?"
+},
+{
+"from": "c",
+"t": "Rent kitna?"
+},
+{
+"from": "c",
+"t": "Photo bhejo 🙏"
+}
+],
+"pose": "shock",
+"side": "r",
+"say": "भाई, सच बताना... आपके पीजी में भी रात बारह बजे फ़ोन बजता है ना? भैया, रूम खाली है?",
+"cap": "भाई, सच बताना... आपके *PG में भी रात 12 बजे ~फ़ोन बजता है?"
+},
+{
+"kicker": "SUBAH TAK...",
+"title": "Student गया दूसरे PG",
+"hl": "दूसरे PG",
+"kind": "words",
+"words": [
+"सो",
+"गए",
+"😴",
+"→",
+"Booking",
+"गई",
+"💸"
+],
+"pose": "think",
+"side": "l",
+"say": "आप सो गए, और स्टूडेंट सुबह तक किसी दूसरे पीजी में बुकिंग कर चुका था।",
+"cap": "आप सो गए... और *student सुबह तक किसी ~दूसरे ~PG में।"
+},
+{
+"kicker": "TWIST",
+"title": "Call नहीं, ये चाहिए 👇",
+"hl": "ये चाहिए",
+"kind": "icons",
+"icons": [
+{
+"e": "📸",
+"t": "Room photo"
+},
+{
+"e": "₹",
+"t": "Rent"
+},
+{
+"e": "📍",
+"t": "Location"
+}
+],
+"pose": "point",
+"side": "r",
+"say": "ट्विस्ट ये है... स्टूडेंट को कॉल नहीं चाहिए। उसे बस रूम की फ़ोटो, रेंट और लोकेशन चाहिए, अभी।",
+"cap": "Twist ये है... student को call नहीं, *photo, *rent और *location चाहिए।"
+},
+{
+"kicker": "COUPER AI • 24×7",
+"title": "रात में भी 2 मिनट में जवाब",
+"hl": "2 मिनट",
+"kind": "steps",
+"steps": [
+"Photos + rent + location",
+"Visit time book",
+"Rent reminder हर महीने"
+],
+"pose": "phone",
+"side": "l",
+"say": "अब कूपर एआई रात बारह बजे भी फ़ोटो, रेंट और लोकेशन भेजता है, और विज़िट का टाइम बुक कर देता है।",
+"cap": "अब Couper Ai रात 12 बजे भी *photos, *rent और *location भेजता है, और *visit *book करता है।"
+},
+{
+"kicker": "NATEEJA",
+"title": "Visits हर हफ़्ते",
+"hl": "हर हफ़्ते",
+"kind": "compare",
+"compare": [
+{
+"l": "पहले",
+"v": 3,
+"tone": "loss"
+},
+{
+"l": "अब",
+"v": 11,
+"tone": "gain"
+}
+],
+"pose": "celebrate",
+"side": "r",
+"say": "हर महीने रेंट का रिमाइंडर भी अपने आप। हम टेम्पलेट नहीं बेचते, आपके पीजी की ज़रूरत समझकर कस्टम सिस्टम बनाते हैं।",
+"cap": "हर महीने *rent *reminder भी अपने आप... और मालिक को रोज़ पूरी *list।"
+},
+{
+"title": "आपके PG में रात को कितनी enquiry?",
+"hl": "कितनी",
+"kind": "cta",
+"cta": {
+"kw": "PG",
+"q": "रात को कितनी enquiry?",
+"gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+},
+"pose": "happy",
+"say": "कमेंट करो पीजी, और बताओ रात को कितनी एंक्वायरी आती हैं। किसी पीजी वाले दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।",
+"cap": "Comment करो PG... share करो, follow करो।"
+}
+]
+}

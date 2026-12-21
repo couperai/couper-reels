@@ -198,3 +198,9 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 - Brand bar "CA · COUPER AI TECHNOLOGIES" + story tracker on top (auto with presenter). 4 rotating transitions (flash / skew wipe / circle / whip-blur), SLAM heads, speed lines, badges with count-up, emoji fx.
 - Explain template is retired for posting (user said too plain).
 - Sample Reel91 (topic 93 PG/hostel) = state.pending_post for 07:30 22 Dec. If user replied with changes, apply them first; if no reply, post it (it fixes what he asked) and tell him.
+
+## ★★★★ 21 Dec 23:11 user (overrides ToonHost above): "ek character — apna ya animation wala; apna character jaisa hai waisa, kuch extra nahi; Toon animation bekar"
+- ALL reels now: "template":"kinetic" + "presenter":"ankit" (src/auto/Kinetic.tsx). ONLY Ankit's avatar — no FreeArt cartoon people, no drawn legs/extras. Avatar waist-up exactly as the sheet, large, standing on the bottom edge, alternating side; subtle talk bob only.
+- Top half = motion graphics: kinds words / chat (WhatsApp phone) / icons / stat (ring counter) / compare (red→green bars) / steps / cta. Side column = stacked karaoke words. Gradient palette changes every scene ("palette" offset: rotate 0..5 per reel), moving stripes, blobs, spotlight rings, particles; 3 transitions (circle from presenter / diagonal bars / flash).
+- CTA: kw + Like/Comment/Share/Follow + gift (FREE AI Audit; hiring: roz FREE sales + AI tips) + question.
+- Sample Reel91 (specs/r91k.json) = pending_post 07:30 22 Dec, waiting for the user's OK. If he asked for changes, apply first. If no reply by 07:30, post it and tell him.

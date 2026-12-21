@@ -182,3 +182,7 @@ New art opts: night{time}, chatfull{sign,chat[]}, clock{sign}, chart{bars[{l,v,t
 - 21 Dec 12:40 user OK'd the Ankit avatar sample, asked for even less movement → talk bob 2px, scale 0.4%, tilt ~1°, entrance 50px fade. Keep at this level.
 ## ★ 21 Dec 12:40 — ANKIT AVATAR in character videos
 Use template "explain" with "presenter":"ankit" (poses in reel/public/ankit: point, happy, shock, think, phone, celebrate; backup ops/ankit) for reels where the presenter talks to camera; pick pose by expression of the line (shock = pain/hook, think = twist/question, point = explain, phone = solution/demo, celebrate = result, happy = CTA). Mode: center for hook, corner/left otherwise. Script in first person, direct to viewer ("bhai, sach batana…", "maine/humne … banaya", "main khud demo bhejunga"). Alternate templates across the day (explain-avatar / toon) so the feed doesn't look the same.
+
+## ★★ 21 Dec 13:17 LOCK (user: "ab sare character wale reels upload karoge") ★★
+ALL reels (5 topic + 2 hiring + 1 partner) = template "explain" + "presenter":"ankit" (Ankit avatar talking to camera, subtle movement only).
+Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan, #FF4FA3 pink, #12B76A green, #FFC300 yellow), mix dark/light scenes, use different diagram kinds (calls, stat, flow, bars, list, big) — never the same scene sequence twice in a row; poses by expression; first-person relatable script; end with comment + share + follow. Toon template only as fallback.

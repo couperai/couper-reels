@@ -210,3 +210,11 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
   (Other workspace connectors — never use for couper_ai_in: base = Hidden Ledger ws:4, -83c33036 = Couper Ai Dukan ws:2, -9aaa84af = Front Desk ws:5.)
 - It publishes at scheduled_at WITHOUT dashboard approval. Call: video_url, cover_url, caption, platforms ["instagram","facebook"] (+"youtube" with youtube_title ≤100 chars ending #Shorts, youtube_description = caption, youtube_privacy "public" only if a Short is wanted), type "reel", scheduled_at = ISO with +05:30 (the post time) — you may schedule as soon as the reel is pushed; then list_posts to confirm status and record the post id.
 - Windsor only as fallback if the Poster connector errors twice; tell the user. Stats/analysis: use Poster post_stats where available, Windsor get_data still OK for reading.
+
+## ★★★★★ 22 Dec 00:01 user: NEW 3D AVATAR PACKS (use ONLY these from now; old flat 'ankit' sheet retired)
+- Green screen removed, split per pose → /home/claude/reel/public/av_<pack>/<pose>.png (backup ops/avatars). Packs:
+  av_orange_full (neutral thumbs explain point shock think shrug sad angry celebrate)
+  av_black_full  (same + stand)
+  av_orange_half (neutral thumbs explain think shrug angry celebrate laptop phone)
+  av_black_half  (neutral thumbs explain think shrug angry celebrate)
+- Use as-is, nothing added. Spec: "template":"kinetic", "presenter":"av_…"; pose per scene by expression (Kinetic resolves aliases, e.g. phone→explain on full packs). Pick the pack that suits the script (laptop/phone stories → av_orange_half; hiring → full body), otherwise rotate state.presenter_rotation each reel (presenter_next). Never mix two packs or add cartoon people in one reel.

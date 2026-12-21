@@ -264,6 +264,13 @@
   "spec": "specs/r91k.json",
   "topic": 93,
   "slot": "07:30 22 Dec",
-  "note": "Kinetic sample v2 (one character = Ankit avatar as-is), shown 21 Dec 23:20; waiting for user OK"
- }
+  "note": "Kinetic v3 with new 3D avatar pack av_orange_full, shown 22 Dec 00:12"
+ },
+ "presenter_rotation": [
+  "av_orange_full",
+  "av_black_half",
+  "av_orange_half",
+  "av_black_full"
+ ],
+ "presenter_next": 1
 }

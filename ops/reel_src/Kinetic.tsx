@@ -1,4 +1,5 @@
 import React from 'react';
+import AR from './avatar_ar.json';
 import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile} from 'remotion';
 
 // "Kinetic Host" (22 Dec): ONE character only = Ankit's avatar exactly as drawn (waist-up, no additions),
@@ -9,7 +10,7 @@ export type KScene = {dur: number; cap: string; say?: string; kicker?: string; t
   stat?: {n: number; pre?: string; suf?: string; label: string; tone: 'loss' | 'gain'};
   compare?: {l: string; v: number; tone: 'loss' | 'gain'}[]; steps?: string[];
   cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; amp?: number[]};
-export type KProps = {scenes: KScene[]; palette?: number; handle?: string};
+export type KProps = {scenes: KScene[]; palette?: number; handle?: string; presenter?: string};
 export const kFrames = (p: KProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
 const S = "'Poppins', sans-serif";
@@ -39,15 +40,34 @@ const Bg: React.FC<{pal: typeof PAL[0]; side: 'l' | 'r'}> = ({pal, side}) => {
   </AbsoluteFill>;
 };
 
-// avatar exactly as provided: no extra drawing. Only a very small talk bob + entry slide.
-const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]}> = ({pose, side, amp}) => {
+// avatar exactly as provided (from his character sheets, green screen removed) — nothing drawn on it.
+// presenter: 'ankit' (old sheet) or a pack av_orange_full / av_orange_half / av_black_full / av_black_half.
+const ALIAS: Record<string, string[]> = {happy: ['thumbs', 'neutral'], point: ['point', 'explain'], phone: ['phone', 'explain', 'point'], laptop: ['laptop', 'explain'],
+  shock: ['shock', 'shrug'], sad: ['sad', 'shrug'], worry: ['sad', 'shrug'], celebrate: ['celebrate', 'thumbs'], think: ['think'], angry: ['angry'], shrug: ['shrug'], explain: ['explain'], thumbs: ['thumbs'], neutral: ['neutral']};
+export const resolvePose = (pack: string, pose: string) => {
+  if (!pack.startsWith('av_')) return `${pack}/${pose}`;
+  const ar = AR as Record<string, number>;
+  for (const c of (ALIAS[pose] || [pose, 'neutral'])) if (ar[`${pack}/${c}`]) return `${pack}/${c}`;
+  return `${pack}/neutral`;
+};
+const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]; pack: string}> = ({pose, side, amp, pack}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const a = amp ? (amp[Math.min(amp.length - 1, f)] || 0) : 0;
   const ent = spring({frame: f, fps, config: {damping: 14, stiffness: 140}});
+  const src = resolvePose(pack, pose); const full = pack.includes('full');
+  const ar = (AR as Record<string, number>)[src] || 1.58;
+  if (full) {
+    const h = 920; const w = h / ar;
+    return <>
+      <div style={{position: 'absolute', bottom: 22, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w * 0.8, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.38)', filter: 'blur(7px)', marginLeft: w * 0.1, transform: `translateX(${side === 'r' ? -w * 0.1 : w * 0.1}px)`}} />
+      <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: 34, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w, height: h,
+        transform: `translateY(${(1 - ent) * 80 - a * 2}px)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,0.4))'}} />
+    </>;
+  }
   const w = 640;
   return <div style={{position: 'absolute', bottom: -14, ...(side === 'r' ? {right: -50} : {left: -50}), width: w, height: 1020, display: 'flex', alignItems: 'flex-end',
     transform: `translateY(${(1 - ent) * 90 - a * 2}px)`, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.45))'}}>
-    <Img src={staticFile(`ankit/${pose}.png`)} style={{width: w, height: 'auto', maxHeight: 1020, objectFit: 'contain', objectPosition: 'bottom'}} />
+    <Img src={staticFile(`${src}.png`)} style={{width: w, height: 'auto', maxHeight: 1020, objectFit: 'contain', objectPosition: 'bottom'}} />
   </div>;
 };
 
@@ -133,7 +153,7 @@ const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n,
       {s.cta.gift && <div style={{transform: `scale(${pop(f, 40, fps, 7) * (1 + Math.sin(f / 6) * 0.025)})`, background: GREEN, color: '#fff', borderRadius: 24, padding: '14px 24px', fontFamily: S, fontWeight: 900, fontSize: 36, textAlign: 'center', lineHeight: 1.2, border: '4px solid #fff'}}>🎁 {s.cta.gift}</div>}
       {s.cta.q && <div style={{transform: `scale(${pop(f, 52, fps, 7)})`, fontFamily: S, fontWeight: 900, fontSize: 40, color: acc, textAlign: 'center'}}>💬 {s.cta.q}</div>}
     </div>}
-    <Presenter pose={s.pose || 'happy'} side={side} amp={s.amp} />
+    <Presenter pose={s.pose || 'happy'} side={side} amp={s.amp} pack={p.presenter || 'ankit'} />
     {s.kind !== 'cta' && <SideCap text={s.cap} frames={N} side={side} acc={acc} />}
     {/* transitions: circle-from-presenter / diagonal bars / punch flash */}
     {i > 0 && tr === 0 && f < 10 && <AbsoluteFill style={{background: acc, clipPath: `circle(${interpolate(f, [0, 10], [150, 0])}% at ${side === 'r' ? 70 : 30}% 78%)`}} />}

@@ -1,6 +1,6 @@
 {
 "template": "kinetic",
-"presenter": "ankit",
+"presenter": "av_orange_full",
 "palette": 0,
 "cover_t": 1.4,
 "caption": "Raat 12 baje: \"Bhaiya room khaali hai? Rent kitna?\" 📲😩 | PG / Hostel enquiry WhatsApp automation\n\nPG malik ka phone raat bhar bajta hai… aur subah tak student kisi aur PG mein shift 🏠\nTWIST: student ko call nahi chahiye — room ki photo, rent aur location turant chahiye 👀\n\nCouper Ai ka PG system:\n✅ Enquiry aate hi WhatsApp par room photos, rent, facilities aur Google location\n✅ Visit ka time ek tap mein book + reminder\n✅ Har mahine rent reminder + payment link apne aap\n✅ Malik ko roz ek list: kaun aaya, kis room ka sawaal, kiska rent baaki\n\n🛠️ Hum template product nahi bechte – aapke PG ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke PG mein raat ko kitni enquiry aati hain? Comment karo 👇\n🔁 Share karo kisi PG / hostel owner ko, aur ➕ FOLLOW karo @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"PG\" + aapka shehar, demo bhejenge.\n📞 WhatsApp Jarvis: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#PG #Hostel #PGOwner #StudentHostel #Kota #RentalBusiness #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
@@ -82,7 +82,7 @@
 "Visit time book",
 "Rent reminder हर महीने"
 ],
-"pose": "phone",
+"pose": "explain",
 "side": "l",
 "say": "अब कूपर एआई रात बारह बजे भी फ़ोटो, रेंट और लोकेशन भेजता है, और विज़िट का टाइम बुक कर देता है।",
 "cap": "अब Couper Ai रात 12 बजे भी *photos, *rent और *location भेजता है, और *visit *book करता है।"
@@ -118,7 +118,7 @@
 "q": "रात को कितनी enquiry?",
 "gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
 },
-"pose": "happy",
+"pose": "thumbs",
 "say": "कमेंट करो पीजी, और बताओ रात को कितनी एंक्वायरी आती हैं। किसी पीजी वाले दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।",
 "cap": "Comment करो PG... share करो, follow करो।"
 }

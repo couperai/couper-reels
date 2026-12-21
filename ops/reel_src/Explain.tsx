@@ -90,7 +90,7 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
   const [aL, aR] = arms[pose] || arms.happy;
   return <>
     <div style={{position: 'absolute', right: geo.right, bottom: geo.bottom, width: geo.w, height: geo.h, transformOrigin: 'bottom center',
-      opacity: Math.min(1, f / 6), transform: `translateX(${(1 - ent) * fromX}px) translateY(${talkY}px) scale(${talkS * squash}, ${talkS / squash}) rotate(${talkR}deg)`,
+      opacity: 1, transform: `translateX(${(1 - ent) * fromX}px) translateY(${talkY}px) scale(${talkS * squash}, ${talkS / squash}) rotate(${talkR}deg)`,
       filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.35))'}}>
       {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom'}} />
         : <svg width={geo.w} height={geo.h} viewBox="0 0 520 760"><Person x={260} y={1000} s={1.0} mood={pose === 'point' ? 'happy' : pose} talk look={LOOKS[look] || LOOKS.young} armL={aL} armR={aR} /></svg>}
@@ -106,7 +106,8 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
 
 const Scene: React.FC<{s: ExScene; i: number; n: number; p: ExProps}> = ({s, i, n, p}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const N = Math.round(s.dur * 30); const dark = !!s.dark; const acc = p.accent || '#FF7A1A';
-  const tIn = sp(f, 0, fps, 14); const wp = sp(f, 6, fps, 13);
+  const tIn = i === 0 ? 1 : sp(f, 0, fps, 14); // scene 1: hook text fully on screen from frame 0 (skip-rate fix)
+  const wp = sp(f, 6, fps, 13);
   const title = s.hl ? s.title.split(s.hl) : [s.title];
   return <AbsoluteFill style={{background: dark ? '#0F1012' : '#F3EEE6', overflow: 'hidden'}}>
     <AbsoluteFill style={{backgroundImage: `linear-gradient(${dark ? '#1A1C1F' : '#E6DFD4'} 2px, transparent 2px), linear-gradient(90deg, ${dark ? '#1A1C1F' : '#E6DFD4'} 2px, transparent 2px)`, backgroundSize: '60px 60px', opacity: 0.8,

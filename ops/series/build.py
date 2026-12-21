@@ -52,6 +52,12 @@ def toon(S, name, vd, pieces):
 def main(spec_path, name):
     S = json.load(open(spec_path))
     vd = f'/home/claude/series/v_{name}'; os.makedirs(OUT, exist_ok=True)
+    # 21 Dec: drop cached voice if the spoken text changed (old audio was reused once and still said 'POV')
+    import hashlib, shutil
+    hv = hashlib.md5(json.dumps([sc.get('say', sc.get('cap', '')) for sc in S['scenes']], ensure_ascii=False).encode()).hexdigest()
+    if os.path.isdir(vd) and open(f'{vd}/say.md5').read().strip() != hv if os.path.exists(f'{vd}/say.md5') else os.path.isdir(vd) and False:
+        shutil.rmtree(vd)
+    os.makedirs(vd, exist_ok=True); open(f'{vd}/say.md5', 'w').write(hv)
     pieces = voice.main(spec_path, vd) or json.load(open(f'{vd}/pieces.json'))
     pieces = json.load(open(f'{vd}/pieces.json'))
     if S.get('template') == 'toon':

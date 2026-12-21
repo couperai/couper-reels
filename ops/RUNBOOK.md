@@ -174,3 +174,7 @@ SCRIPT (every reel, topic/hiring/partner):
 VISUAL VARIETY: rotate "theme" (yellow, cyan, pink, lime, orange) and "capStyle" (karaoke, box, big) every reel — never the same pair twice in a row; log the pair in toon_improvements.md.
 New art opts: night{time}, chatfull{sign,chat[]}, clock{sign}, chart{bars[{l,v,tone}]}, money{dir in|out}, split{left,right}.
 - 21 Dec 11:10 motion upgrade (Toon.tsx, automatic): 3 rotating scene transitions (flash / theme-colour skew wipe / circle open), headline drops in with bounce + gentle wobble, floating emoji fx (auto: loss 💸😩, gain ✨🎉💚, twist ❗⚡; or scene "fx":[...]), handheld camera drift on every scene. Keep adding one motion upgrade per day.
+- 21 Dec 11:20 (user: "POV phir se bola… animation me changes nahi… follow/comment/share ke liye bhi bolo"):
+  * build.py now deletes cached voice when the 'say' text changed (cache had re-used old POV audio). If you ever edit a spec's say text manually, also rm -rf v_<name>.
+  * VISIBLE motion (Toon.tsx): headline SLAM (huge centre word, background dims, flies to top), story tracker chips top-right (समस्या → Twist → हल → नतीजा), radial speed lines on twist/shake scenes, hand-drawn circle drawing around badges, stronger zoom, social buttons on CTA (❤️ Like 💬 Comment 🔁 Share ➕ Follow).
+  * EVERY reel CTA voice line must end with: comment KEYWORD + shehar, "us dost ko share karo jo yahi karta hai", "aise tareekon ke liye page ko follow karo". Caption too (+ "➕ FOLLOW karo @couper_ai_in").

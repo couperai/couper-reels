@@ -44,7 +44,7 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
   const punch = interpolate(pop(f, 0, fps, 14), [0, 1], [1.35, 1]);
   const prog = interpolate(f, [0, N], [0, 1]);
   const mv = s.move || (['in', 'left', 'out', 'right'] as const)[idx % 4];
-  const z = mv === 'in' ? 1 + prog * 0.12 : mv === 'out' ? 1.12 - prog * 0.12 : 1.08;
+  const z = mv === 'in' ? 1 + prog * 0.2 : mv === 'out' ? 1.2 - prog * 0.2 : 1.1;
   const x = mv === 'left' ? -prog * 90 : mv === 'right' ? -90 + prog * 90 : 0;
   const sh = (s.shake && f < 24 ? Math.sin(f * 2.3) * (24 - f) * 0.9 : 0) + Math.sin(f / 23) * 6;
   const tr = idx % 3; const T2 = React.useContext(ThemeCtx);
@@ -59,7 +59,8 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
       {s.art ? <FreeScene kind={s.art} opt={s.opt} /> : <Img src={staticFile(s.img!)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%)'}} />
-    {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `translateY(${interpolate(hp, [0, 1], [-260, 0])}px) scale(${0.8 + hp * 0.2}) rotate(${-3 + (idx % 2) * 6 + Math.sin(f / 9) * 1.5}deg)`}}>
+    {s.head && f < 16 && <AbsoluteFill style={{background: '#000', opacity: interpolate(f, [0, 6, 16], [0.55, 0.55, 0], {extrapolateRight: 'clamp'})}} />}
+    {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `translateY(${interpolate(f, [0, 6, 16], [620, 620, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)})}px) scale(${interpolate(f, [0, 4, 6, 16], [3.2, 2.2, 2.2, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}) rotate(${-3 + (idx % 2) * 6 + Math.sin(f / 9) * 1.5}deg)`}}>
       <span style={{display: 'inline-block', padding: '14px 40px', borderRadius: 26, background: s.headTone === 'red' ? RED : s.headTone === 'green' ? GREEN : YEL,
         color: s.headTone === 'yel' || !s.headTone ? INK : '#fff', fontFamily: S, fontWeight: 900, fontSize: 84, border: '7px solid #000', boxShadow: '0 12px 0 #000'}}>{s.head}</span>
     </div>}
@@ -92,6 +93,14 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
     </div>}
     {autoFx.length > 0 && Array.from({length: 8}, (_, i) => { const st = 12 + i * 7; const t = (f - st) / 50; if (t < 0 || t > 1) return null;
       return <div key={i} style={{position: 'absolute', left: 80 + ((i * 197) % 900), top: 1250 - t * 700, fontSize: 70 + (i % 3) * 20, opacity: 1 - t, transform: `rotate(${Math.sin(i + t * 6) * 20}deg) scale(${0.6 + t * 0.6})`}}>{autoFx[i % autoFx.length]}</div>; })}
+    {s.shake && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: interpolate(f, [0, 20, 40], [0.9, 0.6, 0], {extrapolateRight: 'clamp'})}}>
+      {Array.from({length: 28}, (_, i) => { const a = (i / 28) * Math.PI * 2 + f * 0.05; const r1 = 380 + ((i * 53) % 120); return <line key={i} x1={540 + Math.cos(a) * r1} y1={900 + Math.sin(a) * r1} x2={540 + Math.cos(a) * 1500} y2={900 + Math.sin(a) * 1500} stroke="#fff" strokeWidth={6 + (i % 3) * 4} />; })}</svg>}
+    {s.badge && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><ellipse cx={850} cy={430} rx={250} ry={150} fill="none" stroke={s.badge.tone === 'gain' ? GREEN : RED} strokeWidth={12} strokeLinecap="round"
+      strokeDasharray={1300} strokeDashoffset={interpolate(f, [30, 48], [1300, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} transform="rotate(-6 850 430)" /></svg>}
+    {s.cta && <div style={{position: 'absolute', top: 1560, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 22}}>
+      {['❤️ Like', '💬 Comment', '🔁 Share', '➕ Follow'].map((b, i) => { const p = pop(f, 40 + i * 8, fps, 7); const bob = Math.sin((f - i * 6) / 5) * 8;
+        return <div key={i} style={{transform: `translateY(${bob}px) scale(${p})`, background: i === 3 ? T2.acc : '#fff', border: '5px solid #000', borderRadius: 999, padding: '12px 22px', fontFamily: S, fontWeight: 900, fontSize: 38, color: INK, boxShadow: '0 8px 0 #000'}}>{b}</div>; })}
+    </div>}
     <Captions text={s.cap} frames={N} />
     <AbsoluteFill style={{background: '#fff', opacity: flash}} />
     {idx > 0 && tr === 1 && wipe < 1 && <AbsoluteFill style={{background: T2.acc, transform: `translateX(${wipe * 120}%) skewX(-12deg)`, borderLeft: '14px solid #000'}} />}
@@ -104,6 +113,9 @@ export const Toon: React.FC<ToonProps> = (p) => {
   return <ThemeCtx.Provider value={{acc: th.acc, capStyle: p.capStyle || 'karaoke'}}><AbsoluteFill style={{background: '#000'}}>
     {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><SceneView s={s} idx={i} /></Sequence>; at += d; return el; })}
     <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: th.bar}} />
+    <div style={{position: 'absolute', top: 40, right: 40, display: 'flex', gap: 10}}>
+      {['समस्या', 'Twist', 'हल', 'नतीजा'].map((l, i) => { const on = f / total >= i / 4; return <div key={i} style={{background: on ? th.acc : 'rgba(0,0,0,0.45)', color: on ? '#000' : '#fff', border: '3px solid #000', borderRadius: 999, padding: '6px 16px', fontFamily: S, fontWeight: 800, fontSize: 26, transform: `scale(${on && f / total < (i + 1) / 4 ? 1.12 : 1})`}}>{l}</div>; })}
+    </div>
     <div style={{position: 'absolute', top: 50, left: 50, fontFamily: S, fontWeight: 900, fontSize: 38, color: '#fff', letterSpacing: 2, textShadow: '0 3px 8px #000'}}>
       <span style={{color: th.dot}}>●</span> {p.brand || 'COUPER AI'}</div>
   </AbsoluteFill></ThemeCtx.Provider>;

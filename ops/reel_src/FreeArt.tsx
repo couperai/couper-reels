@@ -242,5 +242,25 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <Person x={830} y={1830} s={0.62} mood="happy" t0={14} look={{skin: '#C98B5E', shirt: '#90A4AE', vest: '#37474F', pants: '#3D405B', hair: OL, moustache: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
     </svg>;
   }
+
+  if (kind === 'factory') {
+    const truckX = interpolate(f, [20, 150], [560, 1300], clamp);
+    const belt = (f * 6) % 120;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#90CAF9" bot="#FFF3E0" />
+      {[0, 1].map(i => <g key={i} transform={`translate(${150 + i * 120},${520 - ((f * 2 + i * 40) % 160)})`} opacity={0.6}><circle r={40 + ((f + i * 30) % 60) * 0.4} fill="#ECEFF1" /></g>)}
+      <rect x={120} y={560} width={70} height={340} fill="#B0BEC5" stroke={OL} strokeWidth={SW} /><rect x={240} y={620} width={70} height={280} fill="#B0BEC5" stroke={OL} strokeWidth={SW} />
+      <path d="M40,1300 L40,880 L260,760 L260,880 L480,760 L480,880 L700,760 L700,880 L920,760 L920,1300 Z" fill="#FFCC80" stroke={OL} strokeWidth={SW} strokeLinejoin="round" />
+      {[0, 1, 2, 3].map(i => <rect key={i} x={90 + i * 210} y={960} width={120} height={90} fill="#B3E5FC" stroke={OL} strokeWidth={5} />)}
+      <rect x={300} y={1100} width={240} height={200} fill="#6D4C41" stroke={OL} strokeWidth={SW} />
+      <rect x={0} y={1300} width={1080} height={620} fill="#BDBDBD" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(0,1380)"><rect x={-20} y={0} width={620} height={40} fill="#424242" stroke={OL} strokeWidth={5} />
+        {Array.from({length: 7}, (_, i) => <g key={i} transform={`translate(${i * 120 + belt - 120},-70)`}><rect width={80} height={70} fill="#C68B59" stroke={OL} strokeWidth={5} /><path d="M40,0 v70" stroke="#8B5A2B" strokeWidth={6} /></g>)}</g>
+      <g transform={`translate(${truckX},1300)`}><rect x={0} y={0} width={300} height={170} fill="#1E88E5" stroke={OL} strokeWidth={SW} /><rect x={300} y={50} width={110} height={120} rx={10} fill="#FDD835" stroke={OL} strokeWidth={SW} /><rect x={330} y={70} width={60} height={45} fill="#B3E5FC" stroke={OL} strokeWidth={4} />
+        <text x={150} y={100} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#fff">DISPATCH</text><circle cx={70} cy={175} r={30} fill={OL} /><circle cx={340} cy={175} r={30} fill={OL} /></g>
+      <Person x={330} y={1860} s={0.95} mood="happy" talk look={H} armR={-120} armL={20} hold="phone" />
+      <Person x={700} y={1840} s={0.6} mood="happy" t0={9} look={{skin: '#C98B5E', shirt: '#FF7043', vest: '#FF7043', pants: '#37474F', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
+    </svg>;
+  }
   return null;
 };

@@ -1,0 +1,15 @@
+{"template":"toon","cover_t":7.5,
+"caption":"Roz 60 dealer ka ek hi sawaal: \"Mera order kab niklega?\" 📞😰 | Factory order status WhatsApp automation\n\nRajkot ki ek engineering parts factory ke supervisor roz 3 ghante sirf phone par… aur galti se 2 order galat dealer ko dispatch ho gaye 💸\nTWIST: dealers ko call nahi chahiye thi — bas apne order ka status chahiye tha 😳\n\n✅ Couper Ai ne kya kiya:\n1️⃣ Har stage par WhatsApp update apne aap: production → packing → dispatch 🏭\n2️⃣ Dispatch hote hi LR number + transporter details 🚚\n3️⃣ Dealer khud \"STATUS\" likhe toh turant jawab 📲\n\n📈 Nateeja: calls 60 se 6 par, supervisor ka time production par wapas ✅\n\n🛠️ Hum template product nahi bechte – aapki factory ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapki factory mein roz kitni \"order kab niklega\" calls aati hain? Comment karo 👇\n👇 Ya comment karo \"FACTORY\" + aapka shehar, demo bhejenge.\n📞 WhatsApp: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#Manufacturing #FactoryOwner #MSME #Rajkot #EngineeringIndustry #Dealers #B2B #MakeInIndia #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
+"scenes":[
+{"art":"street","opt":{"look":"sharma","sign":"BANSAL ENGG.","cal":"60","calSub":"CALLS","stack":"boxes"},"head":"Factory phone 📞","headTone":"red","move":"in",
+ "cap":"Rajkot की एक factory... रोज़ 60 dealer का एक ही सवाल: मेरा order कब निकलेगा?","say":"राजकोट की एक फ़ैक्ट्री... रोज़ साठ डीलर का एक ही सवाल: मेरा ऑर्डर कब निकलेगा?"},
+{"art":"office","opt":{"look":"sharma","stack":"boxes"},"head":"3 घंटे phone पर 😰","headTone":"red","move":"left","badge":{"t":"order गलत dispatch","tone":"loss","num":2},
+ "cap":"Supervisor रोज़ ~3 ~घंटे phone पर... और ~2 order गलत dealer को चले गए।","say":"सुपरवाइज़र रोज़ तीन घंटे फ़ोन पर... और दो ऑर्डर ग़लत डीलर को डिस्पैच हो गए।"},
+{"art":"twist","opt":{"look":"sharma"},"head":"TWIST 😳","headTone":"yel","move":"in","shake":true,
+ "cap":"Twist ये है... dealers को call नहीं चाहिए थी। बस *order *का *status चाहिए था।","say":"ट्विस्ट ये है... डीलर्स को कॉल नहीं चाहिए थी। बस अपने ऑर्डर का स्टेटस चाहिए था।"},
+{"art":"phone","opt":{"look":"sharma"},"head":"Status अपने आप ✅","headTone":"green","move":"right","msgs":[{"from":"b","t":"Order #418: Packing 📦"},{"from":"b","t":"Dispatched 🚚 LR: 77821"},{"from":"c","t":"👍 Thanks"}],
+ "cap":"अब Couper Ai हर stage पर WhatsApp भेजता है: *packing, *dispatch, और LR number।","say":"अब कूपर एआई हर स्टेज पर व्हाट्सऐप भेजता है: पैकिंग, डिस्पैच, और एलआर नंबर।"},
+{"art":"factory","opt":{"look":"sharma"},"head":"नतीजा 🎉","headTone":"green","move":"out","badge":{"t":"calls रोज़ (60 से)","tone":"gain","num":6},
+ "cap":"नतीजा: calls *60 *से *6, और supervisor का time वापस production पर।","say":"नतीजा: कॉल्स साठ से छह पर, और सुपरवाइज़र का समय वापस प्रोडक्शन पर।"},
+{"art":"phone","opt":{"look":"sharma"},"dark":true,"move":"in","cta":{"kw":"FACTORY","q":"रोज़ कितनी calls?","contacts":[{"l":"WhatsApp","n":"96755 47948"},{"l":"Ankita AI","n":"94294 91139"}]},
+ "cap":"Factory चलाते हो? Comment करो *FACTORY + अपना शहर।","say":"फ़ैक्ट्री चलाते हो? कमेंट करो फ़ैक्ट्री, और अपना शहर लिखो।"}]}

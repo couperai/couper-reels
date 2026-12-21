@@ -62,3 +62,11 @@ CHANGE FOR REEL 75 (home sample, 22:00): first full bold-v4 topic reel; money ho
 - 20 Dec 15:30 Reel 83 Goa travel (Toon): new beach scene. 
 - 20 Dec 20:30 Reel 84 Char Dham (Toon): new hills scene.
 - 20 Dec 22:00 Reel 85 interior designer (Toon): new room scene.
+
+## 21 Dec 07:00 — TWIST EXPERIMENT EVALUATION (19–20 Dec) + Toon day 1
+Toon+twist reels 20 Dec (IG views / watch s / comments / saves / shares):
+Partner02 1211 / 10.6 / **4** / 8 / **5** (CTA question sticker!) · R81 GST 1279 / 11.5 · R84 CharDham 1148 / 11.2 / 0 / 0 / 1 · R83 Goa 944 / 11.2 · R82 Insurance 656 / 12.4 · Hire04 544 / 11.0 · Hire05 236 (14 h) · R85 Interior 127 (9 h, 22:00 slot)
+Baseline R72–R75 (old open-loop, Bold): 186–497 views, 0 comments.
+VERDICT: twist storytelling + Toon is a clear win (2–6x views, longer watch, first comments/shares) → KEEP twist for all reels + long videos. Do NOT revert.
+Comment lever: CTA question sticker + number-question in caption got the first real comments (Partner02: 4). Keep on every reel.
+Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if it stays lowest for 3 days.

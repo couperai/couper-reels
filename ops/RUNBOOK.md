@@ -204,3 +204,9 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 - Top half = motion graphics: kinds words / chat (WhatsApp phone) / icons / stat (ring counter) / compare (red→green bars) / steps / cta. Side column = stacked karaoke words. Gradient palette changes every scene ("palette" offset: rotate 0..5 per reel), moving stripes, blobs, spotlight rings, particles; 3 transitions (circle from presenter / diagonal bars / flash).
 - CTA: kw + Like/Comment/Share/Follow + gift (FREE AI Audit; hiring: roz FREE sales + AI tips) + question.
 - Sample Reel91 (specs/r91k.json) = pending_post 07:30 22 Dec, waiting for the user's OK. If he asked for changes, apply first. If no reply by 07:30, post it and tell him.
+
+## ★★★★ 21 Dec 23:28 user: POSTING TOOL CHANGE — from 22 Dec use Couper Poster workspace connector, NOT Windsor
+- Tool: mcp__Couper_Poster_by_Couper_Ai_Technologies-6511a56b__schedule_post  (workspace ws:1 "Couper Ai Technologies" = IG couper_ai_in + FB "Couper Ai - In" 112922483752246 + YouTube "Couper Ai Technologies" UCNPITrhmKBCY7jsFwNzgoZg). Check with its my_workspace first.
+  (Other workspace connectors — never use for couper_ai_in: base = Hidden Ledger ws:4, -83c33036 = Couper Ai Dukan ws:2, -9aaa84af = Front Desk ws:5.)
+- It publishes at scheduled_at WITHOUT dashboard approval. Call: video_url, cover_url, caption, platforms ["instagram","facebook"] (+"youtube" with youtube_title ≤100 chars ending #Shorts, youtube_description = caption, youtube_privacy "public" only if a Short is wanted), type "reel", scheduled_at = ISO with +05:30 (the post time) — you may schedule as soon as the reel is pushed; then list_posts to confirm status and record the post id.
+- Windsor only as fallback if the Poster connector errors twice; tell the user. Stats/analysis: use Poster post_stats where available, Windsor get_data still OK for reading.

@@ -3,7 +3,7 @@ import {FreeScene, ArtOpt} from './FreeArt';
 import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, interpolate, Easing, staticFile} from 'remotion';
 
 // "Toon Story" template: full-bleed cartoon scenes, punch-in cuts, karaoke captions, sticker headlines.
-export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: string[]; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
+export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: string[]; fx?: string[]; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
   badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string; inr?: boolean};
   msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]; q?: string}};
@@ -46,16 +46,20 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
   const mv = s.move || (['in', 'left', 'out', 'right'] as const)[idx % 4];
   const z = mv === 'in' ? 1 + prog * 0.12 : mv === 'out' ? 1.12 - prog * 0.12 : 1.08;
   const x = mv === 'left' ? -prog * 90 : mv === 'right' ? -90 + prog * 90 : 0;
-  const sh = s.shake && f < 24 ? Math.sin(f * 2.3) * (24 - f) * 0.9 : 0;
-  const flash = interpolate(f, [0, 5], [0.9, 0], {extrapolateRight: 'clamp'});
-  const blur = interpolate(f, [0, 5], [18, 0], {extrapolateRight: 'clamp'});
+  const sh = (s.shake && f < 24 ? Math.sin(f * 2.3) * (24 - f) * 0.9 : 0) + Math.sin(f / 23) * 6;
+  const tr = idx % 3; const T2 = React.useContext(ThemeCtx);
+  const flash = tr === 0 ? interpolate(f, [0, 5], [0.9, 0], {extrapolateRight: 'clamp'}) : 0;
+  const blur = tr === 0 ? interpolate(f, [0, 5], [18, 0], {extrapolateRight: 'clamp'}) : 0;
+  const wipe = interpolate(f, [0, 9], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  const circ = interpolate(f, [0, 10], [0, 160], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const autoFx = s.fx || (s.badge?.tone === 'loss' ? ['💸', '😩'] : s.badge?.tone === 'gain' ? ['✨', '🎉', '💚'] : s.shake ? ['❗', '⚡'] : []);
   const hp = pop(f, 3, fps, 9);
-  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden', clipPath: idx > 0 && tr === 2 ? `circle(${circ}% at 50% 45%)` : undefined}}>
     <AbsoluteFill style={{transform: `translate(${x + sh}px, ${sh * 0.6}px) scale(${punch * z})`, filter: `blur(${blur}px) ${s.dark ? 'brightness(0.45)' : ''}`}}>
       {s.art ? <FreeScene kind={s.art} opt={s.opt} /> : <Img src={staticFile(s.img!)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />}
     </AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%)'}} />
-    {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `scale(${hp}) rotate(${-3 + (idx % 2) * 6}deg)`}}>
+    {s.head && <div style={{position: 'absolute', top: 150, left: 0, right: 0, textAlign: 'center', transform: `translateY(${interpolate(hp, [0, 1], [-260, 0])}px) scale(${0.8 + hp * 0.2}) rotate(${-3 + (idx % 2) * 6 + Math.sin(f / 9) * 1.5}deg)`}}>
       <span style={{display: 'inline-block', padding: '14px 40px', borderRadius: 26, background: s.headTone === 'red' ? RED : s.headTone === 'green' ? GREEN : YEL,
         color: s.headTone === 'yel' || !s.headTone ? INK : '#fff', fontFamily: S, fontWeight: 900, fontSize: 84, border: '7px solid #000', boxShadow: '0 12px 0 #000'}}>{s.head}</span>
     </div>}
@@ -86,8 +90,11 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
       {s.chips.map((c, i) => { const p = pop(f, 18 + i * 9, fps, 8); return <div key={i} style={{transform: `scale(${p}) rotate(${(i % 2 ? 3 : -3)}deg)`, background: '#fff', color: INK, border: '6px solid #000',
         borderRadius: 40, padding: '10px 28px', fontFamily: S, fontWeight: 900, fontSize: 50, boxShadow: '0 8px 0 #000'}}>📍 {c}</div>; })}
     </div>}
+    {autoFx.length > 0 && Array.from({length: 8}, (_, i) => { const st = 12 + i * 7; const t = (f - st) / 50; if (t < 0 || t > 1) return null;
+      return <div key={i} style={{position: 'absolute', left: 80 + ((i * 197) % 900), top: 1250 - t * 700, fontSize: 70 + (i % 3) * 20, opacity: 1 - t, transform: `rotate(${Math.sin(i + t * 6) * 20}deg) scale(${0.6 + t * 0.6})`}}>{autoFx[i % autoFx.length]}</div>; })}
     <Captions text={s.cap} frames={N} />
     <AbsoluteFill style={{background: '#fff', opacity: flash}} />
+    {idx > 0 && tr === 1 && wipe < 1 && <AbsoluteFill style={{background: T2.acc, transform: `translateX(${wipe * 120}%) skewX(-12deg)`, borderLeft: '14px solid #000'}} />}
   </AbsoluteFill>;
 };
 

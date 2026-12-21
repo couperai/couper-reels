@@ -167,9 +167,10 @@ Never ask for or write the cp_ key.
 
 ## ★ 21 Dec 11:00 — RELATABLE + VARIED (user: "relatability lao… same animation kyun… har video me jo bol rahe ho wo dikhao + motion graphics… log follow kam kar rahe")
 SCRIPT (every reel, topic/hiring/partner):
-- Scene 1 = a RELATABLE everyday moment of the owner's life, ideally "POV:" or "Aap bhi…?" (raat 11:47 bistar par WhatsApp, khana thanda / family waiting, Sunday bhi dukaan ka phone, bachche ka school function miss, chai thandi, customer ka "bhaiya bas 2 minute"). Name + city + small human detail (biwi, bachcha, chai).
+- Scene 1 = a RELATABLE everyday moment of the owner's life, as a plain human line or "Aap bhi…?" (NEVER say or write "POV" – user: sounds like AI) (raat 11:47 bistar par WhatsApp, khana thanda / family waiting, Sunday bhi dukaan ka phone, bachche ka school function miss, chai thandi, customer ka "bhaiya bas 2 minute"). Name + city + small human detail (biwi, bachcha, chai).
 - Talk TO the viewer ("aap", "aapke saath bhi hota hai na?"), not about a business.
 - Every line must be SHOWN literally: pick the art kind that matches the words (night, dinner, chatfull, clock, chart, money, split, street, office, twist, phone, home, beach, hills, room, factory). Never the same fixed 5-scene order: 6–7 scenes, at least 3 different motion-graphics kinds (chatfull/clock/chart/money/split) per reel, and do not reuse yesterday's scene sequence.
 - Caption ends with a relatable comment hook + "us dost ko tag karo jo yahi karta hai" (shares → follows). Keep CTA question sticker.
 VISUAL VARIETY: rotate "theme" (yellow, cyan, pink, lime, orange) and "capStyle" (karaoke, box, big) every reel — never the same pair twice in a row; log the pair in toon_improvements.md.
 New art opts: night{time}, chatfull{sign,chat[]}, clock{sign}, chart{bars[{l,v,tone}]}, money{dir in|out}, split{left,right}.
+- 21 Dec 11:10 motion upgrade (Toon.tsx, automatic): 3 rotating scene transitions (flash / theme-colour skew wipe / circle open), headline drops in with bounce + gentle wobble, floating emoji fx (auto: loss 💸😩, gain ✨🎉💚, twist ❗⚡; or scene "fx":[...]), handheld camera drift on every scene. Keep adding one motion upgrade per day.

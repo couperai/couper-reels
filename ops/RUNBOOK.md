@@ -164,3 +164,12 @@ Every run: 1) call health. 2) For each platform where health.platforms.<p>==true
    in the run message which platforms still need connecting in the Poster dashboard. Remove this fallback once health shows all 3 connected + live.
 Status at 23:45 19 Dec: posting_enabled=false, instagram/facebook/youtube = false (only repo connected), edition pro, auto_approve true.
 Never ask for or write the cp_ key.
+
+## ★ 21 Dec 11:00 — RELATABLE + VARIED (user: "relatability lao… same animation kyun… har video me jo bol rahe ho wo dikhao + motion graphics… log follow kam kar rahe")
+SCRIPT (every reel, topic/hiring/partner):
+- Scene 1 = a RELATABLE everyday moment of the owner's life, ideally "POV:" or "Aap bhi…?" (raat 11:47 bistar par WhatsApp, khana thanda / family waiting, Sunday bhi dukaan ka phone, bachche ka school function miss, chai thandi, customer ka "bhaiya bas 2 minute"). Name + city + small human detail (biwi, bachcha, chai).
+- Talk TO the viewer ("aap", "aapke saath bhi hota hai na?"), not about a business.
+- Every line must be SHOWN literally: pick the art kind that matches the words (night, dinner, chatfull, clock, chart, money, split, street, office, twist, phone, home, beach, hills, room, factory). Never the same fixed 5-scene order: 6–7 scenes, at least 3 different motion-graphics kinds (chatfull/clock/chart/money/split) per reel, and do not reuse yesterday's scene sequence.
+- Caption ends with a relatable comment hook + "us dost ko tag karo jo yahi karta hai" (shares → follows). Keep CTA question sticker.
+VISUAL VARIETY: rotate "theme" (yellow, cyan, pink, lime, orange) and "capStyle" (karaoke, box, big) every reel — never the same pair twice in a row; log the pair in toon_improvements.md.
+New art opts: night{time}, chatfull{sign,chat[]}, clock{sign}, chart{bars[{l,v,tone}]}, money{dir in|out}, split{left,right}.

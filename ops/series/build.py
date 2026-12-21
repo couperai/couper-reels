@@ -40,7 +40,7 @@ def toon(S, name, vd, pieces):
         at += du
     open(f'{vd}/mix.txt', 'w').write(';'.join(flt) + ';' + ''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,afade=t=out:st={tot - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[o]')
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
-    props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes}
+    props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes, 'theme': S.get('theme', 'yellow'), 'capStyle': S.get('capStyle', 'karaoke')}
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
     sh(f'cd {REEL} && npx remotion render src/index.ts Toon {vd}/v.mp4 --props={vd}/props.json --codec=h264 --crf=20 --muted --concurrency=2 --browser-executable={B} --log=error')
     sh(f'ffmpeg -y -i {vd}/v.mp4 -i {vd}/mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart {OUT}/{name}.mp4')

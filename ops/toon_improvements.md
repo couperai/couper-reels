@@ -10,3 +10,4 @@
 - 2026-12-20 Reel85 (Interior, 22:00): +NEW art kind 'room' (finished living room: sofa, cushions, lamp glow, painting, plant, rug, happy clients). Hero look 'salon' as designer.
 - 2026-12-21 Reel86 (Factory, 07:30): +NEW art kind 'factory' (sheds, smoking chimneys, moving conveyor boxes, DISPATCH truck driving out). Hero sharma look as factory owner.
 - 2026-12-21 Hire06 Agra: skill-transfer angle (showroom salesman → B2B AI sales), CTA sticker 'aapne pehle kya becha?'.
+- 2026-12-21 Reel87 (Pharma, 12:30, prebuilt 11:03): RELATABLE format v1 — POV night 11:47 bed + cold dinner opening; NEW motion-graphics kinds night/dinner/chatfull/clock/chart/money/split; theme cyan + capStyle box; 7 scenes, no fixed order.

@@ -7,7 +7,9 @@ export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: strin
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
   badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string; inr?: boolean};
   msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]; q?: string}};
-export type ToonProps = {brand?: string; scenes: ToonScene[]};
+export type ToonProps = {brand?: string; scenes: ToonScene[]; theme?: string; capStyle?: 'karaoke' | 'box' | 'big'};
+export const THEMES: Record<string, {acc: string; bar: string; dot: string}> = {yellow: {acc: '#FFD600', bar: '#FFD600', dot: '#FFD600'}, cyan: {acc: '#00E5FF', bar: '#00E5FF', dot: '#00E5FF'}, pink: {acc: '#FF4FA3', bar: '#FF4FA3', dot: '#FF4FA3'}, lime: {acc: '#C6FF00', bar: '#C6FF00', dot: '#C6FF00'}, orange: {acc: '#FF9100', bar: '#FF9100', dot: '#FF9100'}};
+const ThemeCtx = React.createContext<{acc: string; capStyle: string}>({acc: '#FFD600', capStyle: 'karaoke'});
 export const toonFrames = (p: ToonProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
 const GREEN = '#12B76A', RED = '#B00020', YEL = '#FFD600', INK = '#111';
@@ -16,7 +18,7 @@ const S = "'Poppins', sans-serif";
 const pop = (f: number, d: number, fps: number, damping = 10) => spring({frame: f - d, fps, config: {damping, stiffness: 200, mass: 0.6}});
 
 const Captions: React.FC<{text: string; frames: number}> = ({text, frames}) => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(); const T = React.useContext(ThemeCtx);
   const raw = text.split(/\s+/).filter(Boolean);
   const tone = raw.map((w) => (w.startsWith('*') ? GREEN : w.startsWith('~') ? '#FF3B4E' : null));
   const words = raw.map((w) => w.replace(/^[*~]/, ''));
@@ -24,15 +26,15 @@ const Captions: React.FC<{text: string; frames: number}> = ({text, frames}) => {
   let acc = 0;
   const times = words.map((w) => { const t = (acc / total) * frames * 0.96; acc += w.length + 2; return t; });
   let cur = 0; times.forEach((t, i) => { if (f >= t) cur = i; });
-  const chunk = 3; const start = Math.floor(cur / chunk) * chunk;
+  const chunk = T.capStyle === 'big' ? 1 : 3; const start = Math.floor(cur / chunk) * chunk;
   const shown = words.slice(start, start + chunk);
   return <div style={{position: 'absolute', left: 50, right: 50, top: 1330, textAlign: 'center', lineHeight: 1.25}}>
     {shown.map((w, j) => {
       const i = start + j; const on = i === cur; const past = i < cur;
       const s = on ? interpolate(f - times[i], [0, 4], [1.25, 1.08], {extrapolateRight: 'clamp'}) : 1;
       return <span key={i} style={{display: 'inline-block', margin: '0 20px', transform: `scale(${s})`, fontFamily: S, fontWeight: 900, fontSize: 92,
-        color: tone[i] || (on ? YEL : '#fff'), opacity: past || on ? 1 : 0.85,
-        WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 rgba(0,0,0,0.55)'}}>{w}</span>;
+        color: tone[i] || (on ? (T.capStyle === 'box' ? '#000' : T.acc) : (T.capStyle === 'box' ? '#333' : '#fff')), background: T.capStyle === 'box' ? (on ? T.acc : '#fff') : 'transparent', padding: T.capStyle === 'box' ? '2px 16px' : 0, borderRadius: 14, fontSize: T.capStyle === 'big' ? 130 : 92, opacity: past || on ? 1 : 0.85,
+        WebkitTextStroke: T.capStyle === 'box' ? '0px' : '10px #000', paintOrder: 'stroke fill', textShadow: T.capStyle === 'box' ? '0 8px 0 #000' : '0 8px 0 rgba(0,0,0,0.55)'}}>{w}</span>;
     })}
   </div>;
 };
@@ -90,12 +92,12 @@ const SceneView: React.FC<{s: ToonScene; idx: number}> = ({s, idx}) => {
 };
 
 export const Toon: React.FC<ToonProps> = (p) => {
-  const f = useCurrentFrame(); const total = toonFrames(p);
+  const f = useCurrentFrame(); const total = toonFrames(p); const th = THEMES[p.theme || 'yellow'] || THEMES.yellow;
   let at = 0;
-  return <AbsoluteFill style={{background: '#000'}}>
+  return <ThemeCtx.Provider value={{acc: th.acc, capStyle: p.capStyle || 'karaoke'}}><AbsoluteFill style={{background: '#000'}}>
     {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><SceneView s={s} idx={i} /></Sequence>; at += d; return el; })}
-    <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: YEL}} />
+    <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: th.bar}} />
     <div style={{position: 'absolute', top: 50, left: 50, fontFamily: S, fontWeight: 900, fontSize: 38, color: '#fff', letterSpacing: 2, textShadow: '0 3px 8px #000'}}>
-      <span style={{color: YEL}}>●</span> {p.brand || 'COUPER AI'}</div>
-  </AbsoluteFill>;
+      <span style={{color: th.dot}}>●</span> {p.brand || 'COUPER AI'}</div>
+  </AbsoluteFill></ThemeCtx.Provider>;
 };

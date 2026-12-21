@@ -17,7 +17,7 @@ export const LOOKS: Record<string, Look> = {
   young: {skin: '#D9A07A', shirt: '#06D6A0', vest: '#073B4C', pants: '#1D3557', hair: '#1b1b1f'},
   hotel: {skin: '#E8A877', shirt: '#FFFFFF', vest: '#7B2CBF', pants: '#222222', hair: '#1b1b1f', moustache: true},
 };
-export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number};
+export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number; time?: string; chat?: {from: 'b' | 'c'; t: string}[]; bars?: {l: string; v: number; tone?: 'gain' | 'loss'}[]; dir?: 'in' | 'out'; left?: string; right?: string};
 const looks = (o?: ArtOpt) => LOOKS[o?.look || 'sharma'] || SHARMA;
 
 // Character: origin at feet centre. mood: worry | happy | shock | neutral. arms: angles (deg) for left/right upper arm.
@@ -260,6 +260,103 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
         <text x={150} y={100} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#fff">DISPATCH</text><circle cx={70} cy={175} r={30} fill={OL} /><circle cx={340} cy={175} r={30} fill={OL} /></g>
       <Person x={330} y={1860} s={0.95} mood="happy" talk look={H} armR={-120} armL={20} hold="phone" />
       <Person x={700} y={1840} s={0.6} mood="happy" t0={9} look={{skin: '#C98B5E', shirt: '#FF7043', vest: '#FF7043', pants: '#37474F', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
+    </svg>;
+  }
+
+  if (kind === 'night') {
+    const glow = 0.55 + Math.sin(f / 6) * 0.08; const buzz = f % 45 < 6 ? Math.sin(f * 3) * 6 : 0;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#1A237E" />
+      <rect x={640} y={300} width={300} height={360} fill="#0D1440" stroke={OL} strokeWidth={SW} /><circle cx={800} cy={420} r={60} fill="#FFF59D" /><circle cx={825} cy={405} r={55} fill="#0D1440" />
+      {[0, 1, 2, 3, 4].map(i => <circle key={i} cx={680 + i * 55} cy={560 - (i % 2) * 60} r={4} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f / 8 + i)} />)}
+      <g transform="translate(250,420)"><circle r={110} fill="#fff" stroke={OL} strokeWidth={SW} /><text y={20} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={58} fill={OL}>{opt?.time || '11:47'}</text><text y={70} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={28} fill="#D7263D">PM</text></g>
+      <rect x={60} y={1150} width={960} height={420} rx={30} fill="#5D4037" stroke={OL} strokeWidth={SW} />
+      <rect x={90} y={1080} width={900} height={200} rx={40} fill="#E8EAF6" stroke={OL} strokeWidth={SW} />
+      <rect x={110} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} /><rect x={700} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(810,1010)"><ellipse rx={95} ry={110} fill="#D9A07A" stroke={OL} strokeWidth={SW} /><path d="M-95,-10 Q-110,-120 0,-120 Q110,-120 95,-10 Q60,-70 0,-70 Q-60,-70 -95,-10" fill={OL} /><path d="M-45,0 q15,10 30,0 M15,0 q15,10 30,0" stroke={OL} strokeWidth={6} fill="none" /><text x={110} y={-90} fontFamily="Poppins" fontWeight={900} fontSize={50} fill="#C5CAE9">z z</text></g>
+      <path d="M90,1180 Q540,1120 990,1180 L990,1300 L90,1300 Z" fill="#7986CB" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(330,980)"><ellipse cx={0} cy={0} rx={160} ry={120} fill="#FFF59D" opacity={glow} /></g>
+      <Person x={300} y={1720} s={0.9} mood="worry" look={H} armR={-150 + buzz} armL={-140} hold="phone" />
+      <g transform={`translate(${420 + buzz},760)`}><rect width={250} height={90} rx={20} fill="#25D366" stroke={OL} strokeWidth={5} /><text x={125} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">+{Math.min(99, 12 + Math.floor(f / 6))} msg</text></g>
+    </svg>;
+  }
+  if (kind === 'dinner') {
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#FFE0B2" /><rect x={0} y={1250} width={1080} height={670} fill="#BCAAA4" stroke={OL} strokeWidth={SW} />
+      <rect x={380} y={360} width={320} height={240} fill="#FFF8E1" stroke={OL} strokeWidth={SW} /><path d="M400,580 L520,460 L600,540 L680,480 L680,580 Z" fill="#AED581" />
+      <circle cx={540} cy={240} r={40} fill="#FFF59D" stroke={OL} strokeWidth={5} /><path d="M540,200 L540,120" stroke={OL} strokeWidth={6} />
+      <Person x={250} y={1560} s={0.75} mood="worry" t0={4} look={{skin: '#D9A07A', saree: '#C1121F', hair: OL}} armR={20} armL={-20} />
+      <Person x={820} y={1560} s={0.75} mood="worry" t0={11} look={{skin: '#D9A07A', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, kid: true}} armR={10} />
+      <Person x={540} y={1640} s={0.85} mood="worry" talk look={H} armR={-120} armL={20} hold="phone" />
+      <rect x={60} y={1300} width={960} height={60} rx={14} fill="#8D6E63" stroke={OL} strokeWidth={SW} /><rect x={110} y={1360} width={40} height={300} fill="#6D4C41" /><rect x={930} y={1360} width={40} height={300} fill="#6D4C41" />
+      {[200, 420, 660, 860].map((x, i) => <g key={i}><ellipse cx={x} cy={1290} rx={80} ry={22} fill="#fff" stroke={OL} strokeWidth={5} /><ellipse cx={x} cy={1282} rx={50} ry={12} fill={['#FFB74D', '#FFF176', '#A1887F', '#FFB74D'][i]} />
+        <path d={`M${x - 20},${1250 - (f % 40)} q10,-20 0,-40`} stroke="#fff" strokeWidth={5} fill="none" opacity={i === 2 ? 0 : 0.7} /></g>)}
+      <g transform="translate(540,1180)"><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#1E88E5">❄ खाना ठंडा</text></g>
+    </svg>;
+  }
+  if (kind === 'chatfull') {
+    const chat = opt?.chat || [];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#ECE5DD" />
+      {Array.from({length: 40}, (_, i) => <circle key={i} cx={(i * 137) % 1080} cy={(i * 263) % 1920} r={8} fill="#D9D2C9" />)}
+      <rect x={0} y={0} width={1080} height={300} fill="#075E54" /><circle cx={120} cy={210} r={50} fill="#B2DFDB" stroke="#fff" strokeWidth={4} />
+      <text x={200} y={205} fontFamily="Poppins" fontWeight={800} fontSize={50} fill="#fff">{opt?.sign || 'Customer'}</text><text x={200} y={255} fontFamily="Poppins" fontSize={32} fill="#C8E6C9">{f % 60 < 30 ? 'typing…' : 'online'}</text>
+      {chat.map((m, i) => { const d = 8 + i * 22; const p = spring({frame: f - d, fps, config: {damping: 12}}); const me = m.from === 'b'; const y = 400 + i * 230;
+        return <g key={i} transform={`translate(${me ? 80 : 1000},${y}) scale(${p})`}>
+          <rect x={me ? 0 : -820} y={0} width={820} height={180} rx={36} fill={me ? '#fff' : '#DCF8C6'} stroke={OL} strokeWidth={5} />
+          <foreignObject x={me ? 30 : -790} y={20} width={760} height={150}><div style={{fontFamily: 'Poppins', fontWeight: 700, fontSize: 46, color: '#111', lineHeight: 1.2}}>{m.t}</div></foreignObject>
+          {!me && <text x={-70} y={160} fontFamily="Poppins" fontSize={34} fill="#34B7F1">✓✓</text>}</g>; })}
+      <rect x={0} y={1720} width={1080} height={200} fill="#F0F0F0" /><rect x={40} y={1760} width={860} height={110} rx={55} fill="#fff" stroke="#ccc" strokeWidth={4} /><circle cx={980} cy={1815} r={60} fill="#25D366" />
+    </svg>;
+  }
+  if (kind === 'clock') {
+    const sp = f * 18;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#263238" />
+      {Array.from({length: 12}, (_, i) => <rect key={i} x={0} y={i * 160} width={1080} height={80} fill="#2E3B42" />)}
+      <g transform="translate(540,800)"><circle r={330} fill="#fff" stroke={OL} strokeWidth={14} />
+        {Array.from({length: 12}, (_, i) => <rect key={i} x={-6} y={-300} width={12} height={40} fill={OL} transform={`rotate(${i * 30})`} />)}
+        <rect x={-10} y={-200} width={20} height={200} rx={10} fill={OL} transform={`rotate(${sp / 12})`} /><rect x={-6} y={-280} width={12} height={280} rx={6} fill="#D7263D" transform={`rotate(${sp})`} /><circle r={22} fill={OL} /></g>
+      {[0, 1, 2].map(i => { const t = ((f + i * 20) % 60) / 60; return <g key={i} transform={`translate(${200 + i * 340},${1300 + t * 300}) rotate(${t * 60})`} opacity={1 - t}><rect x={-80} y={-90} width={160} height={180} fill="#fff" stroke={OL} strokeWidth={6} /><rect x={-80} y={-90} width={160} height={50} fill="#D7263D" /><text y={50} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill={OL}>{18 + i}</text></g>; })}
+      <text x={540} y={1250} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={80} fill="#FFD600">{opt?.sign || 'समय निकल रहा है'}</text>
+    </svg>;
+  }
+  if (kind === 'chart') {
+    const bars = opt?.bars || [{l: 'पहले', v: 30, tone: 'loss'}, {l: 'अब', v: 90, tone: 'gain'}];
+    const max = Math.max(...bars.map(b => b.v)); const W = 760 / bars.length;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#FAFAFA" />
+      {Array.from({length: 9}, (_, i) => <path key={i} d={`M140,${600 + i * 110} L980,${600 + i * 110}`} stroke="#E0E0E0" strokeWidth={4} />)}
+      <path d="M140,560 L140,1500 L980,1500" stroke={OL} strokeWidth={10} fill="none" />
+      {bars.map((b, i) => { const p = interpolate(spring({frame: f - 10 - i * 12, fps, config: {damping: 14}}), [0, 1], [0, 1]); const h = (b.v / max) * 820 * p; const x = 180 + i * W;
+        const c = b.tone === 'gain' ? '#0FA958' : b.tone === 'loss' ? '#B00020' : '#3FA7D6';
+        return <g key={i}><rect x={x} y={1500 - h} width={W - 60} height={h} fill={c} stroke={OL} strokeWidth={6} />
+          <text x={x + (W - 60) / 2} y={1480 - h - 20} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={64} fill={c}>{Math.round(b.v * p)}</text>
+          <text x={x + (W - 60) / 2} y={1580} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={48} fill={OL}>{b.l}</text></g>; })}
+      <Person x={900} y={1880} s={0.55} mood={bars[bars.length - 1].tone === 'gain' ? 'happy' : 'worry'} look={H} armR={-150} />
+    </svg>;
+  }
+  if (kind === 'money') {
+    const out = opt?.dir !== 'in';
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={out ? '#FFEBEE' : '#E8F5E9'} />
+      <g transform="translate(540,1300)"><rect x={-220} y={-140} width={440} height={280} rx={40} fill="#6D4C41" stroke={OL} strokeWidth={SW} /><rect x={60} y={-50} width={180} height={100} rx={30} fill="#8D6E63" stroke={OL} strokeWidth={SW} /><circle cx={130} cy={0} r={18} fill="#FFD600" /></g>
+      {Array.from({length: 10}, (_, i) => { const t = ((f * 1.2 + i * 14) % 90) / 90; const sx = 540 + (i - 5) * 30, sy = 1250; const ex = 540 + (i - 5) * 150 + Math.sin(i) * 80, ey = 200 + (i % 3) * 120;
+        const [x, y] = out ? [sx + (ex - sx) * t, sy + (ey - sy) * t] : [ex + (sx - ex) * t, ey + (sy - ey) * t];
+        return <g key={i} transform={`translate(${x},${y}) rotate(${t * 360 * (i % 2 ? 1 : -1)})`} opacity={out ? 1 - t * 0.6 : 0.4 + t * 0.6}><rect x={-90} y={-45} width={180} height={90} rx={8} fill="#A5D6A7" stroke={OL} strokeWidth={5} /><text y={18} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={48} fill="#1B5E20">₹</text></g>; })}
+      <Person x={540} y={1880} s={0.7} mood={out ? 'shock' : 'happy'} look={H} armL={-150} armR={-150} />
+    </svg>;
+  }
+  if (kind === 'split') {
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />
+      <text x={270} y={560} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill="#B00020">{opt?.left || 'पहले'}</text>
+      <text x={810} y={560} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill="#0FA958">{opt?.right || 'अब'}</text>
+      <Files x={110} y={1500} n={12} /><Files x={300} y={1500} n={8} seed={2} />
+      <Person x={270} y={1800} s={0.8} mood="worry" look={H} armR={-150 + Math.sin(f / 3) * 15} armL={-30} hold="paper" />
+      <Person x={810} y={1800} s={0.8} mood="happy" talk look={H} armR={-120} armL={20} hold="phone" />
+      <rect x={530} y={0} width={20} height={1920} fill={OL} transform={`translate(${Math.sin(f / 20) * 4},0)`} />
+      <g transform={`translate(540,${960 + Math.sin(f / 10) * 10})`}><circle r={70} fill="#FFD600" stroke={OL} strokeWidth={SW} /><text y={22} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={60} fill={OL}>VS</text></g>
     </svg>;
   }
   return null;

@@ -186,7 +186,20 @@
    "voice": "sarvam"
   }
  ],
- "pending_post": [],
+ "pending_post": {
+  "name": "Reel87_Pharma",
+  "slot": "12:30",
+  "spec": "specs/r87.json",
+  "video": "https://couperai.github.io/couper-reels/reels/Reel87_Pharma.mp4",
+  "cover": "https://couperai.github.io/couper-reels/thumbs/Reel87_Pharma_cover.jpg",
+  "caption_from": "spec caption",
+  "qa": "PASS",
+  "topic": 89,
+  "after_post": {
+   "next_reel": 88,
+   "next_topic": 90
+  }
+ },
  "yt_pending": {
   "reel": 69,
   "name": "Reel69_Surat_Textile",

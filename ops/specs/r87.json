@@ -1,0 +1,17 @@
+{"template":"toon","theme":"cyan","capStyle":"box","cover_t":1.5,
+"caption":"POV: raat 11:47… aur phone par 19 naye order 😩 | Pharma distributor WhatsApp order → invoice automation\n\nIndore ke medicine distributor Jain ji: din bhar retailers ke WhatsApp order, raat ko bill banana… aur khana roz thanda 🍽️\nHar order mein 40 minute, galti alag 💸\nTWIST: retailer ko bas itna chahiye tha — order bhejo, bill turant aa jaaye ✅\n\n✅ Couper Ai ne kya kiya:\n1️⃣ WhatsApp order padh kar stock check + invoice 30 second mein 📄\n2️⃣ Payment pending ka vinamra reminder 🔔\n3️⃣ Malik ko raat 9 baje roz ki summary 📊\n\n📈 Nateeja: orders/din 35 se 120, aur Jain ji 8 baje ghar par khane ki table par 🏠\n\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aap raat ko kitne baje tak order ka kaam karte ho? Comment karo 👇 (aur us dost ko tag karo jo bhi yahi karta hai 😅)\n👇 Ya comment karo \"ORDER\" + aapka shehar, demo bhejenge.\n📞 WhatsApp: 96755 47948 | Ankita AI: 94294 91139\n🌐 couperai.in\n\n#PharmaDistributor #MedicalDistributor #Pharma #Indore #MedicalStore #Distributor #B2B #MSME #whatsappautomation #CouperAi #reelsindia #smallbusinessindia",
+"scenes":[
+{"art":"night","opt":{"look":"shopkeeper","time":"11:47"},"head":"POV 😩","headTone":"red","move":"in",
+ "cap":"POV: *रात *11:47... बीवी सो गई, और आप अभी भी ~WhatsApp पर order लिख रहे हो।","say":"पीओवी: रात के ग्यारह बजकर सैंतालीस मिनट... बीवी सो गई, और आप अभी भी व्हाट्सऐप पर ऑर्डर लिख रहे हो।"},
+{"art":"dinner","opt":{"look":"shopkeeper"},"head":"खाना फिर ठंडा 😔","headTone":"red","move":"left",
+ "cap":"Indore के Jain जी, medicine distributor... रोज़ खाने की table पर भी phone।","say":"इंदौर के जैन जी, दवाइयों के डिस्ट्रीब्यूटर... रोज़ खाने की टेबल पर भी फ़ोन हाथ में।"},
+{"art":"clock","opt":{"sign":"हर order = 40 मिनट"},"head":"⏰ टाइम गया","headTone":"red","move":"in","shake":true,
+ "cap":"हर order में ~40 ~मिनट: stock देखो, bill बनाओ, भेजो... और गलती अलग।","say":"हर ऑर्डर में चालीस मिनट: स्टॉक देखो, बिल बनाओ, भेजो... और ग़लती अलग।"},
+{"art":"twist","opt":{"look":"shopkeeper"},"head":"TWIST 😳","headTone":"yel","move":"in","shake":true,
+ "cap":"Twist ये है... retailer को बात नहीं करनी थी। बस *order *भेजो, *bill *आ *जाए।","say":"ट्विस्ट ये है... रिटेलर को बात नहीं करनी थी। बस ऑर्डर भेजो, और बिल तुरंत आ जाए।"},
+{"art":"chatfull","opt":{"sign":"Sharma Medical","chat":[{"from":"c","t":"Bhaiya 20 strip Dolo, 10 Pan-D"},{"from":"b","t":"Stock ✅ Invoice bhej diya 📄"},{"from":"b","t":"#2231 • ₹4,860 • Pay link 👇"}]},"head":"30 sec में ✅","headTone":"green","move":"in",
+ "cap":"अब Couper Ai WhatsApp order पढ़कर *stock check और *invoice *30 *second में भेजता है।","say":"अब कूपर एआई व्हाट्सऐप ऑर्डर पढ़कर स्टॉक चेक करता है, और इनवॉइस तीस सेकंड में भेज देता है।"},
+{"art":"chart","opt":{"look":"shopkeeper","bars":[{"l":"पहले","v":35,"tone":"loss"},{"l":"अब","v":120,"tone":"gain"}]},"head":"Orders / दिन 📈","headTone":"green","move":"out",
+ "cap":"नतीजा: orders रोज़ *35 *से *120... और Jain जी 8 बजे *घर *पर।","say":"नतीजा: ऑर्डर रोज़ पैंतीस से एक सौ बीस... और जैन जी आठ बजे घर पर, गरम खाने के साथ।"},
+{"art":"phone","opt":{"look":"shopkeeper"},"dark":true,"move":"in","cta":{"kw":"ORDER","q":"रात कितने बजे तक काम?","contacts":[{"l":"WhatsApp","n":"96755 47948"},{"l":"Ankita AI","n":"94294 91139"}]},
+ "cap":"आप भी रात तक order लिखते हो? Comment करो *ORDER + शहर।","say":"आप भी रात तक ऑर्डर लिखते हो? कमेंट करो ऑर्डर, और अपना शहर लिखो।"}]}

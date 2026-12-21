@@ -83,8 +83,8 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
   const ent = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.8}});
   const squash = 1;
   const geo = mode === 'center' ? {w: 820, h: 1180, right: 130, bottom: 120} : mode === 'left' ? {w: 560, h: 820, right: 470, bottom: 150} : {w: 560, h: 820, right: -30, bottom: 150};
-  const fromX = mode === 'left' ? -140 : 140;
-  const talkY = -a * 5, talkS = 1 + a * 0.01, talkR = (a2 - a) * 4 + Math.sin(f / 25) * 0.4;
+  const fromX = mode === 'left' ? -50 : 50;
+  const talkY = -a * 2, talkS = 1 + a * 0.004, talkR = (a2 - a) * 1.2;
   const arms: Record<string, [number, number]> = {worry: [20, -20], shock: [-150, 150], point: [20, -165], happy: [30, -140], think: [20, -120], phone: [20, -120], celebrate: [-150, 150]};
   const [aL, aR] = arms[pose] || arms.happy;
   return <>

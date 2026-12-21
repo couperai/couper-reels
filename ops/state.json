@@ -1,6 +1,6 @@
 {
- "next_topic": 89,
- "next_reel": 87,
+ "next_topic": 90,
+ "next_reel": 88,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -186,20 +186,6 @@
    "voice": "sarvam"
   }
  ],
- "pending_post": {
-  "name": "Reel87_Pharma",
-  "slot": "12:30",
-  "spec": "specs/r87.json",
-  "video": "https://couperai.github.io/couper-reels/reels/Reel87_Pharma.mp4",
-  "cover": "https://couperai.github.io/couper-reels/thumbs/Reel87_Pharma_cover.jpg",
-  "caption_from": "spec caption",
-  "qa": "PASS",
-  "topic": 89,
-  "after_post": {
-   "next_reel": 88,
-   "next_topic": 90
-  }
- },
  "yt_pending": {
   "reel": 69,
   "name": "Reel69_Surat_Textile",
@@ -264,6 +250,7 @@
   "Reel84 CharDham 20 Dec 20:30 toon IG 18082106411448756 FB 112922483752246_1504208521892056",
   "Reel85 Interior 20 Dec 22:00 toon IG 18352412896248580 FB 112922483752246_1504290775217164",
   "Reel86 Factory 21 Dec 07:30 toon IG 18001324947109934 FB 112922483752246_1504658715180370",
-  "Hire06 Agra 21 Dec ~10:00 toon IG 18490018609119761 FB 112922483752246_1504764688503106"
+  "Hire06 Agra 21 Dec ~10:00 toon IG 18490018609119761 FB 112922483752246_1504764688503106",
+  "Reel87 Pharma 21 Dec 12:30 toon relatable IG 18358482259282795 FB 112922483752246_1504870598492515"
  ]
 }

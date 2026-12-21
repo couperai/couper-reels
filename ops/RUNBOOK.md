@@ -178,3 +178,4 @@ New art opts: night{time}, chatfull{sign,chat[]}, clock{sign}, chart{bars[{l,v,t
   * build.py now deletes cached voice when the 'say' text changed (cache had re-used old POV audio). If you ever edit a spec's say text manually, also rm -rf v_<name>.
   * VISIBLE motion (Toon.tsx): headline SLAM (huge centre word, background dims, flies to top), story tracker chips top-right (समस्या → Twist → हल → नतीजा), radial speed lines on twist/shake scenes, hand-drawn circle drawing around badges, stronger zoom, social buttons on CTA (❤️ Like 💬 Comment 🔁 Share ➕ Follow).
   * EVERY reel CTA voice line must end with: comment KEYWORD + shehar, "us dost ko share karo jo yahi karta hai", "aise tareekon ke liye page ko follow karo". Caption too (+ "➕ FOLLOW karo @couper_ai_in").
+- 21 Dec 12:25 user: "character itna mat hilao… bas thoda movement aur sync" → presenter motion toned down (talk bob 5px, scale 1%, tiny tilt, short 140px fade-slide entrance, no squash). Keep it subtle.

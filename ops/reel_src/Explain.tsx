@@ -81,15 +81,15 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
   const a = amp ? (amp[Math.min(amp.length - 1, f)] || 0) : 0.5 + 0.5 * Math.sin(f / 3);
   const a2 = amp ? (amp[Math.min(amp.length - 1, f + 2)] || 0) : a;
   const ent = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.8}});
-  const squash = 1 + 0.08 * Math.max(0, 1 - f / 8) * Math.sin(f * 1.4);
+  const squash = 1;
   const geo = mode === 'center' ? {w: 820, h: 1180, right: 130, bottom: 120} : mode === 'left' ? {w: 560, h: 820, right: 470, bottom: 150} : {w: 560, h: 820, right: -30, bottom: 150};
-  const fromX = mode === 'left' ? -900 : 900;
-  const talkY = -a * 16, talkS = 1 + a * 0.035, talkR = (a2 - a) * 30 + Math.sin(f / 19) * 1.2;
+  const fromX = mode === 'left' ? -140 : 140;
+  const talkY = -a * 5, talkS = 1 + a * 0.01, talkR = (a2 - a) * 4 + Math.sin(f / 25) * 0.4;
   const arms: Record<string, [number, number]> = {worry: [20, -20], shock: [-150, 150], point: [20, -165], happy: [30, -140], think: [20, -120], phone: [20, -120], celebrate: [-150, 150]};
   const [aL, aR] = arms[pose] || arms.happy;
   return <>
     <div style={{position: 'absolute', right: geo.right, bottom: geo.bottom, width: geo.w, height: geo.h, transformOrigin: 'bottom center',
-      transform: `translateX(${(1 - ent) * fromX}px) translateY(${talkY}px) scale(${talkS * squash}, ${talkS / squash}) rotate(${talkR}deg)`,
+      opacity: Math.min(1, f / 6), transform: `translateX(${(1 - ent) * fromX}px) translateY(${talkY}px) scale(${talkS * squash}, ${talkS / squash}) rotate(${talkR}deg)`,
       filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.35))'}}>
       {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom'}} />
         : <svg width={geo.w} height={geo.h} viewBox="0 0 520 760"><Person x={260} y={1000} s={1.0} mood={pose === 'point' ? 'happy' : pose} talk look={LOOKS[look] || LOOKS.young} armL={aL} armR={aR} /></svg>}

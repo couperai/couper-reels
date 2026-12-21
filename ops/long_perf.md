@@ -39,3 +39,4 @@ tgbslRjnLrs 4 views (+1 in 48 h after v4) -> thumb v5 FREE ("FEES KA TENSION? / 
 p87BqoALu9U (L5) 2 views in ~64 h -> thumb v2 FREE ("ZOMATO 30% LE GAYA / APNA WHATSAPP ORDER / PAISA BACHA!") + title "Zomato Ko 30% Commission Kyun Dein? Apna WhatsApp Order System Banao 🍛 (Hindi)".
 mk.py improved: character crop now shows face, text auto-shrinks to fit.
 WARNING: Windsor YouTube API quota hit at 10:20 IST — today's Monday long upload (11:30 chain) may fail.
+- L7 Google reviews built 21 Dec 13:12 (2:20), free avatar thumbnail long/L7_google_reviews.jpg. Upload FAILED 13:33: Windsor YouTube 1/day limit already used today (another session). Retry scheduled 22 Dec 13:40 (publish 22 Dec 18:00).

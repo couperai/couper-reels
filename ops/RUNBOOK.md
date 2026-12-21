@@ -191,3 +191,10 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 - Avatar must never be hidden: Explain.tsx v2 keeps presenter above caption+chip (bottom 235) and below the window card (window top 580, h 500). Center mode hides the chip. Check stills: face + full hoodie visible, nothing over him.
 - Branding in every reel: top brand bar "CA · COUPER AI TECHNOLOGIES · couperai.in" (built into Explain.tsx).
 - Last scene CTA always has a follow gift (cta.gift). Topic/partner reels: default 'Follow करो + DM "AUDIT" → FREE AI Business Audit'. Hiring: 'Follow करो → रोज़ FREE sales + AI tips'. Put the same gift line in the caption.
+
+## ★★★ 21 Dec 22:46 user: avatar "aadha adhura" + plain Explain reels stuck at ~100 views → NEW STYLE "ToonHost"
+- ALL reels (topic/hiring/partner): "template":"toon" + "presenter":"ankit" (Toon.tsx full-bleed animated cartoon scenes — the style that got ~1000 views — plus Host.tsx FULL-BODY Ankit avatar: waist-up sheet + code-drawn jeans/sneakers, ground shadow, subtle talk bob only).
+- Per scene: "pose" by expression, "side" l/r alternating (captions go to the other side), short "bubble". CTA scene: host right, "gift" in cta (FREE AI Audit / for hiring: roz FREE sales + AI tips).
+- Brand bar "CA · COUPER AI TECHNOLOGIES" + story tracker on top (auto with presenter). 4 rotating transitions (flash / skew wipe / circle / whip-blur), SLAM heads, speed lines, badges with count-up, emoji fx.
+- Explain template is retired for posting (user said too plain).
+- Sample Reel91 (topic 93 PG/hostel) = state.pending_post for 07:30 22 Dec. If user replied with changes, apply them first; if no reply, post it (it fixes what he asked) and tell him.

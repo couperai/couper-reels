@@ -258,5 +258,12 @@
   "Hire06 Agra 21 Dec ~10:00 toon IG 18490018609119761 FB 112922483752246_1504764688503106",
   "Reel87 Pharma 21 Dec 12:30 toon relatable IG 18358482259282795 FB 112922483752246_1504870598492515",
   "Reel88 RateList avatar 21 Dec ~15:30 IG 18120620459124606 FB 112922483752246_1505000361812872"
- ]
+ ],
+ "pending_post": {
+  "name": "Reel91_Ankit",
+  "spec": "specs/r91.json",
+  "topic": 93,
+  "slot": "07:30 22 Dec",
+  "note": "new full-body ToonHost style sample, shown to user 21 Dec 22:55"
+ }
 }

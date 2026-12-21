@@ -218,3 +218,7 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
   av_orange_half (neutral thumbs explain think shrug angry celebrate laptop phone)
   av_black_half  (neutral thumbs explain think shrug angry celebrate)
 - Use as-is, nothing added. Spec: "template":"kinetic", "presenter":"av_…"; pose per scene by expression (Kinetic resolves aliases, e.g. phone→explain on full packs). Pick the pack that suits the script (laptop/phone stories → av_orange_half; hiring → full body), otherwise rotate state.presenter_rotation each reel (presenter_next). Never mix two packs or add cartoon people in one reel.
+
+## ★ 22 Dec 00:26 user approved Kinetic + 3D avatar ("Done") — backgrounds must be WHITE + LIGHT NAVY
+- Kinetic.tsx now uses only light palettes (white → light navy tints, navy/blue accents, dark navy text, green/red numbers). Do not bring back the dark gradients.
+- Reel91 (light version) is approved for 07:30 22 Dec — post it as is.

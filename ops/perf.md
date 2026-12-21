@@ -78,3 +78,6 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 - Cause found: Explain frame 0 was almost empty (title + avatar faded in over the first frames) → the first frame people see in feed had no hook.
 - Fix in Reel89: scene 1 title + avatar fully visible from frame 0. Re-check skip rate for Reel89 vs Reel88 tomorrow.
 - 21 Dec 20:30 Reel89_Ankit (topic 91 payment pending) IG 18118424345580722 FB 112922483752246_1505253431787565 (YouTube skipped: daily upload limit used)
+## 21 Dec 21:20 check
+- No new numbers yet (Reel89 is <1 h old); 19:55 analysis still holds. Keep frame-0 hook fix; compare skip Reel88/89/90 on 22 Dec morning run.
+- 21 Dec 22:00 Reel90_Ankit (topic 92 preschool) IG 18000717092841120 FB 112922483752246_1505338108445764 (YouTube skipped: daily limit)

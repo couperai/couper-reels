@@ -82,7 +82,7 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
   const a2 = amp ? (amp[Math.min(amp.length - 1, f + 2)] || 0) : a;
   const ent = spring({frame: f, fps, config: {damping: 11, stiffness: 140, mass: 0.8}});
   const squash = 1;
-  const geo = mode === 'center' ? {w: 820, h: 1180, right: 130, bottom: 120} : mode === 'left' ? {w: 560, h: 820, right: 470, bottom: 150} : {w: 560, h: 820, right: -30, bottom: 150};
+  const geo = mode === 'center' ? {w: 760, h: 1020, right: 160, bottom: 120} : mode === 'left' ? {w: 560, h: 820, right: 470, bottom: 150} : {w: 560, h: 820, right: -30, bottom: 150};
   const fromX = mode === 'left' ? -50 : 50;
   const talkY = -a * 2, talkS = 1 + a * 0.004, talkR = (a2 - a) * 1.2;
   const arms: Record<string, [number, number]> = {worry: [20, -20], shock: [-150, 150], point: [20, -165], happy: [30, -140], think: [20, -120], phone: [20, -120], celebrate: [-150, 150]};
@@ -94,7 +94,7 @@ const Presenter: React.FC<{pose: string; bubble?: string; look: string; src?: st
       {src ? <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'bottom'}} />
         : <svg width={geo.w} height={geo.h} viewBox="0 0 520 760"><Person x={260} y={1000} s={1.0} mood={pose === 'point' ? 'happy' : pose} talk look={LOOKS[look] || LOOKS.young} armL={aL} armR={aR} /></svg>}
     </div>
-    {bubble && <div style={{position: 'absolute', right: mode === 'center' ? 560 : mode === 'left' ? 120 : 360, bottom: mode === 'center' ? 1180 : 860,
+    {bubble && <div style={{position: 'absolute', right: mode === 'center' ? 560 : mode === 'left' ? 120 : 360, bottom: mode === 'center' ? 1060 : 860,
       transform: `scale(${spring({frame: f - 12, fps, config: {damping: 8}})}) rotate(-3deg)`, transformOrigin: 'bottom right',
       background: '#111', color: '#fff', border: '4px solid #FF7A1A', borderRadius: 22, padding: '14px 26px', fontFamily: S, fontWeight: 800, fontSize: 40, whiteSpace: 'nowrap', boxShadow: '0 10px 0 rgba(0,0,0,0.3)'}}>
       {bubble}

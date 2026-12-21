@@ -15,3 +15,4 @@
 - 2026-12-21 11:20: Reel87 rebuilt with fresh voice (no POV), headline slam, story tracker, speed lines, badge circle, CTA social buttons + spoken follow/share/comment ask.
 - 2026-12-21 Partner03 (14:00): FIRST avatar reel posted (explain + Ankit presenter, cyan accent, subtle talk-sync).
 - 2026-12-21 Reel88 (Rate list, 15:30): first TOPIC reel with Ankit avatar (explain, pink accent). RULE: never post until a fresh 'date' check shows >= slot time (background-moved wait loops caused early posts).
+- 21 Dec Hire07: v2 layout — avatar never covered (above caption/chip, below window), COUPER AI TECHNOLOGIES brand bar, CTA follow gift box

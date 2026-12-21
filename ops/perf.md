@@ -70,3 +70,4 @@ Baseline R72–R75 (old open-loop, Bold): 186–497 views, 0 comments.
 VERDICT: twist storytelling + Toon is a clear win (2–6x views, longer watch, first comments/shares) → KEEP twist for all reels + long videos. Do NOT revert.
 Comment lever: CTA question sticker + number-question in caption got the first real comments (Partner02: 4). Keep on every reel.
 Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if it stays lowest for 3 days.
+- 21 Dec 18:00 Hire07_Patna (Explain v2: avatar fully visible, brand bar, follow gift) IG 18105852011559300 FB 112922483752246_1505115171801391

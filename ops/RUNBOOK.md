@@ -186,3 +186,8 @@ Use template "explain" with "presenter":"ankit" (poses in reel/public/ankit: poi
 ## ★★ 21 Dec 13:17 LOCK (user: "ab sare character wale reels upload karoge") ★★
 ALL reels (5 topic + 2 hiring + 1 partner) = template "explain" + "presenter":"ankit" (Ankit avatar talking to camera, subtle movement only).
 Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan, #FF4FA3 pink, #12B76A green, #FFC300 yellow), mix dark/light scenes, use different diagram kinds (calls, stat, flow, bars, list, big) — never the same scene sequence twice in a row; poses by expression; first-person relatable script; end with comment + share + follow. Toon template only as fallback.
+
+## ★★ 21 Dec 17:39 user rule (Explain v2, applies to EVERY reel)
+- Avatar must never be hidden: Explain.tsx v2 keeps presenter above caption+chip (bottom 235) and below the window card (window top 580, h 500). Center mode hides the chip. Check stills: face + full hoodie visible, nothing over him.
+- Branding in every reel: top brand bar "CA · COUPER AI TECHNOLOGIES · couperai.in" (built into Explain.tsx).
+- Last scene CTA always has a follow gift (cta.gift). Topic/partner reels: default 'Follow करो + DM "AUDIT" → FREE AI Business Audit'. Hiring: 'Follow करो → रोज़ FREE sales + AI tips'. Put the same gift line in the caption.

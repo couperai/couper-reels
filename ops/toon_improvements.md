@@ -18,3 +18,4 @@
 - 21 Dec Hire07: v2 layout — avatar never covered (above caption/chip, below window), COUPER AI TECHNOLOGIES brand bar, CTA follow gift box
 - 21 Dec Reel89: frame-0 hook — scene 1 title + avatar on screen from the first frame (was blank fade-in; avatar reels had skip 0.47–0.72 vs Toon 0.33)
 - 21 Dec Reel90: layout variety — avatar switches to the LEFT side in scenes 3 & 5 (chip moves right so nothing covers him); new yellow accent
+- 22 Dec Reel94: frame-0 graphic + concrete-moment hook (no 'bhai sach batana' opener)

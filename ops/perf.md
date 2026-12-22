@@ -88,3 +88,8 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 - 22 Dec 14:00 Partner04_Ankit (kinetic, av_black_full) Poster post 21 scheduled, caption verified.
 - 22 Dec 15:30 slot MISSED (14:50 run was interrupted by a tool approval + worker restart). 18:00 Hire09_Bareilly (av_orange_full) Poster post 23 scheduled, caption verified. Stat ring font fixed (number fits ring).
 - 22 Dec 20:30 Reel93_Ankit (topic 95 physio, av_black_half) Poster post 26 scheduled (IG+FB+YT), caption verified. Fixes: compare bars shorter so the big number never hits a 2-line title; half-body thumb avatar smaller so text pill stays clear.
+## 22 Dec 21:20 analysis (Couper Poster post_stats)
+- Reel91 PG (first Kinetic+3D, ~14 h): IG 131 views, 3-s skip 60%, avg watch 7.3 s of 36 s (20%), 1 like; FB 1 view; YT 5.
+- Still far below the old Toon reels (~1,000 views, skip ~33%). Problem = first 1–3 s.
+- Fixes in Reel94 (topic 96 showroom): scene-1 graphic fully built on frame 0 (WhatsApp messages already visible), hook opens on a concrete time "रात 10:47" + real customer message instead of "भाई, सच बताना…", no emoji in titles, CTA keyword auto-fits. Compare Reel94 skip vs Reel91–93 tomorrow.
+- 22 Dec 22:00 Reel94_Ankit Poster post 28 scheduled (IG+FB+YT), caption verified.

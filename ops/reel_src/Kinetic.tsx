@@ -61,7 +61,7 @@ const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]; pack: 
   const src = resolvePose(pack, pose); const full = pack.includes('full');
   const ar = (AR as Record<string, number>)[src] || 1.58;
   if (full) {
-    const h = 920; const w = h / ar;
+    const h = Math.min(920, 440 * ar); const w = h / ar;
     return <>
       <div style={{position: 'absolute', bottom: 22, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w * 0.8, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.38)', filter: 'blur(7px)', marginLeft: w * 0.1, transform: `translateX(${side === 'r' ? -w * 0.1 : w * 0.1}px)`}} />
       <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: 34, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w, height: h,
@@ -199,7 +199,7 @@ export type KThumbProps = {presenter?: string; pose?: string; l1: string; l2?: s
 export const KThumb: React.FC<KThumbProps> = (p) => {
   const pack = p.presenter || 'av_orange_full'; const src = resolvePose(pack, p.pose || 'shock');
   const ar = (AR as Record<string, number>)[src] || 1.58; const full = pack.includes('full');
-  const w = full ? Math.min(940 / ar, 560) : Math.min(1000 / ar, 700); const h = w * ar;
+  const w = full ? Math.min(820 / ar, 500) : Math.min(1000 / ar, 700); const h = w * ar;
   const bc = p.tone === 'gain' ? GREEN : RED;
   return <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%)', overflow: 'hidden'}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}>

@@ -194,7 +194,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 9,
+ "hire_next": 10,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -239,7 +239,7 @@
   },
   "Partner04_Ankit 22 Dec Poster post 21"
  ],
- "hire_city_next": 7,
+ "hire_city_next": 8,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },

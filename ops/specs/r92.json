@@ -1,0 +1,140 @@
+{
+"template": "kinetic",
+"presenter": "av_orange_half",
+"palette": 2,
+"cover_t": 1.2,
+"thumb": {
+"pose": "shrug",
+"l1": "Package लिया...",
+"l2": "फिर ग़ायब? 🤷",
+"badge": "60% वापस नहीं आए",
+"tone": "loss",
+"emoji": "🌿"
+},
+"caption": "Ayurveda / Wellness Centre Owner? Client ne 21-din ka package liya… aur 1 hafte baad gayab 🌿😩 | Wellness Client Follow-up WhatsApp Automation 🤖\n\n🧘 Panchakarma, weight loss, skin ya hair therapy — pehle hafte client josh mein aata hai… phir session miss, phir gayab 💸\n😳 TWIST: Client ko therapy pasand thi — bas kisi ne yaad nahi dilaya ki agla session kab hai, aur ghar par kya karna hai!\n\n✅ Couper Ai Wellness Automation kya karta hai:\n📅 Har session se ek din pehle WhatsApp reminder + time confirm\n🥗 Har din chhota sa diet / routine tip, client ke plan ke hisaab se\n📊 Progress check: \"Aaj kaisa feel ho raha hai?\" — jawab seedha aapke dashboard mein\n🔔 Session miss hua? Ankita AI khud call karke naya slot book karti hai\n🔁 Package khatam hone se pehle renewal offer apne aap\n\n🛠️ Hum template product nahi bechte – aapke Ayurveda / wellness centre ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke 10 clients mein se kitne package poora karte hain? Comment karo 👇\n🔁 Share karo kisi wellness / Ayurveda / spa owner ko | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"WELLNESS\" + aapka shehar, demo bhejenge\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#Ayurveda #AyurvedaClinic #WellnessCentre #Panchakarma #WeightLossClinic #SpaBusiness #ClientRetention #WhatsAppAutomation #WhatsAppBusiness #AIforBusiness #BusinessAutomation #HealthcareMarketing #SmallBusinessIndia #CouperAi #ReelsIndia",
+"scenes": [
+{
+"kicker": "AYURVEDA • WELLNESS • SPA",
+"title": "Package लिया, फिर ग़ायब 😩",
+"hl": "फिर ग़ायब",
+"kind": "compare",
+"compare": [
+{
+"l": "Week 1",
+"v": 10,
+"tone": "gain"
+},
+{
+"l": "Week 3",
+"v": 4,
+"tone": "loss"
+}
+],
+"pose": "shrug",
+"side": "r",
+"cap": "भाई, सच बताना... आपके *clients भी पहले हफ़्ते आते हैं, फिर ~ग़ायब?",
+"say": "भाई, सच बताना... आपके वेलनेस सेंटर में भी क्लाइंट पहले हफ़्ते जोश में आता है, और फिर ग़ायब?"
+},
+{
+"kicker": "ASLI DARD",
+"title": "Session miss, पैसा भी miss",
+"hl": "पैसा भी",
+"kind": "chat",
+"chat": [
+{
+"from": "c",
+"t": "Aaj nahi aa paunga 🙏"
+},
+{
+"from": "c",
+"t": "Kal pakka..."
+},
+{
+"from": "b",
+"t": "Sir, aaj session hai?"
+}
+],
+"pose": "think",
+"side": "l",
+"cap": "एक *session छूटा, फिर दूसरा... और *package अधूरा, ~renewal ज़ीरो।",
+"say": "एक सेशन छूटा, फिर दूसरा, और पैकेज अधूरा रह गया। रिन्यूअल तो दूर की बात।"
+},
+{
+"kicker": "TWIST",
+"title": "Therapy पसंद थी, याद नहीं दिलाया",
+"hl": "याद नहीं",
+"kind": "icons",
+"icons": [
+{
+"e": "📅",
+"t": "अगला session"
+},
+{
+"e": "🥗",
+"t": "घर पर diet"
+},
+{
+"e": "💪",
+"t": "Progress"
+}
+],
+"pose": "explain",
+"side": "r",
+"say_icons": {
+"diet": "🥗",
+"डाइट": "🥗"
+},
+"cap": "Twist ये है... *client को *therapy पसंद थी, बस किसी ने याद नहीं दिलाया।",
+"say": "ट्विस्ट ये है... क्लाइंट को थेरेपी पसंद थी। बस किसी ने याद नहीं दिलाया कि अगला सेशन कब है, और घर पर डाइट क्या रखनी है।"
+},
+{
+"kicker": "COUPER AI WELLNESS",
+"title": "हर दिन, अपने आप",
+"hl": "अपने आप",
+"kind": "steps",
+"steps": [
+"Session से पहले WhatsApp reminder",
+"रोज़ diet / routine tip",
+"Miss हुआ? Ankita AI call करती है"
+],
+"pose": "phone",
+"side": "l",
+"say_icons": {
+"diet": "🥗",
+"डाइट": "🥗"
+},
+"cap": "Couper Ai *reminder भेजता है, रोज़ *diet *tip देता है, और *miss होने पर *call करता है।",
+"say": "कूपर एआई हर सेशन से पहले रिमाइंडर भेजता है, रोज़ डाइट टिप देता है, और सेशन मिस होने पर अंकिता कॉल करके नया स्लॉट बुक करती है।"
+},
+{
+"kicker": "NATEEJA",
+"title": "Package पूरा, renewal पक्का",
+"hl": "renewal पक्का",
+"kind": "stat",
+"stat": {
+"n": 85,
+"pre": "",
+"suf": "%",
+"label": "package पूरा (example)",
+"tone": "gain"
+},
+"pose": "celebrate",
+"side": "r",
+"cap": "Package पूरा होता है, *renewal बढ़ता है... हम *custom *system बनाते हैं, *template नहीं।",
+"say": "पैकेज पूरा होता है, और रिन्यूअल बढ़ता है। हम टेम्पलेट नहीं बेचते, आपके सेंटर की ज़रूरत समझकर कस्टम सिस्टम बनाते हैं।"
+},
+{
+"title": "आपके 10 में से कितने पूरा करते हैं?",
+"hl": "कितने",
+"kind": "cta",
+"cta": {
+"kw": "WELLNESS",
+"q": "10 में से कितने clients?",
+"gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+},
+"pose": "thumbs",
+"cap": "Comment करो WELLNESS... share करो, follow करो।",
+"say": "कमेंट करो वेलनेस, और बताओ दस में से कितने क्लाइंट पैकेज पूरा करते हैं। किसी वेलनेस सेंटर वाले दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+}
+]
+}

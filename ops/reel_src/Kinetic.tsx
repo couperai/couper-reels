@@ -199,7 +199,7 @@ export type KThumbProps = {presenter?: string; pose?: string; l1: string; l2?: s
 export const KThumb: React.FC<KThumbProps> = (p) => {
   const pack = p.presenter || 'av_orange_full'; const src = resolvePose(pack, p.pose || 'shock');
   const ar = (AR as Record<string, number>)[src] || 1.58; const full = pack.includes('full');
-  const w = Math.min((full ? 940 : 760) / ar, 560); const h = w * ar;
+  const w = full ? Math.min(940 / ar, 560) : Math.min(1000 / ar, 700); const h = w * ar;
   const bc = p.tone === 'gain' ? GREEN : RED;
   return <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%)', overflow: 'hidden'}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}>
@@ -215,6 +215,6 @@ export const KThumb: React.FC<KThumbProps> = (p) => {
     </div>
     {p.badge && <div style={{position: 'absolute', top: 960, left: 40, maxWidth: 400, background: bc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 64, lineHeight: 1.1, padding: '16px 30px', borderRadius: 26, transform: 'rotate(-3deg)', border: '6px solid #fff', boxShadow: '0 14px 30px rgba(0,0,0,0.25)'}}>{p.badge}</div>}
     {p.emoji && <div style={{position: 'absolute', top: 1220, left: 110, width: 210, height: 210, borderRadius: '50%', background: '#fff', border: `8px solid ${TEAL}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 130, boxShadow: '0 16px 36px rgba(20,58,100,0.22)'}}>{p.emoji}</div>}
-    <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: full ? 280 : 285, right: 30, width: w, height: h, filter: 'drop-shadow(0 22px 34px rgba(0,0,0,0.35))'}} />
+    <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: full ? 280 : 285, right: full ? 30 : -40, width: w, height: h, filter: 'drop-shadow(0 22px 34px rgba(0,0,0,0.35))'}} />
   </AbsoluteFill>;
 };

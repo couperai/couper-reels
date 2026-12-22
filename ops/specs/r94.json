@@ -1,0 +1,136 @@
+{
+"template": "kinetic",
+"presenter": "av_orange_full",
+"palette": 0,
+"cover_t": 1.2,
+"thumb": {
+"pose": "shock",
+"l1": "Showroom बंद 8 बजे",
+"l2": "Phone 11 बजे तक 📞",
+"badge": "रात का customer = ₹ गया",
+"tone": "loss",
+"emoji": "🌙"
+},
+"caption": "Showroom 8 baje band… aur raat 11 baje tak customer ke call 📞🌙 | Showroom After-Hours WhatsApp + AI Call Automation 🤖\n\n🏬 Furniture, electronics, bike, mobile ya kapde ka showroom — shutter 8 baje gira, par customer ka sawaal raat ko aata hai: \"Bhaiya, ye model hai? Price kya hai?\" 💸\n😳 TWIST: Raat ko poochne wala customer time-pass nahi — wahi sabse serious hota hai, kyunki woh family ke saath decide kar raha hai!\n\n✅ Couper Ai Showroom Automation kya karta hai:\n📲 Raat ko bhi WhatsApp par turant reply: model photo, price range, stock\n📞 Call aaye to Ankita AI uthati hai, Hindi mein baat karke details note karti hai\n📅 Kal showroom visit ka time book + reminder\n📊 Subah malik ko list: raat mein kaun aaya, kya chahiye, kitna budget\n\n🛠️ Hum template product nahi bechte – aapke showroom ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke showroom par raat ko kitni call / message aate hain? Comment karo 👇\n🔁 Share karo kisi showroom owner dost ko | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"SHOWROOM\" + aapka shehar, demo bhejenge\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#ShowroomOwner #FurnitureShowroom #ElectronicsShop #MobileShop #RetailBusiness #AfterHours #AIReceptionist #WhatsAppAutomation #WhatsAppBusiness #AIforBusiness #BusinessAutomation #SmallBusinessIndia #CouperAi #ReelsIndia",
+"scenes": [
+{
+"kicker": "SHOWROOM • RAAT 10:47",
+"title": "Shutter बंद, phone चालू",
+"hl": "phone चालू",
+"kind": "chat",
+"chat": [
+{
+"from": "c",
+"t": "Bhaiya ye model hai? 🛋️"
+},
+{
+"from": "c",
+"t": "Price kya hai?"
+},
+{
+"from": "c",
+"t": "Kal aa jaun? 🙏"
+}
+],
+"pose": "shock",
+"side": "r",
+"cap": "रात *10:47... *showroom बंद, और *customer पूछ रहा है ~price?",
+"say": "रात दस बजकर सैंतालीस मिनट। शोरूम बंद, और कस्टमर व्हाट्सएप पर पूछ रहा है, भैया ये मॉडल है? प्राइस क्या है?"
+},
+{
+"kicker": "ASLI DARD",
+"title": "सुबह जवाब = customer गया",
+"hl": "customer गया",
+"kind": "compare",
+"compare": [
+{
+"l": "रात enquiry",
+"v": 12,
+"tone": "gain"
+},
+{
+"l": "सुबह बचे",
+"v": 3,
+"tone": "loss"
+}
+],
+"pose": "sad",
+"side": "l",
+"cap": "सुबह जवाब दिया... तब तक वो ~दूसरी ~दुकान से ले चुका।",
+"say": "आपने सुबह जवाब दिया, तब तक वो दूसरी दुकान से ले चुका था।"
+},
+{
+"kicker": "TWIST",
+"title": "रात वाला customer सबसे serious",
+"hl": "सबसे serious",
+"kind": "icons",
+"icons": [
+{
+"e": "👨‍👩‍👧",
+"t": "Family साथ"
+},
+{
+"e": "🛋️",
+"t": "Model देखा"
+},
+{
+"e": "💰",
+"t": "Budget तय"
+}
+],
+"pose": "point",
+"side": "r",
+"say_icons": {
+"फ़ैमिली": "👨‍👩‍👧",
+"family": "👨‍👩‍👧"
+},
+"cap": "Twist ये है... रात को पूछने वाला *time-pass नहीं, *family के साथ *decide कर रहा है।",
+"say": "ट्विस्ट ये है... रात को पूछने वाला टाइम-पास नहीं है। वो फ़ैमिली के साथ बैठकर फ़ैसला कर रहा है।"
+},
+{
+"kicker": "COUPER AI SHOWROOM",
+"title": "रात में भी जवाब, अपने आप",
+"hl": "अपने आप",
+"kind": "steps",
+"steps": [
+"WhatsApp: photo + price + stock",
+"Call: Ankita AI उठाती है",
+"कल visit का time book"
+],
+"pose": "explain",
+"side": "l",
+"cap": "Couper Ai रात में भी *photo, *price भेजता है, *call उठाता है, और *visit *book करता है।",
+"say": "कूपर एआई रात में भी फ़ोटो और प्राइस भेजता है, कॉल उठाता है, और कल शोरूम विज़िट का टाइम बुक कर देता है।"
+},
+{
+"kicker": "SUBAH 9 BAJE",
+"title": "मालिक के पास पूरी list",
+"hl": "पूरी list",
+"kind": "stat",
+"stat": {
+"n": 12,
+"pre": "",
+"suf": "",
+"label": "रात की leads तैयार (example)",
+"tone": "gain"
+},
+"pose": "celebrate",
+"side": "r",
+"cap": "सुबह *मालिक के पास पूरी *list... हम *custom *system बनाते हैं, *template नहीं।",
+"say": "सुबह नौ बजे मालिक के पास पूरी लिस्ट होती है, कौन आया, क्या चाहिए, कितना बजट। हम टेम्पलेट नहीं बेचते, कस्टम सिस्टम बनाते हैं।"
+},
+{
+"title": "रात को कितने messages?",
+"hl": "कितने",
+"kind": "cta",
+"cta": {
+"kw": "SHOWROOM",
+"q": "रात को कितने message?",
+"gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+},
+"pose": "thumbs",
+"cap": "Comment करो SHOWROOM... share करो, follow करो।",
+"say": "कमेंट करो शोरूम, और बताओ रात को कितने मैसेज आते हैं। किसी शोरूम वाले दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+}
+]
+}

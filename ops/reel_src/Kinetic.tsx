@@ -108,8 +108,9 @@ const SideCap: React.FC<{text: string; frames: number; side: 'l' | 'r'; acc: str
   </div></>;
 };
 
-const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+const Graphic: React.FC<{s: KScene; acc: string; first?: boolean}> = ({s, acc, first}) => {
+  const f = useCurrentFrame() + (first ? 45 : 0); // scene 1: graphic fully built on frame 0 (hook, skip-rate fix)
+  const {fps} = useVideoConfig();
   const box: React.CSSProperties = {position: 'absolute', left: 50, right: 50, top: 505, height: 415};
   if (s.kind === 'words') return <div style={{...box, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: '14px 22px'}}>
     {(s.words || []).map((w, i) => { const p = pop(f, 6 + i * 6, fps, 9); return <div key={i} style={{fontFamily: S, fontWeight: 900, fontSize: 96, color: i % 2 ? acc : INK,
@@ -161,11 +162,11 @@ const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n,
       transform: `scaleX(${i === 0 ? 1 : ease(f, 2, 10)})`}}>{s.kicker}</span></div>}
     <div style={{position: 'absolute', top: 320, left: 40, right: 40, textAlign: 'center', fontFamily: S, fontWeight: 900, fontSize: 80, lineHeight: 1.05, color: INK, textShadow: '0 6px 0 rgba(17,54,96,0.12)',
       transform: `translateY(${(1 - tIn) * -120}px) scale(${0.7 + tIn * 0.3})`, opacity: tIn}}>{title[0]}{s.hl && <span style={{color: TEAL}}>{s.hl}</span>}{title[1] || ''}</div>
-    {s.kind !== 'cta' && <Graphic s={s} acc={acc} />}
+    {s.kind !== 'cta' && <Graphic s={s} acc={acc} first={i === 0} />}
     {s.kind === 'cta' && s.cta && <div style={{position: 'absolute', top: 520, left: 30, right: 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
       <div style={{transform: `scale(${pop(f, 4, fps, 8)}) rotate(-2deg)`, background: '#fff', border: '4px solid #D5DEEC', borderRadius: 34, padding: '20px 40px', textAlign: 'center', boxShadow: `0 14px 0 ${acc}`}}>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 44, color: '#111'}}>Comment करो 👇</div>
-        <div style={{fontFamily: S, fontWeight: 900, fontSize: 120, color: GREEN, lineHeight: 1.05}}>{s.cta.kw}</div>
+        <div style={{fontFamily: S, fontWeight: 900, fontSize: Math.min(120, Math.floor(540 / (s.cta.kw.length * 0.66))), color: GREEN, lineHeight: 1.05}}>{s.cta.kw}</div>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 38, color: '#111'}}>+ अपना शहर</div></div>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12}}>{['❤️ Like', '💬 Comment', '🔁 Share', '➕ Follow'].map((b, k) =>
         <div key={k} style={{transform: `scale(${pop(f, 18 + k * 7, fps, 7)}) translateY(${Math.sin((f - k * 6) / 5) * 6}px)`, background: k === 3 ? acc : '#fff', color: k === 3 ? '#fff' : INK, border: '3px solid #D5DEEC', borderRadius: 999, padding: '10px 22px', fontFamily: S, fontWeight: 900, fontSize: 34}}>{b}</div>)}</div>

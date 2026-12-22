@@ -1,6 +1,6 @@
 {
- "next_topic": 93,
- "next_reel": 91,
+ "next_topic": 94,
+ "next_reel": 92,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -194,7 +194,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 8,
+ "hire_next": 9,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -238,7 +238,7 @@
    "template": "explain+ankit"
   }
  ],
- "hire_city_next": 6,
+ "hire_city_next": 7,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },
@@ -259,18 +259,11 @@
   "Reel87 Pharma 21 Dec 12:30 toon relatable IG 18358482259282795 FB 112922483752246_1504870598492515",
   "Reel88 RateList avatar 21 Dec ~15:30 IG 18120620459124606 FB 112922483752246_1505000361812872"
  ],
- "pending_post": {
-  "name": "Reel91_Ankit",
-  "spec": "specs/r91k.json",
-  "topic": 93,
-  "slot": "07:30 22 Dec",
-  "note": "APPROVED by user 22 Dec 00:26 (\"Done\"); light white/navy version"
- },
  "presenter_rotation": [
   "av_orange_full",
   "av_black_half",
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 1
+ "presenter_next": 2
 }

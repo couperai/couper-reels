@@ -81,3 +81,5 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 ## 21 Dec 21:20 check
 - No new numbers yet (Reel89 is <1 h old); 19:55 analysis still holds. Keep frame-0 hook fix; compare skip Reel88/89/90 on 22 Dec morning run.
 - 21 Dec 22:00 Reel90_Ankit (topic 92 preschool) IG 18000717092841120 FB 112922483752246_1505338108445764 (YouTube skipped: daily limit)
+- 22 Dec 09:30 Reel91_Ankit (topic 93 PG, Kinetic + av_orange_full + logo theme + designed thumb) via Couper Poster post 11 — IG https://www.instagram.com/reel/DhPJhcchjOj/ (07:30 slot missed: Poster tool call waited for approval overnight). FB/YT publishing.
+- 22 Dec 10:00 Hire08_Indore (av_black_full) scheduled via Couper Poster post 13.

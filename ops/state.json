@@ -1,6 +1,6 @@
 {
- "next_topic": 95,
- "next_reel": 93,
+ "next_topic": 96,
+ "next_reel": 94,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -266,5 +266,5 @@
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 3
+ "presenter_next": 0
 }

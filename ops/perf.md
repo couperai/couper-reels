@@ -87,3 +87,4 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
   → user chose: leave Reel92 as is (22 Dec 13:1x).
 - 22 Dec 14:00 Partner04_Ankit (kinetic, av_black_full) Poster post 21 scheduled, caption verified.
 - 22 Dec 15:30 slot MISSED (14:50 run was interrupted by a tool approval + worker restart). 18:00 Hire09_Bareilly (av_orange_full) Poster post 23 scheduled, caption verified. Stat ring font fixed (number fits ring).
+- 22 Dec 20:30 Reel93_Ankit (topic 95 physio, av_black_half) Poster post 26 scheduled (IG+FB+YT), caption verified. Fixes: compare bars shorter so the big number never hits a 2-line title; half-body thumb avatar smaller so text pill stays clear.

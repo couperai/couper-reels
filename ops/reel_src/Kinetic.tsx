@@ -131,8 +131,8 @@ const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
       <svg width={520} height={520} style={{position: 'absolute', transform: 'scale(0.8)'}}><circle cx={260} cy={260} r={R} fill="rgba(255,255,255,0.85)" stroke="rgba(17,54,96,0.12)" strokeWidth={26} />
         <circle cx={260} cy={260} r={R} fill="none" stroke={c} strokeWidth={26} strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} transform="rotate(-90 260 260)" /></svg>
       <div style={{textAlign: 'center', transform: `scale(${pop(f, 4, fps, 8) * (1 + 0.08 * Math.max(0, 1 - Math.abs(f - 42) / 6))})`}}>
-        <div style={{fontFamily: S, fontWeight: 900, fontSize: 100, color: INK, lineHeight: 1}}>{st.pre || ''}{n.toLocaleString('en-IN')}<span style={{color: c}}>{st.suf || ''}</span></div>
-        <div style={{fontFamily: S, fontWeight: 800, fontSize: 34, color: INK, maxWidth: 360, margin: '8px auto 0'}}>{st.label}</div></div></div>; }
+        <div style={{fontFamily: S, fontWeight: 900, fontSize: 78, color: INK, lineHeight: 1}}>{st.pre || ''}{n.toLocaleString('en-IN')}<span style={{color: c}}>{st.suf || ''}</span></div>
+        <div style={{fontFamily: S, fontWeight: 800, fontSize: 30, color: INK, maxWidth: 300, margin: '8px auto 0'}}>{st.label}</div></div></div>; }
   if (s.kind === 'compare') { const b = s.compare || []; const mx = Math.max(...b.map(x => x.v));
     return <div style={{...box, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 90, paddingBottom: 10}}>
       {b.map((x, i) => { const p = ease(f, 8 + i * 14, 30 + i * 14); const c = x.tone === 'gain' ? GREEN : RED;

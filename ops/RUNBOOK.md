@@ -234,3 +234,5 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 
 ## 22 Dec 10:23 user: avatar cutouts must keep every detail (fingers, hands, gestures)
 - Packs re-cut with ops/avatars/key2.py: no erosion/opening (that had eaten fingers), 2x Lanczos + light sharpen, soft matte + despill. Half packs drop point/shock/sad (neighbour overlap) — use full packs for those gestures. Never re-cut with the old key.py.
+
+## ⚠️ 22 Dec lesson: ALWAYS paste the full caption text into schedule_post "caption" (never a sha256:/file placeholder). After scheduling, read back the post (list_posts) and confirm the caption starts with the real first line before the publish time; if wrong, update_post immediately (only works before it publishes).

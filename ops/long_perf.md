@@ -46,3 +46,4 @@ rEKni 35 OK. C0Ylnh68Lc4 1 view (+0 in 48 h after v4) → v5 ready. 1n18B48oAFs 
 New free thumbnail maker ops/mk2.py (logo theme + 3D avatar pack, 1280x720). v5 thumbs pushed: thumbs/C0_v5.jpg, thumbs/1n_v5.jpg.
 APPLY at 13:55 IST (after quota reset + L7 upload): C0 title "Clinic Ka Phone Bajta Raha… Patient Chala Gaya 😳 ₹1.2 Lakh Ka Nuksaan | AI Receptionist (Hindi)"; 1n title "ChatGPT Se Poocha… Aapka Naam Hi Nahi Aaya? 🤔 Local Business AI Search SEO (Hindi)"; tgbs title "School Fees Time Par Nahi Aati? Parents Ko 1 WhatsApp Message … 100% Fees Aayi 😳 (Hindi)".
 NOTE: all long videos have 1–35 views → channel gets almost no impressions; swaps alone won't fix it. Reels/Shorts that drive subs are the lever.
+- 22 Dec 13:50 L7 'Google Reviews Kaise Badhaye' uploaded h5kIvcM0Jls (private → public 22 Dec 18:00 IST), thumbnail set.

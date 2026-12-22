@@ -216,7 +216,7 @@
   }
  ],
  "hire_pending": null,
- "partner_next": 4,
+ "partner_next": 5,
  "partner_posted": [
   {
    "name": "Partner01_Competitor",
@@ -236,7 +236,8 @@
    "n": 3,
    "date": "2026-12-21",
    "template": "explain+ankit"
-  }
+  },
+  "Partner04_Ankit 22 Dec Poster post 21"
  ],
  "hire_city_next": 7,
  "twist_experiment": {

@@ -131,7 +131,7 @@ const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
       <svg width={520} height={520} style={{position: 'absolute', transform: 'scale(0.8)'}}><circle cx={260} cy={260} r={R} fill="rgba(255,255,255,0.85)" stroke="rgba(17,54,96,0.12)" strokeWidth={26} />
         <circle cx={260} cy={260} r={R} fill="none" stroke={c} strokeWidth={26} strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - p)} transform="rotate(-90 260 260)" /></svg>
       <div style={{textAlign: 'center', transform: `scale(${pop(f, 4, fps, 8) * (1 + 0.08 * Math.max(0, 1 - Math.abs(f - 42) / 6))})`}}>
-        <div style={{fontFamily: S, fontWeight: 900, fontSize: 130, color: INK, lineHeight: 1}}>{st.pre || ''}{n.toLocaleString('en-IN')}<span style={{color: c}}>{st.suf || ''}</span></div>
+        <div style={{fontFamily: S, fontWeight: 900, fontSize: 100, color: INK, lineHeight: 1}}>{st.pre || ''}{n.toLocaleString('en-IN')}<span style={{color: c}}>{st.suf || ''}</span></div>
         <div style={{fontFamily: S, fontWeight: 800, fontSize: 34, color: INK, maxWidth: 360, margin: '8px auto 0'}}>{st.label}</div></div></div>; }
   if (s.kind === 'compare') { const b = s.compare || []; const mx = Math.max(...b.map(x => x.v));
     return <div style={{...box, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 90, paddingBottom: 10}}>
@@ -199,7 +199,7 @@ export type KThumbProps = {presenter?: string; pose?: string; l1: string; l2?: s
 export const KThumb: React.FC<KThumbProps> = (p) => {
   const pack = p.presenter || 'av_orange_full'; const src = resolvePose(pack, p.pose || 'shock');
   const ar = (AR as Record<string, number>)[src] || 1.58; const full = pack.includes('full');
-  const h = full ? 1000 : 760; const w = h / ar;
+  const w = Math.min((full ? 940 : 760) / ar, 560); const h = w * ar;
   const bc = p.tone === 'gain' ? GREEN : RED;
   return <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%)', overflow: 'hidden'}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}>
@@ -213,7 +213,7 @@ export const KThumb: React.FC<KThumbProps> = (p) => {
       <div style={{fontSize: 122, color: NAVY, textShadow: '0 8px 0 rgba(20,58,100,0.12)'}}>{p.l1}</div>
       {p.l2 && <div style={{display: 'inline-block', marginTop: 14, fontSize: 118, color: '#fff', background: TEAL, padding: '4px 26px', borderRadius: 22, transform: 'rotate(-2deg)', boxShadow: '0 10px 0 #143A64'}}>{p.l2}</div>}
     </div>
-    {p.badge && <div style={{position: 'absolute', top: 960, left: 40, maxWidth: 470, background: bc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 64, lineHeight: 1.1, padding: '16px 30px', borderRadius: 26, transform: 'rotate(-3deg)', border: '6px solid #fff', boxShadow: '0 14px 30px rgba(0,0,0,0.25)'}}>{p.badge}</div>}
+    {p.badge && <div style={{position: 'absolute', top: 960, left: 40, maxWidth: 400, background: bc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 64, lineHeight: 1.1, padding: '16px 30px', borderRadius: 26, transform: 'rotate(-3deg)', border: '6px solid #fff', boxShadow: '0 14px 30px rgba(0,0,0,0.25)'}}>{p.badge}</div>}
     {p.emoji && <div style={{position: 'absolute', top: 1220, left: 110, width: 210, height: 210, borderRadius: '50%', background: '#fff', border: `8px solid ${TEAL}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 130, boxShadow: '0 16px 36px rgba(20,58,100,0.22)'}}>{p.emoji}</div>}
     <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: full ? 280 : 285, right: 30, width: w, height: h, filter: 'drop-shadow(0 22px 34px rgba(0,0,0,0.35))'}} />
   </AbsoluteFill>;

@@ -236,3 +236,19 @@ Keep variety inside it every reel: rotate "accent" (#FF7A1A orange, #00C2FF cyan
 - Packs re-cut with ops/avatars/key2.py: no erosion/opening (that had eaten fingers), 2x Lanczos + light sharpen, soft matte + despill. Half packs drop point/shock/sad (neighbour overlap) — use full packs for those gestures. Never re-cut with the old key.py.
 
 ## ⚠️ 22 Dec lesson: ALWAYS paste the full caption text into schedule_post "caption" (never a sha256:/file placeholder). After scheduling, read back the post (list_posts) and confirm the caption starts with the real first line before the publish time; if wrong, update_post immediately (only works before it publishes).
+
+## 22 Dec 22:25 — Hidden Ledger YouTube bug
+ws:4 (Hidden Ledger) YouTube connection says UCJhrSdunVDkcpUuYfaBjU4g, but its uploads landed on Ankit's @couper_ai channel
+(xIrjZTu1S1M, OngQ6qh2mWk → set PRIVATE; Ne0eVzY5HIo test already private). Do NOT post to YouTube from ws:4 until Ankit
+reconnects YouTube in the poster dashboard (Hidden Ledger channel) and a private test lands on the right channel. Then re-upload
+walters_r2_safe + walters_r3_banker to Hidden Ledger and delete the private copies on @couper_ai only with Ankit's yes.
+
+## 23 Dec 01:48 — Ankit: NEW HOOK + LAYOUT RULES (apply from the 07:30 reel onward, every reel)
+Problem: viewers leave in the first 3 sec. Fix:
+1. HOOK = funny / totally unexpected opener that has nothing to do with business at first, then a sudden twist into the business pain.
+   Examples from Ankit: "Aaj AI agents ne shaadi kar li…" → twist to his work; "Kya aapki zindagi bekar ho rahi hai?" → twist
+   "…business ko kyun bekar kar rahe ho?". Before writing each hook, check what such pattern-interrupt / twist reels are trending on
+   Instagram (vidIQ outlier search if credits, else WebSearch) and copy only the format, never someone's video.
+   First frame must already show the hook visually (no build-up), plus a hit SFX on frame 0.
+2. CHARACTER: bottom-RIGHT corner in EVERY scene (no left/right alternation), fully visible, never covered. Move captions/graphics left of it.
+3. MORE animation, motion graphics and SFX: whoosh on every cut, pop on each icon/word, riser into the twist, ding/cash on numbers.

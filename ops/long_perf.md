@@ -40,3 +40,9 @@ p87BqoALu9U (L5) 2 views in ~64 h -> thumb v2 FREE ("ZOMATO 30% LE GAYA / APNA W
 mk.py improved: character crop now shows face, text auto-shrinks to fit.
 WARNING: Windsor YouTube API quota hit at 10:20 IST — today's Monday long upload (11:30 chain) may fail.
 - L7 Google reviews built 21 Dec 13:12 (2:20), free avatar thumbnail long/L7_google_reviews.jpg. Upload FAILED 13:33: Windsor YouTube 1/day limit already used today (another session). Retry scheduled 22 Dec 13:40 (publish 22 Dec 18:00).
+
+## Daily check 22 Dec 10:15 IST (Windsor YouTube quota EMPTY until 13:30 IST → public counts via vidIQ)
+rEKni 35 OK. C0Ylnh68Lc4 1 view (+0 in 48 h after v4) → v5 ready. 1n18B48oAFs 12 (+0 in 48 h) → v5 ready. tgbslRjnLrs 4 (thumb v5 21 Dec; title retry pending). p87BqoALu9U 2 (swap 21 Dec, wait). NyjMl3m_8WM 1 (<48 h, wait).
+New free thumbnail maker ops/mk2.py (logo theme + 3D avatar pack, 1280x720). v5 thumbs pushed: thumbs/C0_v5.jpg, thumbs/1n_v5.jpg.
+APPLY at 13:55 IST (after quota reset + L7 upload): C0 title "Clinic Ka Phone Bajta Raha… Patient Chala Gaya 😳 ₹1.2 Lakh Ka Nuksaan | AI Receptionist (Hindi)"; 1n title "ChatGPT Se Poocha… Aapka Naam Hi Nahi Aaya? 🤔 Local Business AI Search SEO (Hindi)"; tgbs title "School Fees Time Par Nahi Aati? Parents Ko 1 WhatsApp Message … 100% Fees Aayi 😳 (Hindi)".
+NOTE: all long videos have 1–35 views → channel gets almost no impressions; swaps alone won't fix it. Reels/Shorts that drive subs are the lever.

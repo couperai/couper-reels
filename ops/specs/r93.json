@@ -1,0 +1,145 @@
+{
+"template": "kinetic",
+"presenter": "av_black_half",
+"palette": 5,
+"cover_t": 1.2,
+"thumb": {
+"pose": "think",
+"l1": "10 sessions bole...",
+"l2": "Phir Gayab? 🤔",
+"badge": "Package अधूरा = ₹ गया",
+"tone": "loss",
+"emoji": "🦵"
+},
+"caption": "Physiotherapy Clinic Owner? Patient ne 10 sessions ka package liya… aur 3 ke baad aana band 🦵😩 | Physio Patient Follow-up WhatsApp Automation 🤖\n\n🏥 Back pain, knee pain, post-surgery rehab — pehle 2-3 session patient roz aata hai… dard thoda kam hua, aur gayab 💸\n😳 TWIST: Patient theek nahi hua tha — bas kisi ne yaad nahi dilaya ki baaki sessions kyun zaroori hain!\n\n✅ Couper Ai Physio Clinic Automation kya karta hai:\n📅 Har session se pehle WhatsApp reminder + time confirm\n🎥 Ghar par karne wali exercises ka video, din ke hisaab se\n📊 \"Aaj dard 1-10 mein kitna hai?\" — progress seedha aapke dashboard mein\n🔔 Session miss? Ankita AI call karke naya slot book karti hai\n🔁 Package khatam hone se pehle follow-up / renewal apne aap\n\n🛠️ Hum template product nahi bechte – aapke physio / rehab clinic ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapke 10 patients mein se kitne poora package complete karte hain? Comment karo 👇\n🔁 Share karo kisi physiotherapist dost ko | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke clinic ka FREE AI Audit\n👇 Comment karo \"PHYSIO\" + aapka shehar, demo bhejenge\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#Physiotherapy #Physiotherapist #PhysioClinic #Rehab #BackPain #KneePain #ClinicManagement #PatientRetention #WhatsAppAutomation #HealthcareMarketing #AIforBusiness #BusinessAutomation #SmallBusinessIndia #CouperAi #ReelsIndia",
+"scenes": [
+{
+"kicker": "PHYSIO • REHAB CLINIC",
+"title": "3 ke baad gayab 😩",
+"hl": "gayab",
+"kind": "compare",
+"compare": [
+{
+"l": "Booked",
+"v": 10,
+"tone": "gain"
+},
+{
+"l": "Aaye",
+"v": 3,
+"tone": "loss"
+}
+],
+"pose": "shrug",
+"side": "r",
+"say_icons": {
+"सेशन": "🦵",
+"session": "🦵"
+},
+"cap": "भाई, सच बताना... आपके *physio *clinic में भी *patient ३ *session के बाद ~ग़ायब?",
+"say": "भाई, सच बताना... आपके फ़िज़ियो क्लिनिक में भी पेशेंट दस सेशन बोलकर, तीन के बाद ग़ायब हो जाता है?"
+},
+{
+"kicker": "ASLI DARD",
+"title": "दर्द थोड़ा कम = आना बंद",
+"hl": "आना बंद",
+"kind": "chat",
+"chat": [
+{
+"from": "c",
+"t": "Dard kam hai ab 🙂"
+},
+{
+"from": "c",
+"t": "Next week aata hoon"
+},
+{
+"from": "b",
+"t": "Sir, aaj session hai?"
+}
+],
+"pose": "think",
+"side": "l",
+"cap": "*दर्द थोड़ा कम हुआ... और *patient ने सोचा अब ठीक हूँ। फिर ~दर्द ~वापस।",
+"say": "दर्द थोड़ा कम हुआ, और पेशेंट ने सोचा अब ठीक हूँ। फिर कुछ हफ़्ते बाद दर्द वापस।"
+},
+{
+"kicker": "TWIST",
+"title": "किसी ने समझाया ही नहीं",
+"hl": "समझाया",
+"kind": "icons",
+"icons": [
+{
+"e": "📅",
+"t": "अगला session"
+},
+{
+"e": "🎥",
+"t": "घर पर exercise"
+},
+{
+"e": "📈",
+"t": "Progress"
+}
+],
+"pose": "explain",
+"side": "r",
+"say_icons": {
+"exercise": "🎥",
+"एक्सरसाइज़": "🎥"
+},
+"cap": "Twist ये है... *patient को किसी ने याद नहीं दिलाया कि बाकी *sessions क्यों ज़रूरी हैं।",
+"say": "ट्विस्ट ये है... पेशेंट को किसी ने याद ही नहीं दिलाया कि बाकी सेशन क्यों ज़रूरी हैं, और घर पर कौन सी एक्सरसाइज़ करनी है।"
+},
+{
+"kicker": "COUPER AI PHYSIO",
+"title": "हर दिन, अपने आप",
+"hl": "अपने आप",
+"kind": "steps",
+"steps": [
+"Session से पहले WhatsApp reminder",
+"घर की exercise का video",
+"Miss? Ankita AI call करती है"
+],
+"pose": "thumbs",
+"side": "l",
+"say_icons": {
+"exercise": "🎥",
+"एक्सरसाइज़": "🎥",
+"वीडियो": "🎥"
+},
+"cap": "Couper Ai *reminder भेजता है, *exercise *video देता है, और *miss पर *call करता है।",
+"say": "कूपर एआई हर सेशन से पहले रिमाइंडर भेजता है, घर की एक्सरसाइज़ का वीडियो देता है, और सेशन मिस होने पर अंकिता कॉल करके नया स्लॉट बुक करती है।"
+},
+{
+"kicker": "NATEEJA",
+"title": "Package पूरा, patient ठीक",
+"hl": "patient ठीक",
+"kind": "stat",
+"stat": {
+"n": 8,
+"pre": "",
+"suf": "/10",
+"label": "package पूरा (example)",
+"tone": "gain"
+},
+"pose": "celebrate",
+"side": "r",
+"cap": "*Patient ठीक होता है, *package पूरा होता है... हम *custom *system बनाते हैं।",
+"say": "पेशेंट पूरा ठीक होता है, और पैकेज भी पूरा होता है। हम टेम्पलेट नहीं बेचते, आपके क्लिनिक की ज़रूरत समझकर कस्टम सिस्टम बनाते हैं।"
+},
+{
+"title": "10 में से कितने पूरा करते हैं?",
+"hl": "कितने",
+"kind": "cta",
+"cta": {
+"kw": "PHYSIO",
+"q": "10 में से कितने patients?",
+"gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+},
+"pose": "thumbs",
+"cap": "Comment करो PHYSIO... share करो, follow करो।",
+"say": "कमेंट करो फ़िज़ियो, और बताओ दस में से कितने पेशेंट पैकेज पूरा करते हैं। किसी फ़िज़ियोथेरेपिस्ट दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+}
+]
+}

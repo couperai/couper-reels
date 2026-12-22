@@ -138,7 +138,7 @@ const Graphic: React.FC<{s: KScene; acc: string}> = ({s, acc}) => {
       {b.map((x, i) => { const p = ease(f, 8 + i * 14, 30 + i * 14); const c = x.tone === 'gain' ? GREEN : RED;
         return <div key={i} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
           <div style={{fontFamily: S, fontWeight: 900, fontSize: 80, color: x.tone === 'gain' ? GREEN : RED}}>{Math.round(x.v * p)}</div>
-          <div style={{width: 210, height: 30 + (x.v / mx) * 240 * p, background: c, borderRadius: '24px 24px 6px 6px', border: '6px solid #fff', boxShadow: '0 10px 24px rgba(11,31,58,0.18)'}} />
+          <div style={{width: 210, height: 30 + (x.v / mx) * 170 * p, background: c, borderRadius: '24px 24px 6px 6px', border: '6px solid #fff', boxShadow: '0 10px 24px rgba(11,31,58,0.18)'}} />
           <div style={{fontFamily: S, fontWeight: 900, fontSize: 40, color: INK}}>{x.l}</div></div>; })}</div>; }
   if (s.kind === 'steps') { const st = s.steps || [];
     return <div style={{...box, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 22}}>
@@ -199,7 +199,7 @@ export type KThumbProps = {presenter?: string; pose?: string; l1: string; l2?: s
 export const KThumb: React.FC<KThumbProps> = (p) => {
   const pack = p.presenter || 'av_orange_full'; const src = resolvePose(pack, p.pose || 'shock');
   const ar = (AR as Record<string, number>)[src] || 1.58; const full = pack.includes('full');
-  const w = full ? Math.min(820 / ar, 500) : Math.min(1000 / ar, 700); const h = w * ar;
+  const w = full ? Math.min(820 / ar, 500) : Math.min(860 / ar, 560); const h = w * ar;
   const bc = p.tone === 'gain' ? GREEN : RED;
   return <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%)', overflow: 'hidden'}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}>

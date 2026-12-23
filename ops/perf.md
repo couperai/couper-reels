@@ -102,3 +102,4 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 | 93 physio | 117 | 55.9% | 5.5s/42s | 16 | 2 |
 | 94 showroom (10:47 moment hook) | 130 | 70.4% (worst) | 4.7s/37s | 12 | 4 |
 Lesson: realistic "moment" hook did not stop scroll. Ankit's new rule (23 Dec): funny/unexpected non-business opener → sudden twist. Avatar bottom-right always, more SFX/motion.
+- 23 Dec 11:50: Reel95 (AI shaadi hook, ~4.5 h): IG 109 views, 3s skip 59.8% (vs 70.4% Reel94), avg 6.2 s, 2 likes; FB 15; YT 1. Funny-twist hook better than "moment" hook. Keep; push hook even harder (story-twist with a person on screen).

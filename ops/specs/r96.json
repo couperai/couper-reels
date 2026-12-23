@@ -1,0 +1,125 @@
+{
+ "template": "kinetic",
+ "presenter": "av_orange_half",
+ "palette": 3,
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "phone",
+  "l1": "किसने उठाया फ़ोन?",
+  "l2": "रात 11 बजे",
+  "badge": "लड़की कौन थी?",
+  "tone": "loss",
+  "emoji": "📞"
+ },
+ "caption": "Raat 11 baje meri dukaan ka phone baja… aur kisi LADKI ne uthaya 😳📞 | AI Receptionist Hindi – Ankita AI by Couper Ai 🤖\n\n😨 Main shutter band karke ghar pe tha… phir bhi customer ka call attend ho gaya, aur booking bhi aa gayi!\n😳 TWIST: Wo ladki koi staff nahi thi — Ankita AI thi, Couper Ai ki AI receptionist, jo Hindi mein baat karti hai 🗣️\n\n✅ Ankita AI kya karti hai:\n📞 Har call uthati hai, din ho ya raat 🌙\n🗣️ Desi Hindi + Hinglish mein baat, customer ko lagta hai insaan hai\n📅 Booking / visit time fix karti hai\n📲 Call ke baad WhatsApp par details + photo bhejti hai\n📊 Subah malik ko list: kisne call kiya, kya chahiye\n\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\n\n🎧 Khud sun kar dekho: Ankita AI ko call karo 👉 94294 91139\n\n❓ Aapki dukaan ka phone raat ko kaun uthata hai? Comment karo 👇\n🔁 Share karo us dost ko jiska phone hamesha busy rehta hai | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"ANKITA\" + apna shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#AIReceptionist #AnkitaAI #AIinHindi #VoiceAI #BusinessAutomation #MissedCalls #DukaanOwner #SmallBusinessIndia #AIforBusiness #CustomerService #CouperAi #ReelsIndia #FunnyReels #TwistEnding",
+ "yt_title": "Raat 11 Baje Dukaan Ka Phone… Kisi LADKI Ne Uthaya 😳 Ankita AI Receptionist Hindi #Shorts",
+ "scenes": [
+  {
+   "kicker": "RAAT 11:00 PM",
+   "title": "दुकान बंद… फ़ोन किसने उठाया?",
+   "hl": "किसने उठाया",
+   "kind": "chat",
+   "chat": [
+    {
+     "from": "c",
+     "t": "Hello, dukaan khuli hai? 📞"
+    },
+    {
+     "from": "b",
+     "t": "Namaste ji! Bataiye kya chahiye 😊"
+    }
+   ],
+   "pose": "phone",
+   "say_icons": {
+    "फ़ोन": "📞",
+    "रात": "🌙"
+   },
+   "cap": "रात *11 बजे मेरी *दुकान का *phone बजा… और किसी ~लड़की ने उठा लिया!",
+   "say": "रात ग्यारह बजे मेरी दुकान का फ़ोन बजा... और किसी लड़की ने उठा लिया!"
+  },
+  {
+   "kicker": "MAIN TOH GHAR PE THA",
+   "title": "Staff भी घर, मैं भी घर",
+   "hl": "घर",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "🏠",
+     "t": "मैं घर पर"
+    },
+    {
+     "e": "🔒",
+     "t": "Shutter बंद"
+    },
+    {
+     "e": "🤔",
+     "t": "फिर कौन?"
+    }
+   ],
+   "pose": "think",
+   "cap": "मैं *घर पर, *staff भी घर… फिर ये ~कौन बोल रही थी?",
+   "say": "मैं घर पर, स्टाफ़ भी घर पर। फिर ये कौन बोल रही थी?"
+  },
+  {
+   "kicker": "TWIST",
+   "twist": true,
+   "title": "वो थी Ankita AI",
+   "hl": "Ankita AI",
+   "kind": "words",
+   "words": [
+    "Staff ❌",
+    "Ankita AI ✅",
+    "24x7 📞"
+   ],
+   "pose": "celebrate",
+   "say_icons": {
+    "अंकिता": "🤖"
+   },
+   "cap": "Twist ये है… वो कोई *staff नहीं, *Ankita *AI थी। *Hindi में बात करने वाली *AI *receptionist!",
+   "say": "ट्विस्ट ये है... वो कोई स्टाफ़ नहीं थी। वो थी अंकिता एआई, हिंदी में बात करने वाली एआई रिसेप्शनिस्ट!"
+  },
+  {
+   "kicker": "CALL KE BAAD",
+   "title": "Booking भी, WhatsApp भी",
+   "hl": "Booking",
+   "kind": "steps",
+   "steps": [
+    "Call उठाया, बात समझी",
+    "कल 11 बजे visit fix",
+    "WhatsApp पर photo + location"
+   ],
+   "pose": "explain",
+   "cap": "उसने *call उठाया, *visit *fix की, और *WhatsApp पर *photo भी भेज दी।",
+   "say": "उसने कॉल उठाया, कल का विज़िट फ़िक्स किया, और व्हाट्सऐप पर फ़ोटो और लोकेशन भी भेज दी।"
+  },
+  {
+   "kicker": "SUBAH 9 BAJE",
+   "title": "मालिक को पूरी लिस्ट",
+   "hl": "पूरी लिस्ट",
+   "kind": "stat",
+   "stat": {
+    "n": 7,
+    "pre": "",
+    "suf": " calls",
+    "label": "रात में आए, सब attend",
+    "tone": "gain"
+   },
+   "pose": "thumbs",
+   "cap": "सुबह मुझे *list मिली: रात में *7 *calls, सब *attend। हम हर business के लिए *custom *system बनाते हैं।",
+   "say": "सुबह मुझे लिस्ट मिली: रात में सात कॉल आए, और सब अटेंड हुए। कूपर एआई हर बिज़नेस के लिए कस्टम सिस्टम बनाता है, टेम्पलेट नहीं।"
+  },
+  {
+   "title": "खुद सुनो: 94294 91139",
+   "hl": "खुद सुनो",
+   "kind": "cta",
+   "cta": {
+    "kw": "ANKITA",
+    "q": "आपका phone रात को कौन उठाता है?",
+    "gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+   },
+   "pose": "thumbs",
+   "cap": "Comment करो ANKITA... share करो, follow करो।",
+   "say": "यकीन नहीं होता? अंकिता को ख़ुद कॉल करके सुनो। कमेंट करो अंकिता, शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+  }
+ ]
+}

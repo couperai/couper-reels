@@ -1,0 +1,160 @@
+{
+ "template": "desk",
+ "presenter": "av_orange_full",
+ "cover_t": 1,
+ "thumb": {
+  "pose": "celebrate",
+  "l1": "1 Jan: join",
+  "l2": "5 Jan: retire!",
+  "badge": "Har saal yahi?",
+  "tone": "loss"
+ },
+ "caption": "1 January ko gym join, 5 January ko retire! 😂🏋️ Aap bhi yahi karte ho? | Gym Owner ke liye January Enquiry + Follow-up Automation | Couper Ai\n\n😳 TWIST: is baar to main join hi nahi kar paya… gym ne message ka jawab hi nahi diya!\n\n📲 1 January = saal ki sabse zyada gym enquiry. Owner floor par busy, aur phone bajta rehta hai 📞\n💸 Jise jawab nahi mila, wo saamne wale gym chala gaya.\n\n✅ Couper Ai gym ke liye kya karta hai:\n💬 Fees aur offer ka turant jawab WhatsApp par\n📅 Trial slot khud book, ek din pehle reminder\n🔁 Jo member 3 din se nahi aaya, use pyaar se yaad dilana\n\n🛠️ Hum template product nahi bechte – aapke gym ki requirement samajh kar custom-coded system banate hain.\nℹ️ Video mein naam aur numbers sample hain.\n\n❓ Sach batao, aap gym kitne din tike? Comment karo 👇\n🔁 Us dost ko tag + share karo jo har saal 5 January ko retire hota hai 😄 | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke gym ka FREE AI Audit\n👇 Gym owner ho? Comment karo \"GYM\" + apna shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#GymOwner #GymAutomation #GymBusiness #FitnessIndia #NewYearResolution #GymMemes #GymReels #WhatsAppAutomation #AIforBusiness #SmallBusinessIndia #PersonalTrainer #AIinHindi #CouperAi #FunnyReels",
+ "yt_title": "1 January Ko GYM Join, 5 January Ko Retire 😂 Gym Owner January Enquiry Automation | Couper Ai #Shorts",
+ "scenes": [
+  {
+   "kind": "hook",
+   "h1": "1 JAN: GYM JOIN",
+   "h2": "5 JAN: RETIRE!",
+   "pose": "celebrate",
+   "stamp": "HAR SAAL YAHI!",
+   "chips": [
+    {
+     "e": "🏋️",
+     "t": "1 Jan"
+    },
+    {
+     "e": "💪",
+     "t": "2 Jan"
+    },
+    {
+     "e": "🥵",
+     "t": "3 Jan"
+    },
+    {
+     "e": "🛌",
+     "t": "4 Jan"
+    },
+    {
+     "e": "🍕",
+     "t": "5 Jan"
+    },
+    {
+     "e": "👋",
+     "t": "Bye gym"
+    }
+   ],
+   "cap": "Har saal 1 January ko|main gym join karta hoon…|aur 5 January ko retire!",
+   "say": "हर साल एक जनवरी को मैं जिम जॉइन करता हूँ... और पाँच जनवरी को रिटायर!"
+  },
+  {
+   "kind": "chat",
+   "twist": true,
+   "badge": "TWIST",
+   "h1": "Is baar to",
+   "h2": "Join hi nahi hua",
+   "who": "Vikram Fitness (sample)",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Bhai, January offer kya hai? 💪"
+    },
+    {
+     "from": "c",
+     "t": "Hello? Koi hai? 😕"
+    },
+    {
+     "from": "c",
+     "t": "Rehne do, saamne wala gym le liya"
+    }
+   ],
+   "cap": "Par is baar to join bhi|nahi kar paya!|Gym ne message ka|jawab hi nahi diya",
+   "say": "पर इस बार तो जॉइन भी नहीं कर पाया! जिम ने मैसेज का जवाब ही नहीं दिया।"
+  },
+  {
+   "kind": "rows",
+   "badge": "GYM OWNER",
+   "clock": "1 JAN",
+   "h1": "Vikram bhai",
+   "h2": "Floor par busy",
+   "who": "Vikram ka phone",
+   "note": "SAMPLE",
+   "rows": [
+    {
+     "e": "💬",
+     "t": "46 messages",
+     "s": "Fees? Offer? Timing?",
+     "tag": "Unread",
+     "tone": "loss"
+    },
+    {
+     "e": "📞",
+     "t": "12 calls",
+     "s": "Training ke beech",
+     "tag": "Missed",
+     "tone": "loss"
+    },
+    {
+     "e": "🚶",
+     "t": "Saamne wala gym",
+     "s": "Turant jawab diya",
+     "tag": "Le gaya",
+     "tone": "warm"
+    }
+   ],
+   "cap": "Owner floor par busy,|phone mein messages ka dher,|aur member|saamne wale gym mein!",
+   "say": "ओनर फ़्लोर पर बिज़ी, फ़ोन में मैसेज का ढेर, और मेंबर सामने वाले जिम में!"
+  },
+  {
+   "kind": "slots",
+   "badge": "COUPER AI",
+   "h1": "Turant jawab",
+   "h2": "Trial khud book",
+   "who": "Free trial slot",
+   "slots": [
+    "6 AM",
+    "7 AM",
+    "8 AM",
+    "5 PM",
+    "6 PM",
+    "7 PM"
+   ],
+   "taken": [
+    0,
+    4
+   ],
+   "pick": 5,
+   "ok": "Trial booked: 7 PM",
+   "cap": "Couper Ai fees turant batata hai,|aur trial slot bhi|khud book karwata hai",
+   "say": "कूपर एआई फ़ीस तुरंत बताता है, और ट्रायल स्लॉट भी ख़ुद बुक करवाता है।"
+  },
+  {
+   "kind": "chat",
+   "badge": "5 JAN",
+   "h1": "Aur jo retire",
+   "h2": "Wo bhi wapas!",
+   "who": "Gym follow-up",
+   "msgs": [
+    {
+     "from": "b",
+     "t": "Rohit bhai, 3 din se dikhe nahi! Aaj 7 baje aa rahe ho? 💪"
+    },
+    {
+     "from": "c",
+     "t": "Pakde gaye 😅 Aa raha hoon!"
+    }
+   ],
+   "ok": "Member wapas",
+   "cap": "Aur jo 5 January ko|gayab ho jaye,|use pyaar se|wapas bulata hai",
+   "say": "और जो पाँच जनवरी को ग़ायब हो जाए, उसे प्यार से वापस बुलाता है।"
+  },
+  {
+   "kind": "end",
+   "kw": "GYM",
+   "sub": "+ aapka shehar",
+   "foot": "Har gym ke liye custom, template nahi",
+   "cap": "Gym owner ho?|Comment karo GYM.|Har gym ke liye|custom system banate hain.|Aur us dost ko share karo|jo 5 January ko|retire hota hai!|Follow bhi kar lena",
+   "say": "जिम ओनर हो? कमेंट करो जिम। हर जिम के लिए कस्टम सिस्टम बनाते हैं। और उस दोस्त को शेयर करो जो पाँच जनवरी को रिटायर होता है! फ़ॉलो भी कर लेना।"
+  }
+ ]
+}

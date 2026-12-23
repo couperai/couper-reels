@@ -111,3 +111,4 @@ Lesson: realistic "moment" hook did not stop scroll. Ankit's new rule (23 Dec): 
 | 96 Ankita night call | 125 | 54.8% | 7.8 s | 2 | 0 |
 | Ayush explainer (desk format, 98 s) | 130 | 57.7% | 9.6 s (best) | 5 (best) | 2 / 1 (only one shared) |
 Reel95/97 rows: see post_stats 37 / 45. Lesson: Ayush format = longest watch and the only shares. Desk template default is right; one concrete business person as the "victim" of the story helps. All reels still stop near 110-136 views: small sample, do not over-read.
+- 23 Dec 21:20: Reel98 (post 47) + Hire11 (48) stats not collected yet; check next morning. Reel99 = gym, story told from the customer's side.

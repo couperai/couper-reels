@@ -252,3 +252,14 @@ Problem: viewers leave in the first 3 sec. Fix:
    First frame must already show the hook visually (no build-up), plus a hit SFX on frame 0.
 2. CHARACTER: bottom-RIGHT corner in EVERY scene (no left/right alternation), fully visible, never covered. Move captions/graphics left of it.
 3. MORE animation, motion graphics and SFX: whoosh on every cut, pop on each icon/word, riser into the twist, ding/cash on numbers.
+
+## 23 Dec 15:32 — Ankit: NEW DEFAULT TEMPLATE "desk" (Ayush explainer format) — overrides Kinetic + the "avatar bottom-right in every scene" rule
+"Jo Ayush wale ke liye video banaye the usi format me agle video banao, character sirf starting me."
+- spec: {"template":"desk", ...}; reference specs/r98.json; component src/auto/Desk.tsx (+ DThumb cover, made automatically from "thumb"). Font files: reel/public/fonts/anton*.woff2.
+- Look: deep navy, moving stripes, Anton headings (h1 white, h2 blue), app-like panels, amber clock, swipe transitions, progress bar.
+- Avatar ONLY in scene 0 (kind "hook"), never covered. No avatar in later scenes.
+- Kinds: hook(h1,h2,pose,stamp,chips[{e,t}]) chat(who,msgs,ok) call(who,msgs,ok) slots(slots,taken,pick,ok) rows(rows[{e,t,s,tag,tone}],ok) pay(amt,msgs,ok) review(msgs,ok) dash(tiles,bars) hub(rows[{e,t}]) end(kw,foot). h2 max ~17 letters.
+- "cap" = ROMAN Hinglish, phrases split by "|" (max ~28 letters each), same words as "say" (Devanagari). Vary the panels per topic; do not repeat the same scene order every reel.
+- Keep: funny hook -> twist by ~sec 6, 30-45 s, SAMPLE label on made-up numbers, comment+share+follow+FREE audit, custom-coded line, SEO caption, QA PASS. Applies to topic, hiring AND partner reels.
+- 23 Dec 20:30 slot is already filled by Reel98 (post via Poster). The 19:50 run must only chain the next run + log stats, not build another reel.
+- Topics 1-100 are finished. Use /home/claude/auto/topics_next.md in order from 101.

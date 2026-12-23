@@ -26,7 +26,7 @@ def toon(S, name, vd, pieces):
     # FREE Toon template (default since 19 Dec): code-drawn cartoon scenes, upbeat bed, whoosh+pop per cut
     T = '/home/claude/toon'
     d = [round(LEAD + p['dur'] + 0.25, 2) for p in pieces]
-    if S['scenes'][-1].get('cta'): d[-1] = max(d[-1] + 1.2, 4.2)
+    if S['scenes'][-1].get('cta') or S['scenes'][-1].get('kind') == 'end': d[-1] = max(d[-1] + 1.2, 4.2)
     scenes = []
     import wave, numpy as np
     for i, (s, du) in enumerate(zip(S['scenes'], d)):
@@ -59,7 +59,7 @@ def toon(S, name, vd, pieces):
     open(f'{vd}/mix.txt', 'w').write(';'.join(flt) + ';' + ''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,afade=t=out:st={tot - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[o]')
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
     props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes, 'theme': S.get('theme', 'yellow'), 'capStyle': S.get('capStyle', 'karaoke')}
-    comp = {'explain': 'Explain', 'kinetic': 'Kinetic'}.get(S.get('template'), 'Toon')
+    comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk'}.get(S.get('template'), 'Toon')
     for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette'):
         if k in S: props[k] = S[k]
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
@@ -70,7 +70,7 @@ def toon(S, name, vd, pieces):
     if S.get('thumb'):  # 22 Dec: designed cover (thumbnail) for every reel
         tp = dict(S['thumb']); tp.setdefault('presenter', S.get('presenter', 'av_orange_full'))
         json.dump(tp, open(f'{vd}/thumb.json', 'w'), ensure_ascii=False)
-        sh(f'cd {REEL} && npx remotion still src/index.ts KThumb {vd}/thumb.png --props={vd}/thumb.json --browser-executable={B} --log=error')
+        sh(f'cd {REEL} && npx remotion still src/index.ts {'DThumb' if S.get('template') == 'desk' else 'KThumb'} {vd}/thumb.png --props={vd}/thumb.json --browser-executable={B} --log=error')
         sh(f'ffmpeg -y -i {vd}/thumb.png -q:v 2 {OUT}/{name}_cover.jpg')
     open(f'{OUT}/{name}_caption.txt', 'w').write(S.get('caption', ''))
     print('DONE', f'{OUT}/{name}.mp4', f'{tot:.1f}s', [p['src'] for p in pieces][:1])
@@ -86,7 +86,7 @@ def main(spec_path, name):
     os.makedirs(vd, exist_ok=True); open(f'{vd}/say.md5', 'w').write(hv)
     pieces = voice.main(spec_path, vd) or json.load(open(f'{vd}/pieces.json'))
     pieces = json.load(open(f'{vd}/pieces.json'))
-    if S.get('template') in ('toon', 'explain', 'kinetic'):
+    if S.get('template') in ('toon', 'explain', 'kinetic', 'desk'):
         return toon(S, name, vd, pieces)
     sfx(vd)
     t = 0.0; inputs = []; filt = []; scenes = []

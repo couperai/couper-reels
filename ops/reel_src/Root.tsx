@@ -5,6 +5,7 @@ import {LongAuto, longFrames, LongProps} from './auto/LongAuto';
 import {HireBold, boldFrames, BoldProps} from './auto/HireBold';
 import {Toon, toonFrames, ToonProps} from './auto/Toon';
 import {Explain, exFrames, ExProps} from './auto/Explain';
+import {Desk, DThumb, dFrames} from './auto/Desk';
 import {Kinetic, kFrames, KProps, KThumb} from './auto/Kinetic';
 
 const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
@@ -34,6 +35,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Toon" component={Toon as any} width={1080} height={1920} fps={30}
     durationInFrames={300} defaultProps={{scenes: []} as any}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, toonFrames(props as ToonProps))})} />
+  <Composition id="DThumb" component={DThumb as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{l1: "TEXT"} as any} />
+  <Composition id="Desk" component={Desk as any} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{scenes: []} as any} calculateMetadata={({props}: any) => ({durationInFrames: dFrames(props)})} />
   <Composition id="KThumb" component={KThumb as any} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{l1: ""} as any} />
   <Composition id="Kinetic" component={Kinetic as any} width={1080} height={1920} fps={30} defaultProps={{scenes: []} as any}
     calculateMetadata={({props}) => ({durationInFrames: Math.max(1, kFrames(props as KProps))})} />

@@ -1,0 +1,238 @@
+{
+ "template": "desk",
+ "presenter": "av_black_full",
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "shock",
+  "l1": "7 staff rakhe",
+  "l2": "chai zero!",
+  "badge": "Kaun hain ye 7?",
+  "tone": "loss"
+ },
+ "caption": "Maine 7 staff rakhe… aur ek bhi CHAI nahi maangta! ☕😂 | 1 Business, 7 Automation – subah 9 se raat 9 | Couper Ai\n\n😳 TWIST: ye 7 log nahi, 7 automation hain. Dekho din bhar kya karte hain 👇\n\n🕘 9 AM – WhatsApp par turant jawab 💬\n🕚 11 AM – Ankita call uthati hai 📞\n🕐 1 PM – Customer khud slot book karta hai 📅\n🕒 3 PM – Purani lead ko follow-up 🔁\n🕔 5 PM – Payment reminder + UPI link 💸\n🕖 7 PM – Google review request ⭐\n🕘 9 PM – Poore din ki report aapke phone par 📊\n\n👨‍💼 Staff hatana nahi hai. Roz ka repeat kaam system kare, staff customer sambhale ✅\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\nℹ️ Video mein dikhaye numbers aur naam sample hain.\n\n❓ In 7 mein se aapko sabse pehle kaunsa chahiye? Number comment karo 👇\n🔁 Us dost ko share karo jiska staff har ghante chai maangta hai 😄 | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"SYSTEM\" + apna business aur shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#BusinessAutomation #AIforBusiness #WhatsAppAutomation #AIReceptionist #SmallBusinessIndia #DukaanOwner #BusinessOwner #MSMEIndia #AIinHindi #CouperAi #PaymentReminder #GoogleReviews #FunnyReels #ReelsIndia",
+ "yt_title": "Maine 7 Staff Rakhe… Ek Bhi CHAI Nahi Maangta ☕😂 1 Business 7 Automation | Couper Ai #Shorts",
+ "scenes": [
+  {
+   "kind": "hook",
+   "h1": "7 STAFF RAKHE",
+   "h2": "CHAI? EK BHI NAHI!",
+   "pose": "shock",
+   "stamp": "KAUN HAIN YE 7?",
+   "chips": [
+    {
+     "e": "💬",
+     "t": "Reply"
+    },
+    {
+     "e": "📞",
+     "t": "Call"
+    },
+    {
+     "e": "📅",
+     "t": "Booking"
+    },
+    {
+     "e": "🔁",
+     "t": "Follow-up"
+    },
+    {
+     "e": "💸",
+     "t": "Payment"
+    },
+    {
+     "e": "⭐",
+     "t": "Review"
+    },
+    {
+     "e": "📊",
+     "t": "Report"
+    }
+   ],
+   "cap": "Maine 7 staff rakhe…|aur ek bhi chai nahi maangta!",
+   "say": "मैंने सात स्टाफ रखे... और एक भी चाय नहीं माँगता!"
+  },
+  {
+   "kind": "chat",
+   "twist": true,
+   "badge": "1 / 7",
+   "clock": "9 AM",
+   "h1": "Pehla",
+   "h2": "Turant jawab",
+   "who": "WhatsApp",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Bhaiya, price kya hai? 🙏"
+    },
+    {
+     "from": "b",
+     "t": "Namaste ji! ₹2,499. Photo aur location bhej raha hoon 📸"
+    }
+   ],
+   "ok": "Jawab turant gaya",
+   "cap": "Kyunki ye log nahi,|Couper Ai ke automation hain!|Pehla, WhatsApp par|turant jawab deta hai",
+   "say": "क्योंकि ये लोग नहीं, कूपर एआई के ऑटोमेशन हैं! पहला, व्हाट्सऐप पर तुरंत जवाब देता है।"
+  },
+  {
+   "kind": "call",
+   "badge": "2 / 7",
+   "clock": "11 AM",
+   "h1": "Doosri",
+   "h2": "Ankita, call par",
+   "who": "Ankita · Couper Ai",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Aaj dukaan khuli hai?"
+    },
+    {
+     "from": "b",
+     "t": "Haan ji, raat 8 baje tak!"
+    }
+   ],
+   "ok": "Call attend",
+   "cap": "Doosri, Ankita.|Har call uthati hai,|wo bhi Hindi mein",
+   "say": "दूसरी, अंकिता। हर कॉल उठाती है, वो भी हिंदी में।"
+  },
+  {
+   "kind": "slots",
+   "badge": "3 / 7",
+   "clock": "1 PM",
+   "h1": "Teesra",
+   "h2": "Khud booking",
+   "who": "Slot chuniye",
+   "slots": [
+    "10 AM",
+    "11 AM",
+    "12 PM",
+    "4 PM",
+    "5 PM",
+    "6 PM"
+   ],
+   "taken": [
+    1,
+    3
+   ],
+   "pick": 4,
+   "ok": "Booked: Kal, 5 PM",
+   "cap": "Teesra, customer se|khud slot book karwata hai",
+   "say": "तीसरा, कस्टमर से ख़ुद स्लॉट बुक करवाता है।"
+  },
+  {
+   "kind": "rows",
+   "badge": "4 / 7",
+   "clock": "3 PM",
+   "h1": "Chautha",
+   "h2": "Lead follow-up",
+   "who": "Purani leads",
+   "note": "SAMPLE",
+   "rows": [
+    {
+     "e": "🙋",
+     "t": "Neha",
+     "s": "3 din pehle price poocha",
+     "tag": "Message gaya",
+     "tone": "info"
+    },
+    {
+     "e": "👨",
+     "t": "Aman",
+     "s": "Kal demo dekha",
+     "tag": "Garam lead",
+     "tone": "warm"
+    },
+    {
+     "e": "👩",
+     "t": "Priya",
+     "s": "Pichhle hafte poocha",
+     "tag": "Aaj aayegi",
+     "tone": "gain"
+    }
+   ],
+   "ok": "Koi lead nahi chhooti",
+   "cap": "Chautha, jo log|poochh kar chale gaye,|unhe follow-up bhejta hai",
+   "say": "चौथा, जो लोग पूछकर चले गए, उन्हें फ़ॉलो अप भेजता है।"
+  },
+  {
+   "kind": "pay",
+   "badge": "5 / 7",
+   "clock": "5 PM",
+   "h1": "Paanchva",
+   "h2": "Payment yaad",
+   "who": "Rahul ji",
+   "amt": "₹4,500",
+   "msgs": [
+    {
+     "from": "b",
+     "t": "Rahul ji, ₹4,500 baaki hai. Suvidha ho to is link se bhej dijiye 🙏"
+    }
+   ],
+   "ok": "Payment aa gaya",
+   "cap": "Paanchva, pyaar se|payment yaad dilata hai,|UPI link ke saath",
+   "say": "पाँचवाँ, प्यार से पेमेंट याद दिलाता है, यूपीआई लिंक के साथ।"
+  },
+  {
+   "kind": "review",
+   "badge": "6 / 7",
+   "clock": "7 PM",
+   "h1": "Chhatha",
+   "h2": "Google review",
+   "who": "Google Review",
+   "note": "request",
+   "msgs": [
+    {
+     "from": "b",
+     "t": "Aaj aane ke liye dhanyavaad! 🙏 Apna anubhav Google par zaroor likhiye."
+    }
+   ],
+   "ok": "Request bhej di",
+   "cap": "Chhatha, har customer se|Google review maangta hai",
+   "say": "छठा, हर कस्टमर से गूगल रिव्यू माँगता है।"
+  },
+  {
+   "kind": "dash",
+   "badge": "7 / 7",
+   "clock": "9 PM",
+   "h1": "Saatvan",
+   "h2": "Din ki report",
+   "who": "Aaj ka business",
+   "tiles": [
+    {
+     "l": "Messages",
+     "n": 46
+    },
+    {
+     "l": "Calls",
+     "n": 18
+    },
+    {
+     "l": "Bookings",
+     "n": 9
+    },
+    {
+     "l": "Payment aaya",
+     "n": 21500,
+     "pre": "₹",
+     "tone": "gain"
+    }
+   ],
+   "bars": [
+    0.42,
+    0.5,
+    0.46,
+    0.62,
+    0.7,
+    0.95
+   ],
+   "cap": "Aur saatvan, raat 9 baje|poore din ki report|aapke phone par",
+   "say": "और सातवाँ, रात नौ बजे पूरे दिन की रिपोर्ट, आपके फ़ोन पर।"
+  },
+  {
+   "kind": "end",
+   "kw": "SYSTEM",
+   "foot": "Custom-coded, template nahi",
+   "cap": "Aur chai? Wo ab aap|aaram se piyo!|Aapke business ke liye|custom banayenge.|Comment karo SYSTEM,|share karo, aur follow karke|free audit pao",
+   "say": "और चाय? वो अब आप आराम से पियो! आपके बिज़नेस के लिए कस्टम बनाएँगे। कमेंट करो सिस्टम, शेयर करो, और फ़ॉलो करके फ़्री ऑडिट पाओ।"
+  }
+ ]
+}

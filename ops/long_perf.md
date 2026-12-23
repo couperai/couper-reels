@@ -48,3 +48,6 @@ APPLY at 13:55 IST (after quota reset + L7 upload): C0 title "Clinic Ka Phone Ba
 NOTE: all long videos have 1–35 views → channel gets almost no impressions; swaps alone won't fix it. Reels/Shorts that drive subs are the lever.
 - 22 Dec 13:50 L7 'Google Reviews Kaise Badhaye' uploaded h5kIvcM0Jls (private → public 22 Dec 18:00 IST), thumbnail set.
 - 22 Dec 13:55 APPLIED: C0Ylnh68Lc4 thumb v5 + new title; 1n18B48oAFs thumb v5 + new title; tgbslRjnLrs new title. Next look 24 Dec.
+
+## Daily check 23 Dec 10:15 IST
+Windsor YouTube quota EMPTY (reset 13:30 IST), vidIQ 1 credit → no data. C0/1n/tgbs swapped 22 Dec (<48 h) wait; L7 h5kIvcM0Jls <48 h wait. p87BqoALu9U + NyjMl3m_8WM eligible → retry 14:05 IST (trig_013Z19d1GdLg1R8WtxWwqsD7).

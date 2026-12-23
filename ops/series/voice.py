@@ -7,7 +7,7 @@ Keys: env GEMINI, GEMINI2.. rotated (never printed). Fallback: Sarvam Bulbul v3 
 import os, sys, json, base64, re, subprocess, urllib.request, math
 
 def keys(prefix):
-    ks = [v for k, v in sorted(os.environ.items()) if re.fullmatch(prefix + r'\d*', k) and v]
+    ks = [v for k, v in sorted(os.environ.items()) if re.fullmatch(prefix + r'(\d*|_PAID)', k) and v]
     return ks
 
 import time

@@ -1,0 +1,288 @@
+{
+ "title": "Udhaar Wapas Kaise Le? Customer Bhool Jaata Hai… WhatsApp Reminder Se Paisa Wapas (Hindi)",
+ "accent": "#FF7A1A",
+ "parts": [
+  {
+   "scenes": [
+    {
+     "chapter": "Hook: udhaar wale ki shaadi ka card",
+     "type": "hook",
+     "chap": "HOOK",
+     "tag": "UDHAAR · PAYMENT REMINDER",
+     "big": "SHAADI KA CARD AAYA",
+     "sub": "usi Sharma ji ka jinpe ₹18,000 udhaar hai",
+     "head": "Aapke saath bhi?",
+     "points": [
+      "DJ, 500 mehmaan",
+      "Aapka paisa? Pata nahi"
+     ],
+     "cap": "सुबह-सुबह शादी का कार्ड आया... बड़ा सुनहरा, डीजे, पाँच सौ मेहमान। और भेजा किसने? शर्मा जी ने, जिन पर आपका अठारह हज़ार उधार है!"
+    },
+    {
+     "type": "stat",
+     "chap": "HOOK",
+     "num": 8,
+     "suffix": " lakh cr",
+     "label": "MSMEs ka paisa delayed payments mein atka (Economic Survey 2025-26)",
+     "sub": "Economic Survey 2025-26 (via KNN India)",
+     "head": "Aap akele nahi",
+     "points": [
+      "Chhote business sabse zyada",
+      "Cash flow ruk jaata hai"
+     ],
+     "cap": "और आप अकेले नहीं हो। इकोनॉमिक सर्वे के मुताबिक़ भारत के छोटे बिज़नेस का लगभग आठ लाख करोड़ रुपया देर से होने वाले पेमेंट में अटका है।"
+    },
+    {
+     "type": "steps",
+     "chap": "IS VIDEO MEIN",
+     "title": "Aaj kya seekhenge",
+     "items": [
+      "Udhaar wapas kyun nahi aata",
+      "5 tareeke bina rishta bigaade",
+      "Reminder apne aap kaise jaaye"
+     ],
+     "head": "Is video mein",
+     "points": [
+      "Bina jhagde",
+      "Seedha practical"
+     ],
+     "cap": "इस वीडियो में समझेंगे: उधार वापस क्यों नहीं आता, पाँच तरीक़े बिना रिश्ता बिगाड़े, और रिमाइंडर अपने आप कैसे जाए।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Twist: customer jaan-boojhkar nahi rokta",
+     "type": "compare",
+     "chap": "TWIST",
+     "left": {
+      "t": "Hum sochte hain",
+      "items": [
+       "Customer chalak hai",
+       "Dena hi nahi chahta",
+       "Jhagda karna padega"
+      ]
+     },
+     "right": {
+      "t": "Asli wajah",
+      "items": [
+       "Bhool gaya",
+       "Amount yaad nahi",
+       "Kisi ne yaad nahi dilaya"
+      ]
+     },
+     "head": "Twist yahan hai",
+     "points": [
+      "Zyadatar log bhoolte hain",
+      "Yaad dilana aapka kaam"
+     ],
+     "cap": "हम सोचते हैं कस्टमर चालाक है। पर ट्विस्ट ये है... ज़्यादातर लोग जानबूझकर नहीं रोकते, वो बस भूल जाते हैं, और हम शर्म के मारे याद नहीं दिलाते।"
+    },
+    {
+     "type": "coins",
+     "chap": "TWIST",
+     "head": "Sharam ka nuksaan",
+     "points": [
+      "Aap chup",
+      "Paisa atka"
+     ],
+     "big": "Sharam = ₹ atka",
+     "cap": "मतलब नुक़सान उधार का नहीं, शर्म का है। आप चुप रहते हो, और पैसा महीनों अटका रहता है।"
+    },
+    {
+     "type": "stat",
+     "chap": "TWIST",
+     "num": 73,
+     "suffix": " din",
+     "label": "average intezaar ek invoice ke paise ka (Recordent SME report 2026)",
+     "sub": "Recordent Indian SME Receivables Report 2026",
+     "head": "Kitna intezaar?",
+     "points": [
+      "2 mahine se zyada",
+      "Stock, salary sab rukta"
+     ],
+     "cap": "एक रिपोर्ट के मुताबिक़ छोटे बिज़नेस एक बिल के पैसे के लिए औसतन तिहत्तर दिन इंतज़ार करते हैं। सोचो, इतने में स्टॉक, सैलरी, किराया सब रुकता है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Tareeka 1-2: likh kar rakho + sahi din yaad dilao",
+     "type": "steps",
+     "chap": "TAREEKA 1-2",
+     "title": "Pehle 2 kaam",
+     "items": [
+      "Har udhaar ki date + amount likho",
+      "Due date se 1 din pehle yaad dilao",
+      "Phir due date par"
+     ],
+     "head": "Shuruaat yahan se",
+     "points": [
+      "Diary nahi, record",
+      "Samay par reminder"
+     ],
+     "cap": "पहला तरीक़ा: हर उधार लिखकर रखो, तारीख़ और रक़म के साथ। दूसरा: तय दिन से एक दिन पहले, और फिर उसी दिन विनम्रता से याद दिलाओ।"
+    },
+    {
+     "type": "phone",
+     "chap": "TAREEKA 2",
+     "head": "Aisa message",
+     "points": [
+      "Naam ke saath",
+      "Amount + link"
+     ],
+     "cap": "मैसेज ऐसा हो: शर्मा जी, नमस्ते। आपका अठारह हज़ार का हिसाब बाक़ी है। सुविधा हो तो इस यूपीआई लिंक से भेज दीजिए। धन्यवाद।"
+    },
+    {
+     "type": "call",
+     "chap": "TAREEKA 3",
+     "head": "UPI link saath bhejo",
+     "points": [
+      "Ek tap mein payment",
+      "Bahana khatam"
+     ],
+     "cap": "तीसरा: हर रिमाइंडर के साथ यूपीआई लिंक या क्यूआर भेजो। जितना आसान पेमेंट, उतनी जल्दी पैसा।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Tareeka 4: tone badhao, rishta nahi todo",
+     "type": "steps",
+     "chap": "TAREEKA 4",
+     "title": "3 step tone",
+     "items": [
+      "Pehla: dosti wala yaad",
+      "Doosra: saaf amount + date",
+      "Teesra: call, phir hi sakhti"
+     ],
+     "head": "Dheere-dheere",
+     "points": [
+      "Pehle pyaar se",
+      "Rishta bacha rahe"
+     ],
+     "cap": "चौथा: टोन धीरे-धीरे बढ़ाओ। पहला मैसेज दोस्ती वाला, दूसरा साफ़ रक़म और तारीख़ के साथ, और तीसरे पर कॉल। सख़्ती सबसे आख़िर में।"
+    },
+    {
+     "type": "compare",
+     "chap": "DHYAN RAHE",
+     "left": {
+      "t": "Galti",
+      "items": [
+       "Sabke saamne maangna",
+       "Gussa, dhamki",
+       "Roz 10 message"
+      ]
+     },
+     "right": {
+      "t": "Sahi",
+      "items": [
+       "Private message",
+       "Vinamra + saaf",
+       "Tay din par hi"
+      ]
+     },
+     "head": "Ye mat karna",
+     "points": [
+      "Izzat bachi rahe",
+      "Customer wapas aaye"
+     ],
+     "cap": "और ध्यान रहे: सबके सामने मत माँगो, धमकी मत दो, और रोज़ दस मैसेज मत भेजो। इज़्ज़त बची रहेगी तो कस्टमर भी वापस आएगा।"
+    },
+    {
+     "type": "stat",
+     "chap": "TAREEKA 4",
+     "num": 40,
+     "suffix": "%",
+     "label": "tez collection automated reminders se (billing app ka daawa, illustrative)",
+     "sub": "GimBooks blog (vendor claim)",
+     "head": "Reminder ka asar",
+     "points": [
+      "Samay par yaad",
+      "Jaldi paisa"
+     ],
+     "cap": "एक बिलिंग ऐप का दावा है कि अपने आप जाने वाले रिमाइंडर से पैसा लगभग चालीस प्रतिशत जल्दी आता है। ये उनका दावा है, पर बात सीधी है: समय पर याद दिलाओ।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Tareeka 5: reminder apne aap (automation)",
+     "type": "phone",
+     "chap": "TAREEKA 5",
+     "head": "Apne aap",
+     "points": [
+      "Udhaar likha, reminder set",
+      "Paise aaye, malik ko message"
+     ],
+     "cap": "पाँचवाँ और सबसे काम का तरीक़ा: इसे अपने आप होने दो। उधार लिखते ही रिमाइंडर सेट, और पैसा आते ही मालिक को मैसेज।"
+    },
+    {
+     "type": "steps",
+     "chap": "TAREEKA 5",
+     "title": "Couper Ai kaise karta hai",
+     "items": [
+      "WhatsApp par vinamra reminder + UPI link",
+      "Jawab na aaye to Ankita AI ka call",
+      "Roz shaam malik ko udhaar report"
+     ],
+     "head": "Smart system",
+     "points": [
+      "Aapko sharam nahi",
+      "Customer ko izzat"
+     ],
+     "cap": "कूपर एआई में व्हाट्सऐप पर विनम्र रिमाइंडर यूपीआई लिंक के साथ जाता है, जवाब न आए तो अंकिता एआई हिंदी में कॉल करती है, और रोज़ शाम मालिक को रिपोर्ट मिलती है।"
+    },
+    {
+     "type": "coins",
+     "chap": "NATEEJA",
+     "head": "Ek example",
+     "points": [
+      "Pehle ₹2.4 lakh baaki",
+      "2 mahine baad aadha wapas"
+     ],
+     "big": "₹2.4 lakh → ₹1.2 lakh baaki",
+     "cap": "एक उदाहरण: किसी दुकान का दो लाख चालीस हज़ार बाक़ी था, और दो महीने में आधा वापस आ गया, क्योंकि हर किसी को समय पर याद दिलाया गया। ये उदाहरण समझाने के लिए है।"
+    }
+   ]
+  },
+  {
+   "scenes": [
+    {
+     "chapter": "Aaj se shuru + CTA",
+     "type": "steps",
+     "chap": "AAJ SE",
+     "title": "Aaj hi karo",
+     "items": [
+      "Saare udhaar ki list banao",
+      "Top 10 ko aaj vinamra message",
+      "UPI link saath bhejo"
+     ],
+     "head": "Aaj ka kaam",
+     "points": [
+      "Shuruaat free",
+      "Kal se system"
+     ],
+     "cap": "आज ही शुरू करो: सारे उधार की लिस्ट बनाओ, सबसे बड़े दस लोगों को आज विनम्र मैसेज भेजो, और यूपीआई लिंक साथ में। ये बिल्कुल मुफ़्त है।"
+    },
+    {
+     "type": "cta",
+     "chap": "AAPKI BAARI",
+     "kw": "UDHAAR",
+     "big": "Comment UDHAAR + shehar",
+     "sub": "WhatsApp 96755 47948 · Ankita 94294 91139",
+     "head": "Ab aap batao",
+     "points": [
+      "Aapka kitna udhaar baaki?",
+      "Comment karo"
+     ],
+     "cap": "अब बताओ, आपके बिज़नेस का कितना उधार बाक़ी है? कमेंट में लिखो उधार और अपना शहर, हम ये सिस्टम दिखा देंगे। वीडियो काम का लगे तो उस दोस्त को शेयर करो जिसकी दुकान है, और चैनल सब्सक्राइब करो।"
+    }
+   ]
+  }
+ ]
+}

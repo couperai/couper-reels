@@ -1,6 +1,6 @@
 {
- "next_topic": 97,
- "next_reel": 95,
+ "next_topic": 98,
+ "next_reel": 96,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -258,7 +258,8 @@
   "Reel86 Factory 21 Dec 07:30 toon IG 18001324947109934 FB 112922483752246_1504658715180370",
   "Hire06 Agra 21 Dec ~10:00 toon IG 18490018609119761 FB 112922483752246_1504764688503106",
   "Reel87 Pharma 21 Dec 12:30 toon relatable IG 18358482259282795 FB 112922483752246_1504870598492515",
-  "Reel88 RateList avatar 21 Dec ~15:30 IG 18120620459124606 FB 112922483752246_1505000361812872"
+  "Reel88 RateList avatar 21 Dec ~15:30 IG 18120620459124606 FB 112922483752246_1505000361812872",
+  "Reel95 AI-shaadi hook+twist 23 Dec 07:30 Poster post 37 (IG+FB+YT), av_black_half, avatar bottom-right, riser/kick SFX"
  ],
  "presenter_rotation": [
   "av_orange_full",
@@ -266,5 +267,5 @@
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 1
+ "presenter_next": 2
 }

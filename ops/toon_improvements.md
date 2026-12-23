@@ -19,3 +19,4 @@
 - 21 Dec Reel89: frame-0 hook — scene 1 title + avatar on screen from the first frame (was blank fade-in; avatar reels had skip 0.47–0.72 vs Toon 0.33)
 - 21 Dec Reel90: layout variety — avatar switches to the LEFT side in scenes 3 & 5 (chip moves right so nothing covers him); new yellow accent
 - 22 Dec Reel94: frame-0 graphic + concrete-moment hook (no 'bhai sach batana' opener)
+- 23 Dec Reel95: Ankit's new hook rule — funny non-business opener ("AI agents ne shaadi kar li") → twist to staff cost. Avatar fixed bottom-right corner every scene; screen shake + TWIST! stamp + white flash on twist scene; frame-0 kick+clap, riser into twist, 2 extra pops per scene. Thumb: no emoji in l1/l2.

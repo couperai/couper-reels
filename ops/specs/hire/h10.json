@@ -1,0 +1,125 @@
+{
+ "template": "kinetic",
+ "presenter": "av_orange_half",
+ "palette": 2,
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "shrug",
+  "l1": "ज़िंदगी बेकार?",
+  "l2": "Varanasi में JOB",
+  "badge": "₹30–35K+ तक",
+  "tone": "gain",
+  "emoji": "💼"
+ },
+ "caption": "Varanasi, Mirzapur, Jaunpur, Ghazipur Jobs 💼 | Couper Ai Sales Partner Job — apne shehar mein ₹30–35k+ kamai (sirf 31 Dec tak) 🚀\n\n😩 Kya aapki zindagi bekar ho rahi hai? Subah uthe, phone chalaya, raat ko so gaye… roz yahi?\n😳 TWIST: Zindagi bekar nahi hai — bas sahi kaam nahi mila! Varanasi mein hi rehkar AI sales career shuru karo, Delhi–Pune jaane ki zaroorat nahi 🏠\n\n🤖 Couper Ai businesses ke liye custom AI Employee banata hai: WhatsApp bot 💬, AI call receptionist 📞 aur follow-up system ⏱️\n🛠️ Hum template product nahi bechte: har client ki requirement samajh kar custom-coded solution banate hain.\n\n✅ Kaise kaam karega:\n1️⃣ Mahina 1: product details + training (hum denge) 🎓\n2️⃣ Mahina 2: har sale par product-wise commission 💰\n3️⃣ Mahina 3 se: fixed salary + fixed % commission, jab tak saath kaam karein 📈\n\n💪 Jitni takat, utni kamai: ₹30–35k se aage bhi, koi upper limit nahi (fixed amount ki guarantee nahi).\n🎯 Padhe-likhe, sales ka experience, logon se milna-julna aata ho. Kaam professional aur thoda technical.\n\n❓ Aap kis shehar se ho? Comment mein batao 👇\n🔁 Share karo us dost ko jiski zindagi \"bekar\" chal rahi hai 😄 | ➕ FOLLOW @couper_ai_in — roz FREE sales + AI tips 🎁\n⏳ Mauka sirf 31 Dec tak\n👇 Comment karo \"JOB\" + aapka shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139\n\n#VaranasiJobs #Varanasi #Banaras #Mirzapur #Jaunpur #Ghazipur #UPJobs #SalesJobs #JobsInVaranasi #SalesPartner #SalesTraining #WorkFromYourCity #CouperAi #Hiring #Jobs2027",
+ "scenes": [
+  {
+   "kicker": "SACH BATAO",
+   "title": "ज़िंदगी बेकार हो रही है?",
+   "hl": "बेकार",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "😴",
+     "t": "सुबह उठे"
+    },
+    {
+     "e": "📱",
+     "t": "Phone चलाया"
+    },
+    {
+     "e": "🛌",
+     "t": "फिर सो गए"
+    }
+   ],
+   "pose": "shrug",
+   "say_icons": {
+    "फ़ोन": "📱",
+    "सो": "😴"
+   },
+   "cap": "क्या आपकी *ज़िंदगी ~बेकार हो रही है? सुबह उठे, *phone चलाया, फिर ~सो गए?",
+   "say": "क्या आपकी ज़िंदगी बेकार हो रही है? सुबह उठे, फ़ोन चलाया, फिर सो गए?"
+  },
+  {
+   "kicker": "TWIST",
+   "twist": true,
+   "title": "ज़िंदगी नहीं, बस काम गलत है",
+   "hl": "काम गलत",
+   "kind": "words",
+   "words": [
+    "Delhi ❌",
+    "Pune ❌",
+    "Varanasi ✅"
+   ],
+   "pose": "explain",
+   "cap": "*ज़िंदगी बेकार नहीं… बस सही *काम नहीं मिला। और वो *Varanasi में ही है!",
+   "say": "ज़िंदगी बेकार नहीं है। बस सही काम नहीं मिला। और वो काम वाराणसी में ही है।"
+  },
+  {
+   "kicker": "VARANASI • MIRZAPUR • JAUNPUR • GHAZIPUR",
+   "title": "Couper Ai Sales Partner",
+   "hl": "Sales Partner",
+   "kind": "steps",
+   "steps": [
+    "Month 1: training हम देंगे",
+    "Month 2: commission हर sale पर",
+    "Month 3+: fixed salary + %"
+   ],
+   "pose": "laptop",
+   "cap": "पहले महीने *training, दूसरे में *commission, तीसरे से *fixed *salary + *%।",
+   "say": "बनो सेल्स पार्टनर! पहले महीने ट्रेनिंग, दूसरे महीने हर सेल पर कमीशन, और तीसरे महीने से फ़िक्स सैलरी और फ़िक्स परसेंट कमीशन।"
+  },
+  {
+   "kicker": "MEHNAT KE HISAAB SE",
+   "title": "जितनी ताक़त, उतनी कमाई",
+   "hl": "उतनी कमाई",
+   "kind": "stat",
+   "stat": {
+    "n": 35000,
+    "pre": "₹",
+    "suf": "+",
+    "label": "महीना तक, आगे भी",
+    "tone": "gain"
+   },
+   "pose": "celebrate",
+   "cap": "*₹30–35K महीना तक, मेहनत से आगे भी... फ़िक्स रक़म की ~guarantee ~नहीं।",
+   "say": "कमाई तीस से पैंतीस हज़ार महीना तक, और मेहनत से आगे भी। जितनी ताक़त, उतनी कमाई। हाँ, फ़िक्स रक़म की गारंटी नहीं।"
+  },
+  {
+   "kicker": "KISKE LIYE",
+   "title": "ये आपके लिए है अगर...",
+   "hl": "आपके लिए",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "🎓",
+     "t": "पढ़े-लिखे"
+    },
+    {
+     "e": "🤝",
+     "t": "Sales अनुभव"
+    },
+    {
+     "e": "🗣️",
+     "t": "लोगों से बात"
+    }
+   ],
+   "pose": "thumbs",
+   "cap": "पढ़े-लिखे हो, *sales का अनुभव है, लोगों से मिलना पसंद है? काम *professional और थोड़ा *technical।",
+   "say": "पढ़े-लिखे हो, सेल्स का अनुभव है, और लोगों से मिलना पसंद है? तो ये काम आपके लिए है। काम प्रोफ़ेशनल है, और थोड़ा टेक्निकल।"
+  },
+  {
+   "title": "31 Dec तक मौका",
+   "hl": "31 Dec",
+   "kind": "cta",
+   "cta": {
+    "kw": "JOB",
+    "q": "आप किस शहर से हो?",
+    "gift": "Follow करो → रोज़ FREE sales + AI tips"
+   },
+   "pose": "thumbs",
+   "cap": "Comment करो JOB + शहर... share करो, follow करो।",
+   "say": "इकतीस दिसंबर तक कमेंट करो जॉब, और अपना शहर लिखो। जिस दोस्त की ज़िंदगी बेकार चल रही है, उसे शेयर करो, और पेज फ़ॉलो करो।"
+  }
+ ]
+}

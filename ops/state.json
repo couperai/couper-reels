@@ -216,7 +216,7 @@
   }
  ],
  "hire_pending": null,
- "partner_next": 5,
+ "partner_next": 6,
  "partner_posted": [
   {
    "name": "Partner01_Competitor",
@@ -237,7 +237,8 @@
    "date": "2026-12-21",
    "template": "explain+ankit"
   },
-  "Partner04_Ankit 22 Dec Poster post 21"
+  "Partner04_Ankit 22 Dec Poster post 21",
+  "p5 23 Dec 14:00 post 42"
  ],
  "hire_city_next": 9,
  "twist_experiment": {
@@ -261,7 +262,8 @@
   "Reel88 RateList avatar 21 Dec ~15:30 IG 18120620459124606 FB 112922483752246_1505000361812872",
   "Reel95 AI-shaadi hook+twist 23 Dec 07:30 Poster post 37 (IG+FB+YT), av_black_half, avatar bottom-right, riser/kick SFX",
   "Hire10 Varanasi 23 Dec 10:00 Poster post 38 (IG+FB), 'zindagi bekar?' hook + twist",
-  "Reel96 Ankita night-call twist 23 Dec 12:30 Poster post 39 (IG+FB+YT), av_orange_half"
+  "Reel96 Ankita night-call twist 23 Dec 12:30 Poster post 39 (IG+FB+YT), av_orange_half",
+  "Partner05 ChatGPT-twist 23 Dec 14:00 post 42 (IG+FB)"
  ],
  "presenter_rotation": [
   "av_orange_full",

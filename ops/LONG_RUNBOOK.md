@@ -53,3 +53,8 @@ Runs every day at 10:15 IST (self-chained send_later). For every long video in l
 
 ## 23 Dec: upload fallback
 If Windsor upload_video says the 1/day limit is used, schedule the long video via Couper Poster ws:1 schedule_post (type "long", platforms ["youtube"], scheduled_at 18:00 IST, youtube_title/description/tags/thumbnail_url, privacy public). Poster publishes at that time (no Windsor quota needed).
+
+## 23 Dec 14:36 — Ankit: THUMBNAIL STYLE LOCK (long videos)
+Only two styles: (A) full AI photorealistic real-looking people/scene, or (B) white logo theme + his 3D avatar (ops/mk2.py). NO flat cartoon / yellow toon thumbnails.
+Free Gemini key has no image quota (429 on every image model, 23 Dec), so default = B. Do not spend the paid key on images unless Ankit says yes.
+No invented results as fact ("100% fees aayi") in thumbnails or titles.

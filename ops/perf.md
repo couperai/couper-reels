@@ -104,3 +104,10 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 Lesson: realistic "moment" hook did not stop scroll. Ankit's new rule (23 Dec): funny/unexpected non-business opener → sudden twist. Avatar bottom-right always, more SFX/motion.
 - 23 Dec 11:50: Reel95 (AI shaadi hook, ~4.5 h): IG 109 views, 3s skip 59.8% (vs 70.4% Reel94), avg 6.2 s, 2 likes; FB 15; YT 1. Funny-twist hook better than "moment" hook. Keep; push hook even harder (story-twist with a person on screen).
 - 23 Dec 14:50: Reel96 (12:30) stats not collected yet by Poster. Reel95 latest = 109 IG views, skip 59.8%, avg 6.2 s. All Kinetic reels hold only 5-7 s, so Reel97 is shorter (5 scenes) with the twist by ~second 6.
+
+## 23 Dec 19:50 check (IG)
+| Reel | views | 3s skip | avg watch | likes | shares/saves |
+|---|---|---|---|---|---|
+| 96 Ankita night call | 125 | 54.8% | 7.8 s | 2 | 0 |
+| Ayush explainer (desk format, 98 s) | 130 | 57.7% | 9.6 s (best) | 5 (best) | 2 / 1 (only one shared) |
+Reel95/97 rows: see post_stats 37 / 45. Lesson: Ayush format = longest watch and the only shares. Desk template default is right; one concrete business person as the "victim" of the story helps. All reels still stop near 110-136 views: small sample, do not over-read.

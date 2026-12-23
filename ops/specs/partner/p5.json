@@ -1,0 +1,128 @@
+{
+ "template": "kinetic",
+ "presenter": "av_black_full",
+ "palette": 4,
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "shock",
+  "l1": "Client भाग गया!",
+  "l2": "ChatGPT के पास?",
+  "badge": "Agency Owners",
+  "tone": "loss",
+  "emoji": "🤖"
+ },
+ "caption": "Client aapki agency chhod ke chala gaya… kisi aur agency ke paas? Nahi bhai — ChatGPT ke paas 😂🤖 | White-label AI Partnership for Agencies (sirf agencies ke liye) 🤝\n\n😩 Aaj ka client sochta hai \"AI se sab ho jaayega\" — posts bhi, replies bhi, ads bhi\n😳 TWIST: Client AI se nahi bhaag raha… wo AI KHAREEDNA chahta hai! Aur wo AI aap bech sakte ho, apne brand par 🏷️\n\n🤝 Couper Ai ke saath 2 raaste:\n🏷️ WHITE-LABEL: hum banate hain, aap apne brand aur apni pricing par bechte ho\n💰 COMMISSION: aap client laao, har closed deal par commission\n\n✅ Kya bech sakte ho: WhatsApp AI bot 💬, AI call receptionist 📞, lead follow-up ⏱️, booking + reminder 📅\n🛠️ Hum template product nahi bechte – har client ki requirement samajh kar custom-coded solution banate hain.\n📈 Wahi client, ek nayi monthly service → aapki agency ki kamai badhti hai, client bhi rukta hai\n\n❓ Aapke kitne clients ne pichhle mahine \"AI\" ka naam liya? Comment karo 👇\n🔁 Share karo kisi agency owner dost ko | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapki agency ka FREE AI Audit\n👇 Comment karo \"PARTNER\" + aapka shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#AgencyOwner #DigitalMarketingAgency #WhiteLabel #WhiteLabelAI #AIAgency #AgencyGrowth #SocialMediaAgency #MarketingAgencyIndia #AIforAgencies #ResellAI #CouperAi #AgencyLife #FunnyReels",
+ "scenes": [
+  {
+   "kicker": "AGENCY OWNERS",
+   "title": "Client भाग गया… किसके पास?",
+   "hl": "भाग गया",
+   "kind": "chat",
+   "chat": [
+    {
+     "from": "c",
+     "t": "Bhai, ab ChatGPT se kar lunga 😎"
+    },
+    {
+     "from": "c",
+     "t": "Contract cancel 🙏"
+    }
+   ],
+   "pose": "shock",
+   "say_icons": {
+    "क्लाइंट": "🏃",
+    "चैटजीपीटी": "🤖"
+   },
+   "cap": "आपका *client एजेंसी छोड़कर भाग गया… किसी और एजेंसी के पास? नहीं भाई… ~ChatGPT के पास!",
+   "say": "आपका क्लाइंट एजेंसी छोड़कर भाग गया... किसी और एजेंसी के पास? नहीं भाई... चैटजीपीटी के पास!"
+  },
+  {
+   "kicker": "AAJ KA CLIENT",
+   "title": "\"AI से सब हो जाएगा\"",
+   "hl": "सब हो जाएगा",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "📝",
+     "t": "Posts"
+    },
+    {
+     "e": "💬",
+     "t": "Replies"
+    },
+    {
+     "e": "📢",
+     "t": "Ads"
+    }
+   ],
+   "pose": "shrug",
+   "cap": "आज का *client सोचता है: *posts, *replies, *ads… सब ~AI से हो जाएगा।",
+   "say": "आज का क्लाइंट सोचता है: पोस्ट, रिप्लाई, ऐड्स, सब एआई से हो जाएगा।"
+  },
+  {
+   "kicker": "TWIST",
+   "twist": true,
+   "title": "Client AI खरीदना चाहता है",
+   "hl": "खरीदना",
+   "kind": "words",
+   "words": [
+    "AI से डर ❌",
+    "AI बेचो ✅",
+    "अपने brand पर 🏷️"
+   ],
+   "pose": "point",
+   "cap": "*Twist ये है… *client AI से भाग नहीं रहा, वो *AI *खरीदना चाहता है। और वो *AI आप बेच सकते हो!",
+   "say": "ट्विस्ट ये है... क्लाइंट एआई से भाग नहीं रहा। वो एआई ख़रीदना चाहता है। और वो एआई आप बेच सकते हो, अपने ब्रांड पर!"
+  },
+  {
+   "kicker": "COUPER AI PARTNERSHIP",
+   "title": "2 रास्ते",
+   "hl": "2 रास्ते",
+   "kind": "steps",
+   "steps": [
+    "White-label: आपका brand, आपकी pricing",
+    "Commission: client लाओ, हर deal पर %",
+    "हम बनाते हैं custom-coded"
+   ],
+   "pose": "explain",
+   "cap": "*White-label में हम बनाते हैं, आप अपने *brand पर बेचते हो। या *client लाओ और *commission लो।",
+   "say": "कूपर एआई के साथ दो रास्ते: व्हाइट लेबल, जहाँ हम बनाते हैं और आप अपने ब्रांड और अपनी कीमत पर बेचते हो। या क्लाइंट लाओ, और हर डील पर कमीशन लो।"
+  },
+  {
+   "kicker": "KYA BECH SAKTE HO",
+   "title": "वही client, नई service",
+   "hl": "नई service",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "💬",
+     "t": "WhatsApp bot"
+    },
+    {
+     "e": "📞",
+     "t": "AI call"
+    },
+    {
+     "e": "📅",
+     "t": "Booking"
+    }
+   ],
+   "pose": "thumbs",
+   "cap": "*WhatsApp *bot, *AI *call *receptionist, *booking… हर *client की *requirement समझकर *custom, ~template ~नहीं।",
+   "say": "व्हाट्सऐप बॉट, एआई कॉल रिसेप्शनिस्ट, बुकिंग और रिमाइंडर। हर क्लाइंट की ज़रूरत समझकर कस्टम बनाते हैं, टेम्पलेट नहीं। वही क्लाइंट, एक नई मंथली सर्विस।"
+  },
+  {
+   "title": "कितने clients ने AI पूछा?",
+   "hl": "AI पूछा",
+   "kind": "cta",
+   "cta": {
+    "kw": "PARTNER",
+    "q": "कितने clients ने AI माँगा?",
+    "gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+   },
+   "pose": "thumbs",
+   "cap": "Comment करो PARTNER + शहर... share करो, follow करो।",
+   "say": "पिछले महीने कितने क्लाइंट्स ने एआई का नाम लिया? कमेंट करो पार्टनर और अपना शहर। किसी एजेंसी वाले दोस्त को शेयर करो, और पेज फ़ॉलो करो।"
+  }
+ ]
+}

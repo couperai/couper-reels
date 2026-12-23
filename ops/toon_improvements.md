@@ -21,3 +21,4 @@
 - 22 Dec Reel94: frame-0 graphic + concrete-moment hook (no 'bhai sach batana' opener)
 - 23 Dec Reel95: Ankit's new hook rule — funny non-business opener ("AI agents ne shaadi kar li") → twist to staff cost. Avatar fixed bottom-right corner every scene; screen shake + TWIST! stamp + white flash on twist scene; frame-0 kick+clap, riser into twist, 2 extra pops per scene. Thumb: no emoji in l1/l2.
 - 23 Dec Reel96: story-twist hook ('raat 11 baje kisi ladki ne phone uthaya' → Ankita AI). Thumb badge asks the mystery instead of revealing it. voice.py now also uses GEMINI_PAID key after free key 429s (Sarvam has no credit: 402).
+- 23 Dec Reel97: shorter (31 s, 5 scenes), twist by ~sec 6, comedy hook (jyotishi: Shani nahi, phone bhaari hai).

@@ -1,0 +1,132 @@
+{
+ "template": "kinetic",
+ "presenter": "av_black_full",
+ "palette": 0,
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "shock",
+  "l1": "दुकान की कुंडली",
+  "l2": "शनि नहीं, फ़ोन!",
+  "badge": "दोष किसका?",
+  "tone": "loss",
+  "emoji": "🔮"
+ },
+ "caption": "Jyotishi ji ne meri dukaan ki kundli dekhi 🔮 Bole: \"Beta, Shani nahi… tera PHONE bhaari hai!\" 😂📞 | Business Automation in Hindi – Couper Ai\n\n😳 TWIST: Dhandha graho ki wajah se nahi rukta. Rukta hai jab customer ko time par jawab nahi milta!\n\n🔍 Aapke business mein customer kahan chhoot raha hai?\n🏥 Clinic: call kisi ne nahi uthaya\n🏫 School: admission enquiry ka jawab agle din\n🍽️ Restaurant: WhatsApp order dekha hi nahi\n\n✅ Couper Ai ka upaay:\n📲 WhatsApp par turant reply\n📞 Ankita, hamari AI receptionist, call uthati hai aur Hindi mein baat karti hai\n📅 Booking + follow-up reminder apne aap\n\n🛠️ Hum template product nahi bechte – aapke business ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapka business kaunsa hai? Comment mein likho 👇\n🔁 Us dost ko share karo jo har cheez ka dosh Shani ko deta hai 😄 | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke business ka FREE AI Audit\n👇 Comment karo \"KUNDLI\" + apna business + shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#BusinessAutomation #AIforBusiness #WhatsAppAutomation #AIReceptionist #SmallBusinessIndia #DukaanOwner #ClinicOwner #RestaurantOwner #SchoolOwner #MSMEIndia #AIinHindi #CouperAi #FunnyReels #ReelsIndia",
+ "yt_title": "Jyotishi Ne Dukaan Ki Kundli Dekhi 😂 Bole Tera PHONE Bhaari Hai! Couper Ai #Shorts",
+ "scenes": [
+  {
+   "kicker": "DUKAAN KI KUNDLI",
+   "title": "शनि नहीं, फ़ोन भारी है!",
+   "hl": "फ़ोन भारी है",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "🔮",
+     "t": "कुंडली"
+    },
+    {
+     "e": "🪐",
+     "t": "शनि? नहीं"
+    },
+    {
+     "e": "📞",
+     "t": "Phone!"
+    }
+   ],
+   "pose": "shock",
+   "say_icons": {
+    "ज्योतिषी": "🔮",
+    "शनि": "🪐",
+    "फ़ोन": "📞"
+   },
+   "cap": "*ज्योतिषी ने मेरी दुकान की *कुंडली देखी… बोले, *शनि नहीं बेटा, तेरा ~फ़ोन भारी है!",
+   "say": "ज्योतिषी ने मेरी दुकान की कुंडली देखी... बोले, शनि नहीं बेटा, तेरा फ़ोन भारी है!"
+  },
+  {
+   "kicker": "TWIST",
+   "twist": true,
+   "title": "दोष ग्रहों का नहीं",
+   "hl": "ग्रहों का नहीं",
+   "kind": "chat",
+   "chat": [
+    {
+     "from": "c",
+     "t": "Bhaiya, price kya hai?"
+    },
+    {
+     "from": "c",
+     "t": "Hello?? Koi hai?"
+    },
+    {
+     "from": "c",
+     "t": "Rehne do, dusri jagah se le liya"
+    }
+   ],
+   "pose": "point",
+   "say_icons": {
+    "कस्टमर": "🙋",
+    "जवाब": "💬"
+   },
+   "cap": "और बात *सही थी! *Customer पूछता रहा, *जवाब नहीं मिला, और वो ~दूसरी ~दुकान चला गया।",
+   "say": "और बात सही थी! कस्टमर पूछता रहा, जवाब नहीं मिला, और वो दूसरी दुकान चला गया।"
+  },
+  {
+   "kicker": "AAPKA KAUNSA?",
+   "title": "Customer कहाँ छूटता है?",
+   "hl": "कहाँ छूटता है",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "🏥",
+     "t": "Call छूटा"
+    },
+    {
+     "e": "🏫",
+     "t": "जवाब कल"
+    },
+    {
+     "e": "🍽️",
+     "t": "Order छूटा"
+    }
+   ],
+   "pose": "think",
+   "say_icons": {
+    "क्लिनिक": "🏥",
+    "स्कूल": "🏫",
+    "रेस्टोरेंट": "🍽️"
+   },
+   "cap": "*Clinic में ~call छूटा, *school में जवाब ~अगले ~दिन, *restaurant में ~order देखा ही नहीं।",
+   "say": "क्लिनिक में कॉल छूटा, स्कूल में जवाब अगले दिन, और रेस्टोरेंट में ऑर्डर देखा ही नहीं।"
+  },
+  {
+   "kicker": "COUPER AI KA UPAAY",
+   "title": "अंगूठी नहीं, system लगाओ",
+   "hl": "system लगाओ",
+   "kind": "steps",
+   "steps": [
+    "WhatsApp पर तुरंत reply",
+    "Ankita call उठाती है",
+    "Reminder अपने आप"
+   ],
+   "pose": "explain",
+   "say_icons": {
+    "अंगूठी": "💍"
+   },
+   "cap": "उपाय? *अंगूठी नहीं! *Couper *Ai आपके business के हिसाब से *custom *system बनाता है, ~template ~नहीं।",
+   "say": "उपाय? अंगूठी नहीं! कूपर एआई आपके बिज़नेस के हिसाब से कस्टम सिस्टम बनाता है, टेम्पलेट नहीं।"
+  },
+  {
+   "title": "आपका business कौनसा?",
+   "hl": "कौनसा",
+   "kind": "cta",
+   "cta": {
+    "kw": "KUNDLI",
+    "q": "आपका business कौनसा है?",
+    "gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+   },
+   "pose": "thumbs",
+   "cap": "Comment करो KUNDLI + अपना business... share करो, follow करो।",
+   "say": "कमेंट करो कुंडली, और अपना बिज़नेस लिखो। दोस्त को शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "next_topic": 99,
- "next_reel": 97,
+ "next_topic": 100,
+ "next_reel": 98,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -263,7 +263,8 @@
   "Reel95 AI-shaadi hook+twist 23 Dec 07:30 Poster post 37 (IG+FB+YT), av_black_half, avatar bottom-right, riser/kick SFX",
   "Hire10 Varanasi 23 Dec 10:00 Poster post 38 (IG+FB), 'zindagi bekar?' hook + twist",
   "Reel96 Ankita night-call twist 23 Dec 12:30 Poster post 39 (IG+FB+YT), av_orange_half",
-  "Partner05 ChatGPT-twist 23 Dec 14:00 post 42 (IG+FB)"
+  "Partner05 ChatGPT-twist 23 Dec 14:00 post 42 (IG+FB)",
+  "Reel97 kundli hook, topic 99, 23 Dec 15:30, av_black_full, 5 scenes/31 s"
  ],
  "presenter_rotation": [
   "av_orange_full",
@@ -271,5 +272,5 @@
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 3
+ "presenter_next": 0
 }

@@ -263,3 +263,4 @@ Problem: viewers leave in the first 3 sec. Fix:
 - Keep: funny hook -> twist by ~sec 6, 30-45 s, SAMPLE label on made-up numbers, comment+share+follow+FREE audit, custom-coded line, SEO caption, QA PASS. Applies to topic, hiring AND partner reels.
 - 23 Dec 20:30 slot is already filled by Reel98 (post via Poster). The 19:50 run must only chain the next run + log stats, not build another reel.
 - Topics 1-100 are finished. Use /home/claude/auto/topics_next.md in order from 101.
+- desk extra: kind "big"(amt,ok,note); end card props sub, extra. With shrug/wide poses use 6+ chips; chips sit behind the avatar.

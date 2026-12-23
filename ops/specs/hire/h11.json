@@ -1,0 +1,193 @@
+{
+ "template": "desk",
+ "presenter": "av_orange_full",
+ "cover_t": 1,
+ "thumb": {
+  "pose": "shrug",
+  "l1": "Mummy: beta,",
+  "l2": "kaam dhanda?",
+  "badge": "Gwalior mein job",
+  "tone": "gain"
+ },
+ "caption": "Gwalior, Bhind, Morena, Datia Jobs 💼 | Couper Ai Sales Partner Job – apne shehar mein ₹30–35k+ mahina tak (sirf 31 Dec tak) 🚀\n\n👩 Mummy: \"Beta, aajkal kar kya raha hai?\"\n🙈 Main: \"Mummy… network issue hai!\" 😂\n😳 TWIST: is baar mummy ne khud job bhej di!\n\n👩 Mummy ke 3 sawaal, seedhe jawab:\n❓ Ghar chhodna padega? 👉 Nahi, apne hi shehar mein 🏠\n❓ Kaam kya hai? 👉 Dukaan, clinic aur school ko Couper Ai ka system dikhana aur bechna 🤝\n❓ Paisa? 👉 ₹30–35k mahina tak. Jitni takat utni kamai, koi upper limit nahi. Fixed amount ki guarantee nahi.\n\n✅ Kaise chalega:\n1️⃣ Mahina 1: product details + training 🎓\n2️⃣ Mahina 2: har sale par product-wise commission 💰\n3️⃣ Mahina 3 se: fixed salary + fixed % commission 📈\n\n🎯 Kiske liye: padhe-likhe, sales ka experience, logon se milna pasand ho. Kaam professional aur thoda technical.\n🛠️ Hum template product nahi bechte – har client ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aapki mummy sabse zyada kya poochti hain? Comment karo 👇\n🔁 Us dost ko share karo jiska hamesha \"network issue\" rehta hai 😄 | ➕ FOLLOW @couper_ai_in – sales + AI tips\n👇 Comment karo \"JOB\" + aapka shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139\n\n#GwaliorJobs #Gwalior #Bhind #Morena #Datia #MPJobs #SalesJobs #JobsInGwalior #SalesPartner #SalesTraining #WorkFromYourCity #CouperAi #Hiring #FunnyReels",
+ "scenes": [
+  {
+   "kind": "hook",
+   "h1": "MUMMY KA CALL",
+   "h2": "KAR KYA RAHA HAI?",
+   "pose": "shrug",
+   "stamp": "NETWORK ISSUE HAI!",
+   "chips": [
+    {
+     "e": "👩",
+     "t": "Mummy"
+    },
+    {
+     "e": "📞",
+     "t": "17 calls"
+    },
+    {
+     "e": "❓",
+     "t": "Job?"
+    },
+    {
+     "e": "📶",
+     "t": "Network"
+    },
+    {
+     "e": "🛌",
+     "t": "Main"
+    },
+    {
+     "e": "🙈",
+     "t": "Bahana"
+    }
+   ],
+   "cap": "Mummy ne poocha,|beta, kar kya raha hai?|Maine kaha, network issue hai!",
+   "say": "मम्मी ने पूछा, बेटा, कर क्या रहा है? मैंने कहा, नेटवर्क इशू है!"
+  },
+  {
+   "kind": "chat",
+   "twist": true,
+   "badge": "GWALIOR",
+   "h1": "Twist!",
+   "h2": "Mummy ne job bheji",
+   "who": "Mummy ❤️",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Bahana band kar. Ye dekh 👇"
+    },
+    {
+     "from": "c",
+     "t": "Couper Ai Sales Partner. Gwalior, Bhind, Morena, Datia"
+    },
+    {
+     "from": "b",
+     "t": "Mummy, aap to HR nikli! 😳"
+    }
+   ],
+   "cap": "Par is baar mummy ne|khud job bhej di!|Couper Ai Sales Partner,|Gwalior mein hi",
+   "say": "पर इस बार मम्मी ने ख़ुद जॉब भेज दी! कूपर एआई सेल्स पार्टनर, ग्वालियर में ही।"
+  },
+  {
+   "kind": "rows",
+   "badge": "SAWAAL 1",
+   "h1": "Kaam kya hai?",
+   "h2": "Milo aur dikhao",
+   "who": "Aap kisse miloge",
+   "rows": [
+    {
+     "e": "🏪",
+     "t": "Dukaan",
+     "s": "WhatsApp par jawab",
+     "tag": "Demo",
+     "tone": "info"
+    },
+    {
+     "e": "🏥",
+     "t": "Clinic",
+     "s": "Call receptionist",
+     "tag": "Demo",
+     "tone": "warm"
+    },
+    {
+     "e": "🏫",
+     "t": "School",
+     "s": "Fees + admission",
+     "tag": "Demo",
+     "tone": "gain"
+    }
+   ],
+   "ok": "Custom-coded system",
+   "cap": "Kaam? Apne shehar ki dukaan,|clinic aur school ko|hamara system dikhana,|aur bechna",
+   "say": "काम? अपने शहर की दुकान, क्लिनिक और स्कूल को हमारा सिस्टम दिखाना, और बेचना।"
+  },
+  {
+   "kind": "rows",
+   "badge": "SAWAAL 2",
+   "h1": "Kaise chalega?",
+   "h2": "3 mahine ka plan",
+   "who": "Mahina dar mahina",
+   "rows": [
+    {
+     "e": "🎓",
+     "t": "Mahina 1",
+     "s": "Product + training",
+     "tag": "Seekho",
+     "tone": "info"
+    },
+    {
+     "e": "💰",
+     "t": "Mahina 2",
+     "s": "Har sale par",
+     "tag": "Commission",
+     "tone": "warm"
+    },
+    {
+     "e": "📈",
+     "t": "Mahina 3 se",
+     "s": "Commission ke saath",
+     "tag": "Fixed salary",
+     "tone": "gain"
+    }
+   ],
+   "cap": "Pehle mahine training,|doosre mein har sale|par commission,|teesre se fixed salary|aur commission",
+   "say": "पहले महीने ट्रेनिंग, दूसरे में हर सेल पर कमीशन, तीसरे से फ़िक्स सैलरी और कमीशन।"
+  },
+  {
+   "kind": "big",
+   "badge": "SAWAAL 3",
+   "h1": "Paisa kitna?",
+   "h2": "Jitni takat",
+   "who": "Kamai",
+   "note": "mahina tak",
+   "amt": "₹30–35K+",
+   "ok": "Upper limit nahi",
+   "cap": "Kamai pentees hazaar|mahina tak, aur jitni takat,|utni kamai.|Fixed guarantee nahi",
+   "say": "कमाई पैंतीस हज़ार महीना तक, और जितनी ताक़त, उतनी कमाई। फ़िक्स गारंटी नहीं।"
+  },
+  {
+   "kind": "rows",
+   "badge": "KISKE LIYE",
+   "h1": "Aap mein ye hai?",
+   "h2": "To apply karo",
+   "who": "Chahiye kya",
+   "rows": [
+    {
+     "e": "📚",
+     "t": "Padhe-likhe",
+     "s": "Thoda technical kaam",
+     "tag": "✓",
+     "tone": "gain"
+    },
+    {
+     "e": "🤝",
+     "t": "Sales experience",
+     "s": "Kuch becha ho",
+     "tag": "✓",
+     "tone": "gain"
+    },
+    {
+     "e": "🗣️",
+     "t": "Milna pasand",
+     "s": "Logon se baat",
+     "tag": "✓",
+     "tone": "gain"
+    }
+   ],
+   "ok": "31 Dec tak",
+   "cap": "Padhe-likhe ho,|sales ka anubhav hai,|logon se milna pasand hai?",
+   "say": "पढ़े-लिखे हो, सेल्स का अनुभव है, लोगों से मिलना पसंद है?"
+  },
+  {
+   "kind": "end",
+   "kw": "JOB",
+   "sub": "+ aapka shehar",
+   "extra": "🎁 Sales tips",
+   "foot": "Sales Partner · 31 Dec tak",
+   "cap": "To comment karo JOB|aur apna shehar.|Dost ko share karo,|page follow karo,|aur mummy ko bata do,|network aa gaya!",
+   "say": "तो कमेंट करो जॉब और अपना शहर। दोस्त को शेयर करो, पेज फ़ॉलो करो, और मम्मी को बता दो, नेटवर्क आ गया!"
+  }
+ ]
+}

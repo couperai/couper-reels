@@ -194,7 +194,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 11,
+ "hire_next": 12,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -240,7 +240,7 @@
   "Partner04_Ankit 22 Dec Poster post 21",
   "p5 23 Dec 14:00 post 42"
  ],
- "hire_city_next": 9,
+ "hire_city_next": 10,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },
@@ -266,7 +266,8 @@
   "Reel96 Ankita night-call twist 23 Dec 12:30 Poster post 39 (IG+FB+YT), av_orange_half",
   "Partner05 ChatGPT-twist 23 Dec 14:00 post 42 (IG+FB)",
   "Reel97 kundli hook, topic 99, 23 Dec 15:30, av_black_full, 5 scenes/31 s",
-  "Reel98 7 staff/chai hook, topic 100, desk template, 23 Dec 20:30"
+  "Reel98 7 staff/chai hook, topic 100, desk template, 23 Dec 20:30",
+  "Hire11 Gwalior mummy hook, desk template, 23 Dec 18:00 (IG+FB)"
  ],
  "presenter_rotation": [
   "av_orange_full",

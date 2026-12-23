@@ -50,3 +50,6 @@ Runs every day at 10:15 IST (self-chained send_later). For every long video in l
 
 
 ## TWIST (user 18 Dec 23:20): every long video from 19 Dec follows the TWIST rules in RUNBOOK.md (expected -> unexpected cold open in first 20 s, second twist at mid-point, mirror question before CTA). Evaluate with the reels on 21 Dec.
+
+## 23 Dec: upload fallback
+If Windsor upload_video says the 1/day limit is used, schedule the long video via Couper Poster ws:1 schedule_post (type "long", platforms ["youtube"], scheduled_at 18:00 IST, youtube_title/description/tags/thumbnail_url, privacy public). Poster publishes at that time (no Windsor quota needed).

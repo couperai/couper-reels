@@ -51,3 +51,4 @@ NOTE: all long videos have 1–35 views → channel gets almost no impressions; 
 
 ## Daily check 23 Dec 10:15 IST
 Windsor YouTube quota EMPTY (reset 13:30 IST), vidIQ 1 credit → no data. C0/1n/tgbs swapped 22 Dec (<48 h) wait; L7 h5kIvcM0Jls <48 h wait. p87BqoALu9U + NyjMl3m_8WM eligible → retry 14:05 IST (trig_013Z19d1GdLg1R8WtxWwqsD7).
+- 23 Dec 13:43 L8 'Udhaar Wapas Kaise Le?' (2:39): Windsor upload refused (1 upload/day already used). Scheduled instead via Couper Poster ws:1 post 43 (type long, YouTube only, public 18:00 IST, thumb long/L8_udhaar.jpg). Get the YT id from get_post 43 after 18:00.

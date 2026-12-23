@@ -1,0 +1,141 @@
+{
+ "template": "kinetic",
+ "presenter": "av_black_half",
+ "palette": 1,
+ "cover_t": 1.0,
+ "thumb": {
+  "pose": "celebrate",
+  "l1": "AI ने शादी कर ली",
+  "l2": "Staff से सस्ता?",
+  "badge": "24x7, बिना छुट्टी",
+  "tone": "gain",
+  "emoji": "🤖"
+ },
+ "caption": "AI agents ने आज शादी कर ली 💍🤖 …और honeymoon पर भी आपके customers को reply करते रहे 😳 | AI Automation vs 1 Staff – कौन सस्ता? 💸\n\n🤖 Joke नहीं, सच्चाई: AI agent न छुट्टी माँगता है, न sick leave, न salary बढ़ाने की बात — 24x7 काम।\n\n👨‍💼 1 staff (example): ₹12,000–15,000 महीना + छुट्टी + training + 8 घंटे की shift\n🤖 Couper Ai automation: WhatsApp reply, AI call, booking, reminder, report — रात 2 बजे भी 🌙\n\n😳 TWIST: Staff को हटाना नहीं है! AI repetitive काम उठाता है, staff सिर्फ ज़रूरी customer को संभालता है → वही team, दोगुना काम ✅\n\n✅ Couper Ai क्या automate करता है:\n📲 WhatsApp पर तुरंत reply (price, photo, location)\n📞 Ankita AI call उठाती है, Hindi में बात करती है\n📅 Booking + reminder अपने आप\n📊 रोज़ शाम मालिक को report\n\n🛠️ हम template product नहीं बेचते – आपके business की requirement समझकर custom-coded system बनाते हैं।\n\n❓ आपका staff दिन में कितने घंटे एक ही सवाल का जवाब देता है? Comment करो 👇\n🔁 Share करो किसी business owner दोस्त को | ➕ FOLLOW @couper_ai_in\n🎁 Follow करो + DM \"AUDIT\" → आपके business का FREE AI Audit\n👇 Comment करो \"STAFF\" + अपना शहर, demo भेजेंगे\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#AIAgents #BusinessAutomation #AIforBusiness #WhatsAppAutomation #AIReceptionist #SmallBusinessIndia #StaffCost #BusinessOwner #DukaanOwner #MSMEIndia #AIinHindi #CouperAi #ReelsIndia #FunnyReels",
+ "yt_title": "AI Agents Ne Shaadi Kar Li 💍🤖 …Aur Honeymoon Par Bhi Kaam! AI vs 1 Staff #Shorts",
+ "scenes": [
+  {
+   "kicker": "BREAKING NEWS",
+   "title": "AI agents ने शादी कर ली",
+   "hl": "शादी",
+   "kind": "icons",
+   "icons": [
+    {
+     "e": "🤖",
+     "t": "Dulha AI"
+    },
+    {
+     "e": "💍",
+     "t": "शादी"
+    },
+    {
+     "e": "🤖",
+     "t": "Dulhan AI"
+    }
+   ],
+   "pose": "celebrate",
+   "say_icons": {
+    "शादी": "💍",
+    "ब्रेकिंग": "📢"
+   },
+   "cap": "*Breaking *news! दो *AI *agents ने आज *शादी कर ली!",
+   "say": "ब्रेकिंग न्यूज़! दो एआई एजेंट्स ने आज शादी कर ली!"
+  },
+  {
+   "kicker": "HONEYMOON",
+   "title": "Honeymoon पर भी काम चालू",
+   "hl": "काम चालू",
+   "kind": "chat",
+   "chat": [
+    {
+     "from": "c",
+     "t": "Bhaiya price kya hai? 🙏"
+    },
+    {
+     "from": "b",
+     "t": "₹2,499 ji, photo bhej raha hu 📸"
+    },
+    {
+     "from": "c",
+     "t": "Kal aa jaun?"
+    }
+   ],
+   "pose": "shrug",
+   "cap": "और *honeymoon पर भी… आपके *customers को *reply करते रहे!",
+   "say": "और हनीमून पर भी... आपके कस्टमर्स को रिप्लाई करते रहे!"
+  },
+  {
+   "kicker": "TWIST",
+   "twist": true,
+   "title": "आपका staff छुट्टी पर, AI काम पर",
+   "hl": "AI काम पर",
+   "kind": "compare",
+   "compare": [
+    {
+     "l": "Staff: घंटे/दिन",
+     "v": 8,
+     "tone": "loss"
+    },
+    {
+     "l": "AI: घंटे/दिन",
+     "v": 24,
+     "tone": "gain"
+    }
+   ],
+   "pose": "explain",
+   "say_icons": {
+    "छुट्टी": "🏖️",
+    "घंटे": "⏰"
+   },
+   "cap": "और आपका *staff? *8 घंटे, फिर ~छुट्टी, ~sick ~leave... *AI *24 घंटे।",
+   "say": "और आपका स्टाफ? आठ घंटे, फिर छुट्टी, फिर सिक लीव। एआई? चौबीस घंटे।"
+  },
+  {
+   "kicker": "1 STAFF का खर्च (example)",
+   "title": "हर महीने ₹15,000 + छुट्टी",
+   "hl": "₹15,000",
+   "kind": "stat",
+   "stat": {
+    "n": 15000,
+    "pre": "₹",
+    "suf": "",
+    "label": "हर महीने salary (example)",
+    "tone": "loss"
+   },
+   "pose": "think",
+   "say_icons": {
+    "सैलरी": "💸",
+    "ट्रेनिंग": "📚"
+   },
+   "cap": "एक *staff = *₹15,000 महीना, ~training, और ~वही ~सवाल बार-बार।",
+   "say": "एक स्टाफ, मतलब लगभग पंद्रह हज़ार महीना, ट्रेनिंग, और दिन भर वही सवाल बार-बार।"
+  },
+  {
+   "kicker": "COUPER AI",
+   "title": "Staff हटाओ नहीं, AI जोड़ो",
+   "hl": "AI जोड़ो",
+   "kind": "steps",
+   "steps": [
+    "WhatsApp: price + photo तुरंत",
+    "Ankita AI: call उठाती है",
+    "Booking + reminder अपने आप"
+   ],
+   "pose": "thumbs",
+   "cap": "*Staff हटाना नहीं है… *AI *repetitive काम उठाए, *staff *ज़रूरी customer संभाले। हम *custom *system बनाते हैं।",
+   "say": "स्टाफ को हटाना नहीं है। एआई बार-बार वाला काम उठाए, और स्टाफ ज़रूरी कस्टमर संभाले। कूपर एआई आपके बिज़नेस के हिसाब से कस्टम सिस्टम बनाता है, टेम्पलेट नहीं।"
+  },
+  {
+   "title": "आपका staff कितने घंटे?",
+   "hl": "कितने घंटे",
+   "kind": "cta",
+   "cta": {
+    "kw": "STAFF",
+    "q": "एक ही सवाल कितनी बार?",
+    "gift": "Follow + DM \"AUDIT\" → FREE AI Audit"
+   },
+   "pose": "thumbs",
+   "cap": "Comment करो STAFF... share करो, follow करो।",
+   "say": "कमेंट करो स्टाफ, और बताओ आपका स्टाफ दिन में कितनी बार एक ही सवाल का जवाब देता है। शेयर करो, और पेज फ़ॉलो करके फ़्री एआई ऑडिट पाओ।"
+  }
+ ]
+}

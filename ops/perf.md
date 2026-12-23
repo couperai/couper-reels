@@ -93,3 +93,12 @@ Weak slot: 22:00 (R85 127 in 9 h) — watch; consider moving 22:00 → 21:00 if 
 - Still far below the old Toon reels (~1,000 views, skip ~33%). Problem = first 1–3 s.
 - Fixes in Reel94 (topic 96 showroom): scene-1 graphic fully built on frame 0 (WhatsApp messages already visible), hook opens on a concrete time "रात 10:47" + real customer message instead of "भाई, सच बताना…", no emoji in titles, CTA keyword auto-fits. Compare Reel94 skip vs Reel91–93 tomorrow.
 - 22 Dec 22:00 Reel94_Ankit Poster post 28 scheduled (IG+FB+YT), caption verified.
+
+## 23 Dec 06:50 check (IG, ~12-36h old)
+| Reel | IG views | 3s skip | avg watch | FB | YT |
+|---|---|---|---|---|---|
+| 91 PG | 136 | 62.1% | 7.0s/36s | 2 | 5 |
+| 92 wellness | 122 | 57.8% | 4.9s/37s | 2 | 1 |
+| 93 physio | 117 | 55.9% | 5.5s/42s | 16 | 2 |
+| 94 showroom (10:47 moment hook) | 130 | 70.4% (worst) | 4.7s/37s | 12 | 4 |
+Lesson: realistic "moment" hook did not stop scroll. Ankit's new rule (23 Dec): funny/unexpected non-business opener → sudden twist. Avatar bottom-right always, more SFX/motion.

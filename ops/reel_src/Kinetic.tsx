@@ -9,7 +9,7 @@ export type KScene = {dur: number; cap: string; say?: string; kicker?: string; t
   words?: string[]; chat?: {from: 'c' | 'b'; t: string}[]; icons?: {e: string; t: string}[];
   stat?: {n: number; pre?: string; suf?: string; label: string; tone: 'loss' | 'gain'};
   compare?: {l: string; v: number; tone: 'loss' | 'gain'}[]; steps?: string[];
-  cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; amp?: number[]; say_icons?: Record<string, string>};
+  cta?: {kw: string; q?: string; gift?: string}; pose?: string; side?: 'l' | 'r'; twist?: boolean; amp?: number[]; say_icons?: Record<string, string>};
 export type KProps = {scenes: KScene[]; palette?: number; handle?: string; presenter?: string};
 export const kFrames = (p: KProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
 
@@ -61,10 +61,10 @@ const Presenter: React.FC<{pose: string; side: 'l' | 'r'; amp?: number[]; pack: 
   const src = resolvePose(pack, pose); const full = pack.includes('full');
   const ar = (AR as Record<string, number>)[src] || 1.58;
   if (full) {
-    const h = Math.min(920, 440 * ar); const w = h / ar;
+    const h = Math.min(820, 400 * ar); const w = h / ar;
     return <>
-      <div style={{position: 'absolute', bottom: 22, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w * 0.8, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.38)', filter: 'blur(7px)', marginLeft: w * 0.1, transform: `translateX(${side === 'r' ? -w * 0.1 : w * 0.1}px)`}} />
-      <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: 34, ...(side === 'r' ? {right: 40 + Math.max(0, (420 - w) / 2)} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w, height: h,
+      <div style={{position: 'absolute', bottom: 22, ...(side === 'r' ? {right: 16} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w * 0.8, height: 34, borderRadius: '50%', background: 'rgba(0,0,0,0.38)', filter: 'blur(7px)', marginLeft: w * 0.1, transform: `translateX(${side === 'r' ? -w * 0.1 : w * 0.1}px)`}} />
+      <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', bottom: 34, ...(side === 'r' ? {right: 16} : {left: 40 + Math.max(0, (420 - w) / 2)}), width: w, height: h,
         transform: `translateY(${(1 - ent) * 80 - a * 2}px)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,0.4))'}} />
     </>;
   }
@@ -152,11 +152,12 @@ const Graphic: React.FC<{s: KScene; acc: string; first?: boolean}> = ({s, acc, f
 const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n, p}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const N = Math.round(s.dur * 30);
   const pal = PAL[((p.palette || 0) + i) % PAL.length]; const acc = pal.acc;
-  const side: 'l' | 'r' = s.cta ? 'r' : (s.side || (i % 2 ? 'l' : 'r'));
+  const side: 'l' | 'r' = 'r'; // 23 Dec: avatar always bottom-right corner
   const tIn = i === 0 ? 1 : pop(f, 0, fps, 12);
   const title = s.hl ? s.title.split(s.hl) : [s.title];
   const tr = i % 3;
-  return <AbsoluteFill>
+  const shk = (s.twist && f < 14) || (i === 0 && f < 9) ? Math.sin(f * 2.7) * (14 - Math.min(f, 13)) * 1.4 : 0;
+  return <AbsoluteFill style={{transform: `translate(${shk}px, ${shk * -0.6}px) rotate(${shk * 0.04}deg)`}}>
     <Bg pal={pal} side={side} />
     {s.kicker && <div style={{position: 'absolute', top: 250, left: 0, right: 0, textAlign: 'center'}}><span style={{display: 'inline-block', background: acc, color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 32, letterSpacing: 4, padding: '6px 22px', borderRadius: 10,
       transform: `scaleX(${i === 0 ? 1 : ease(f, 2, 10)})`}}>{s.kicker}</span></div>}
@@ -175,6 +176,9 @@ const Scene: React.FC<{s: KScene; i: number; n: number; p: KProps}> = ({s, i, n,
     </div>}
     <Presenter pose={s.pose || 'happy'} side={side} amp={s.amp} pack={p.presenter || 'ankit'} />
     {s.kind !== 'cta' && <SideCap text={s.cap} frames={N} side={side} acc={acc} icons={s.say_icons} />}
+    {s.twist && f < 40 && <div style={{position: 'absolute', top: 190, left: 0, right: 0, textAlign: 'center', zIndex: 5}}><span style={{display: 'inline-block', background: '#E63946', color: '#fff', fontFamily: S, fontWeight: 900, fontSize: 64, padding: '8px 34px', borderRadius: 16, border: '6px solid #fff',
+      transform: `scale(${pop(f, 0, fps, 6) * (f > 30 ? interpolate(f, [30, 40], [1, 0], {extrapolateRight: 'clamp'}) : 1)}) rotate(-6deg)`, boxShadow: '0 10px 0 #9B1C24'}}>😳 TWIST!</span></div>}
+    {s.twist && f < 6 && <AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 6], [0.7, 0])}} />}
     {/* transitions: circle-from-presenter / diagonal bars / punch flash */}
     {i > 0 && tr === 0 && f < 10 && <AbsoluteFill style={{background: acc, clipPath: `circle(${interpolate(f, [0, 10], [150, 0])}% at ${side === 'r' ? 70 : 30}% 78%)`}} />}
     {i > 0 && tr === 1 && f < 12 && [0, 1, 2, 3].map(k => <div key={k} style={{position: 'absolute', left: -200, right: -200, top: k * 520 - 200, height: 520, background: k % 2 ? acc : NAVY, transform: `skewY(-12deg) translateX(${interpolate(f, [k, 10 + k], [0, k % 2 ? 140 : -140], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}%)`}} />)}

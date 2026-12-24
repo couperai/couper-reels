@@ -58,11 +58,36 @@ const waterMat = new THREE.ShaderMaterial({uniforms: {u: {value: 0}, day: {value
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
   float wv(vec2 p){ return n(p*.55+vec2(u*.5,u*.3))*.6 + n(p*1.3-vec2(u*.4,-u*.55))*.3 + n(p*2.7+vec2(-u*.7,u*.2))*.12; }
-  void main(){ vec2 p=w.xz; float e=.08; float a=wv(p); vec3 N=normalize(vec3((a-wv(p+vec2(e,0)))/e*.55, 1., (a-wv(p+vec2(0,e)))/e*.55)); vec3 V=normalize(cam-w); float fr=pow(1.-max(dot(N,V),0.),3.);
+  void main(){ vec2 p=w.xz*4.; float e=.08; float a=wv(p); vec3 N=normalize(vec3((a-wv(p+vec2(e,0)))/e*.55, 1., (a-wv(p+vec2(0,e)))/e*.55)); vec3 V=normalize(cam-w); float fr=pow(1.-max(dot(N,V),0.),3.);
     vec3 deep=mix(vec3(.012,.045,.11), vec3(.03,.30,.47), day); vec3 sky=mix(vec3(.05,.13,.26), vec3(.50,.76,.90), day); vec3 c=mix(deep, sky, clamp(fr*.85+a*.28,0.,1.));
     vec3 L=normalize(vec3(.42,.8,.4)); float sp=pow(max(dot(reflect(-L,N),V),0.),90.); c+=sp*mix(vec3(.35,.5,.8), vec3(1.5,1.45,1.3), day); float caps=smoothstep(.70,.80,a); c=mix(c, mix(vec3(.10,.22,.38),vec3(.86,.96,1.),day), caps*.35);
     float d=length(w-cam); c=mix(c, far, smoothstep(45.,130.,d)); gl_FragColor=vec4(c,1.); }`});
-const Water: React.FC<{f: number; day: number; cam: V3; far: THREE.Color}> = ({f, day, cam, far}) => { const q = waterMat.uniforms; q.u.value = f / 22; q.day.value = day; q.cam.value.set(...cam); q.far.value.copy(far); return <mesh position={[4, -0.75, 4]} rotation={[-Math.PI / 2, 0, 0]} material={waterMat}><planeGeometry args={[320, 320]} /></mesh>; };
+const Water: React.FC<{f: number; day: number; cam: V3; far: THREE.Color}> = ({f, day, cam, far}) => { const q = waterMat.uniforms; q.u.value = f / 22; q.day.value = day; q.cam.value.set(...cam); q.far.value.copy(far); return <>{[[5.1, -2.8], [6, -2.8], [6.9, -2.8]].map(([x, z]) => <mesh key={x} position={[x, 0.87, z]} rotation={[-Math.PI / 2, 0, 0]} material={waterMat}><circleGeometry args={[0.29, 24]} /></mesh>)}</>; };
+
+/* LAND: real industrial area around the factory */
+const TREES: [number, number, number][] = Array.from({length: 74}, (_, i) => { const back = i < 52; return [back ? -46 + rnd(i) * 108 : -30 - rnd(i, 5) * 30, back ? -27 - rnd(i, 2) * 34 : -20 + rnd(i, 2) * 52, 0.8 + rnd(i, 3) * 0.8]; });
+const NEAR: [number, number, number][] = [[-19.5, -9, 1], [-21, 1, 1.15], [-20, 7, 0.9], [23.8, -9.5, 1.05], [26.4, -11, 1.25], [45, -7, 1.1], [47, 2, 1.2]];
+const ALLT = [...TREES, ...NEAR];
+const Land: React.FC<{day: number; f: number}> = ({day, f}) => {
+  const win = day < 0.5; const wm = mat(win ? '#FFD98A' : '#9CC7E8', win ? glow('#FFB347', 0.24) : {roughness: 0.2, metalness: 0.3});
+  return <>
+    <mesh position={[4, -0.52, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[420, 420]} /><meshStandardMaterial color="#8DB27A" roughness={1} /></mesh>
+    <B s={[150, 0.1, 4.4]} p={[4, -0.47, 12]} c="#4A525E" r={0.04} o={{roughness: 0.95}} /><B s={[150, 0.16, 0.5]} p={[4, -0.45, 9.6]} c="#C9CED6" r={0.05} /><B s={[150, 0.16, 0.5]} p={[4, -0.45, 14.4]} c="#C9CED6" r={0.05} />
+    <Inst n={42} g={geo('dash', () => new THREE.BoxGeometry(1.7, 0.03, 0.18))} m={mat('#F4F6F8')} at={(i, o) => o.position.set(-68 + i * 3.6, -0.4, 12)} />
+    <Inst shadow n={ALLT.length} g={geo('trunk', () => new THREE.CylinderGeometry(0.2, 0.28, 1.8, 8))} m={mat('#7A5230')} at={(i, o) => { const [x, z, s] = ALLT[i]; o.position.set(x, 0.35 * s, z); o.scale.setScalar(s); }} />
+    <Inst shadow n={ALLT.length} g={geo('leaf', () => new THREE.IcosahedronGeometry(1.6, 1))} m={mat('#3F8F5A', {flatShading: true})} at={(i, o) => { const [x, z, s] = ALLT[i]; o.position.set(x + Math.sin(f / 30 + i) * 0.05, 2.5 * s, z); o.scale.set(s, s * 1.12, s); o.rotation.y = i; }} />
+    <Inst shadow n={ALLT.length} g={geo('leaf2', () => new THREE.IcosahedronGeometry(1.05, 1))} m={mat('#55A86E', {flatShading: true})} at={(i, o) => { const [x, z, s] = ALLT[i]; o.position.set(x + Math.sin(f / 30 + i) * 0.09, 4 * s, z); o.scale.setScalar(s); o.rotation.y = i * 2; }} />
+    {/* factory building with saw-tooth roof */}
+    <B s={[34, 6.4, 8]} p={[2, 2.7, -17]} c="#D9DEE6" r={0.12} /><B s={[34.1, 0.9, 8.1]} p={[2, 0.2, -17]} c="#5C7FA8" r={0.1} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <group key={i}><B s={[6.1, 0.24, 8.4]} p={[-12.2 + i * 5.67, 6.9, -17]} rot={[0, 0, 0.34]} c="#3E5C80" /><B s={[0.2, 1.9, 8]} p={[-9.5 + i * 5.67, 6.8, -17]} c="#B9D4EA" /></group>)}
+    <Inst n={12} g={geo('win', () => new THREE.BoxGeometry(1.7, 1.5, 0.1))} m={wm} at={(i, o) => o.position.set(-13 + i * 2.75, 3.9, -12.98)} />
+    <Cyl r={0.8} r2={0.6} h={11} p={[16, 5, -19]} c="#B5574A" /><Cyl r={0.72} h={0.7} p={[16, 9.4, -19]} c={WHITE} />
+    {/* neighbours */}
+    {[[-34, -30, 12, 7], [-14, -38, 14, 9], [12, -42, 12, 8], [34, -30, 13, 6.5], [52, -24, 11, 8.5]].map(([x, z, w, h], i) => <group key={i}><B s={[w, h, 8]} p={[x, h / 2 - 0.5, z]} c={['#E8D9C3', '#CFDBE8', '#E3CFCB', '#D5E3D8', '#DAD5E8'][i]} /><B s={[w + 0.5, 0.5, 8.5]} p={[x, h - 0.3, z]} c="#6D7F95" /><Inst n={8} g={geo('win', () => new THREE.BoxGeometry(1.7, 1.5, 0.1))} m={wm} at={(j, o) => o.position.set(x - w / 2 + 1.6 + (j % 4) * ((w - 3.2) / 3), 1.4 + Math.floor(j / 4) * 2.6, z + 4.05)} /></group>)}
+    {/* street lights */}
+    {[-24, -11, 2, 15.5, 28, 41].map((x) => <group key={x} position={[x, 0, 14.9]}><Cyl r={0.09} h={5} p={[0, 2, 0]} c="#55657A" /><B s={[0.12, 0.12, 1.5]} p={[0, 4.45, -0.7]} c="#55657A" /><B s={[0.42, 0.14, 0.62]} p={[0, 4.36, -1.35]} c={win ? '#FFE2A0' : '#E6EBF1'} o={win ? glow('#FFCF70', 0.6) : {}} /></group>)}
+  </>;
+};
 
 /* BLOOM + COLOUR GRADING */
 const Grade = {uniforms: {tDiffuse: {value: null}, day: {value: 1}}, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
@@ -166,7 +191,7 @@ const camOf = (k: string, t: number, f: number): Cam => {
     case 'phone': return {p: mix([17, 6.6, 33], [9, 6, 31.5], t), t: [12, 5.25, 6]};
     case 'stock': return {p: mix([-1, 9, 25], [-5, 7.6, 23], t), t: [-10, 2.9, 5]};
     case 'owner': return {p: mix([42, 7.4, 30], [36, 6, 28], t), t: [36, 4.9, 0]};
-    default: return {p: mix([24, 40, 58], [12, 56, 78], e), t: [0.5, 0, 14]};
+    default: return {p: mix([24, 40, 58], [12, 56, 78], e), t: [0.5, 0, 16]};
   }
 };
 
@@ -181,7 +206,7 @@ const World: React.FC<{k: string; lf: number; t: number; f: number; idx: number;
   const tap = 0.36;
   return <>
     
-    <B s={[38, 0.5, 17]} p={[2, -0.26, 0.6]} c="#EAF1F9" r={0.24} />
+    <B s={[38, 0.5, 17]} p={[2, -0.26, 0.6]} c="#DFE5EC" r={0.12} />
     <Inst n={12} g={geo('gl', () => new THREE.BoxGeometry(0.06, 0.03, 16.4))} m={mat('#D3E0EE')} at={(j, o) => o.position.set(-16 + j * 3.2, 0, 0.6)} />{[-5, 3.4, 6.6].map((z) => <B key={'h' + z} s={[37.4, 0.03, 0.06]} p={[2, 0, z]} c="#D3E0EE" ns />)}
     <B s={[37, 2.6, 0.3]} p={[2, 1.2, -5.2]} c="#D5E4F3" r={0.12} /><B s={[37.1, 0.3, 0.34]} p={[2, 2.4, -5.2]} c={TEAL} r={0.1} />
     {/* conveyor */}
@@ -219,14 +244,14 @@ const World: React.FC<{k: string; lf: number; t: number; f: number; idx: number;
       {t > 0.2 && t < 0.5 && <group position={[1.1 + (1 - ramp(t, 0.2, tap)) * 2.4, -3.6 - (1 - ramp(t, 0.2, tap)) * 2, 0.75 - ramp(t, tap - 0.03, tap) * 0.3]} rotation={[-0.5, -0.2, 0.35]}><B s={[0.62, 1.9, 0.6]} p={[0.1, -0.8, 0]} c="#C68A5E" r={0.29} /></group>}</group>}
     {/* owner island */}
     <group position={[36, 0, 0]}>
-      <B s={[13, 0.5, 11]} p={[0, -0.26, 0.6]} c={WHITE} r={0.24} /><B s={[8.8, 8.1, 0.36]} p={[0, 5.3, -1.6]} c={NAVY} r={0.18} />
+      <B s={[13, 0.5, 11]} p={[0, -0.26, 0.6]} c="#DFE5EC" r={0.12} /><B s={[8.8, 8.1, 0.36]} p={[0, 5.3, -1.6]} c={NAVY} r={0.18} />
       {k === 'owner' && <Plane w={8.4} h={7.7} p={[0, 5.3, -1.4]} t={dashTex(lf)} />}
       <B s={[3.6, 0.2, 1.5]} p={[0.6, 1.25, 3]} c={WOOD} /><B s={[0.2, 1.2, 1.2]} p={[-0.9, 0.6, 3]} c={WOOD2} /><B s={[0.2, 1.2, 1.2]} p={[2.1, 0.6, 3]} c={WOOD2} />
       <Person p={[-2.4, 0, 3.2]} c={WHITE} f={f} act="tea" ry={0.5} s={1.15} /><Cyl r={0.2} r2={0.27} h={0.42} p={[1.3, 1.56, 3.3]} c={ORG} />
       {[0, 1, 2].map((s) => { const q = (f / 45 + s / 3) % 1; return <Ball key={s} r={0.1} p={[1.3 + Math.sin(q * 6 + s) * 0.12, 1.85 + q * 1.1, 3.3]} c={WHITE} o={{transparent: true, opacity: 0.75 * (1 - q)}} />; })}
     </group>
     {/* other businesses */}
-    {k === 'cta' && ([[-9.5, 15], [0, 15], [9.5, 15], [-5, 23], [5, 23]] as [number, number][]).map(([x, z], j) => { const s = pop(lf, 8 + j * 6); return s > 0.02 ? <group key={j} position={[x, 0, z]} scale={s * 1.15}>
+    {k === 'cta' && ([[-9.5, 18], [0, 18], [9.5, 18], [-5, 25.5], [5, 25.5]] as [number, number][]).map(([x, z], j) => { const s = pop(lf, 8 + j * 6); return s > 0.02 ? <group key={j} position={[x, 0, z]} scale={s * 1.15}>
       <B s={[7, 0.5, 6]} p={[0, -0.26, 0]} c={WHITE} r={0.24} /><Pipe a={[0, 0.2, -3]} b={[-x * 0.2, 0.2, j > 2 ? -5 : -7]} t={ramp(lf, 14 + j * 6, 34 + j * 6)} c={TEAL} f={f} />
       {j === 0 && <><B s={[4.2, 3, 3]} p={[0, 1.5, -0.6]} c="#E8F3FD" /><B s={[0.5, 1.6, 0.2]} p={[0, 2, 1]} c="#E5383B" /><B s={[1.6, 0.5, 0.2]} p={[0, 2, 1]} c="#E5383B" /></>}
       {j === 1 && <><Cyl r={0.14} h={4.4} p={[0, 1.8, 0]} rot={[0, 0, Math.PI / 2]} c="#7F95AB" />{[-1.9, -1.45, 1.45, 1.9].map((d) => <Cyl key={d} r={Math.abs(d) > 1.6 ? 1 : 1.35} h={0.34} p={[d, 1.8, 0]} rot={[0, 0, Math.PI / 2]} c={NAVY} />)}</>}
@@ -264,7 +289,7 @@ export const System3D: React.FC<S3Props> = ({scenes, brand = 'COUPER AI'}) => {
       <fog attach="fog" args={['#' + sky.getHexString(), (k === 'cta' ? 90 : 45) + 45 * day, (k === 'cta' ? 190 : 95) + 130 * day]} />
       <hemisphereLight args={['#ffffff', '#7E9BC0', 0.34 + 0.3 * day]} />
       <Sun day={day} t={C.t} wide={k === 'cta'} /><directionalLight position={[-20, 14, 20]} intensity={0.3 - 0.12 * day} color="#A9CBFF" />
-      <Water f={f} day={day} cam={C.p} far={sky} /><World k={k} lf={lf} t={t} f={f} idx={idx} order={order} />
+      <Water f={f} day={day} cam={C.p} far={sky} /><Land day={day} f={f} /><World k={k} lf={lf} t={t} f={f} idx={idx} order={order} />
     </ThreeCanvas>
     {/* tags */}
     {k === 'hook' && ([['Mera sofa kahan hai? 😡', [4, 3.5, 6.2], 0], ['Lakdi khatam!', [-3.5, 3.6, 0], 18], ['Kiska order late hai?', [2.4, 4, -1], 34], ['Paisa aaya kya?', [9, 3.7, 0], 50], ['☎️ 50 call roz!', [12.2, 3.6, 6], 66]] as any[]).map(([x, p, d], i) => <React.Fragment key={i}>{L(p, i === 0 ? 1 : pop(lf, d), x, {bg: RED, c: WHITE, z: 34 + i * 2})}</React.Fragment>)}
@@ -274,7 +299,7 @@ export const System3D: React.FC<S3Props> = ({scenes, brand = 'COUPER AI'}) => {
       <div style={{position: 'absolute', left: 60, right: 60, zIndex: 3, top: 425, display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,.94)', borderRadius: 32, padding: '20px 6px 14px', boxShadow: '0 12px 30px rgba(11,42,74,.18)'}}>{names.map((q, i) => <div key={i} style={{textAlign: 'center', fontFamily: 'Poppins', fontWeight: 700, fontSize: 28, color: i <= st ? GREEN : '#8CA2B8', width: 170}}><div style={{margin: '0 auto 8px', width: 62, height: 62, borderRadius: 31, background: i <= st ? GREEN : '#fff', border: `5px solid ${i <= st ? GREEN : '#C5D3E2'}`, color: '#fff', fontSize: 36, lineHeight: '54px', transform: `scale(${i === st ? 1.18 : 1})`}}>{i <= st ? '✓' : ''}</div>{q}</div>)}</div></>}
     {k === 'phone' && (() => { const z = pop(lf, Math.round(n * 0.44)); return z < 0.02 ? null : <div style={{position: 'absolute', left: 70, right: 70, top: 1165, background: '#fff', borderRadius: 36, padding: '26px 34px', fontFamily: 'Poppins', boxShadow: '0 20px 50px rgba(11,42,74,.35)', transform: `translateY(${(1 - z) * 260}px) scale(${0.8 + 0.2 * z})`, borderLeft: '16px solid #25D366'}}><div style={{fontWeight: 800, fontSize: 34, color: '#128C4A'}}>WhatsApp · Sharma ji ko gaya ✓✓</div><div style={{fontWeight: 600, fontSize: 40, color: NAVY, marginTop: 8, lineHeight: 1.3}}>Namaste! Aapke sofe ki polish ho gayi 🛋️ Delivery shukravar ko.</div></div>; })()}
     {k === 'stock' && settled > 0 && <>{t < 0.6 ? L([-9.8, 5.2, 5], t > 0.34 ? pop(lf, Math.round(n * 0.34)) : 0, '⚠️ Lakdi 2 din ki bachi', {bg: RED, c: WHITE, z: 44}) : L([-9.8, 5.2, 5], pop(lf, Math.round(n * 0.6)), '✅ Supplier ko order gaya', {bg: GREEN, c: WHITE, z: 44})}</>}
-    {k === 'cta' && ([['Clinic', [-9.5, 4.6, 15]], ['Gym', [0, 4.6, 15]], ['Dukaan', [9.5, 4.6, 15]], ['School', [-5, 6.6, 23]], ['Real estate', [5, 7.4, 23]]] as any[]).map(([x, p], i) => <React.Fragment key={i}>{L(p, pop(lf, 16 + i * 6), x, {z: 30})}</React.Fragment>)}
+    {k === 'cta' && ([['Clinic', [-9.5, 4.6, 18]], ['Gym', [0, 4.6, 18]], ['Dukaan', [9.5, 4.6, 18]], ['School', [-5, 6.6, 25.5]], ['Real estate', [5, 7.4, 25.5]]] as any[]).map(([x, p], i) => <React.Fragment key={i}>{L(p, pop(lf, 16 + i * 6), x, {z: 30})}</React.Fragment>)}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 470, background: dark ? 'linear-gradient(180deg,rgba(12,20,40,.94) 0%,rgba(12,20,40,.8) 62%,rgba(12,20,40,0) 100%)' : 'linear-gradient(180deg,rgba(247,251,255,.96) 0%,rgba(247,251,255,.88) 62%,rgba(247,251,255,0) 100%)'}} />
     {/* header */}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: 'rgba(11,42,74,.1)'}}><div style={{height: 8, width: `${((idx + t) / scenes.length) * 100}%`, background: TEAL}} /></div>

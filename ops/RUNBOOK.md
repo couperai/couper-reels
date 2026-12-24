@@ -334,3 +334,9 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - 25 Dec 11:30 long run: S1 is finished, DO NOT remake. Use it for long 2 (clinic/doctor night-call struggle story): SCRIPT FIRST, show him, wait.
 - Pipeline (story3d): vo/script.txt -> vo/gen.py (3 parts, Puck) -> tr.py -> vo/cap.py -> shots_v.js/v_part.js -> python3 mkv.py -> node rv.mjs t <shot> (still) -> ./runall.sh in background (~1h45 for 3:27) -> snd_v.py -> concat l.txt. Movers outside the people bbox need `ext:` points or full:1, or they leave a ghost.
 - Thumbnail: 3D frame used because Wikimedia kept returning 429; swap if Ankit sends a real photo.
+
+## 25 Dec 02:00 – CHARACTER STYLE CHANGE (Ankit 01:37) – applies to all next 3D reels + long videos of this chat
+- S1 stays as it is. From now: characters CARTOONISH (big head, big eyes, thick brows/moustache, smooth painted skin, chunky hands) but premium finish. Realistic MakeHuman people are out. Cast entries `tr`, `ts` in story3d/cast.js (toon:{head,eye,hand}, brows, skin tex t_*.jpg) = the approved direction; make beti/karigar etc the same way.
+- FINGERS: grip() bent the wrong way in S1; sign fixed in people.js. Before any render run `node shoot.mjs hd relax-f half-f fist-f point-f relax-b fist-b point-d` and look.
+- Finish checklist from reel DhQPyrSBIjr: bevel+subdivision (RoundedBox, no sharp blocks), procedural modeling, PBR, glass transmission, emissive, soft shadows, particles, depth of field, bloom + color grading.
+- Thumbnails must stop the scroll: two faces in conflict, one object that tells the story, 2-3 word text, readable at 246 px wide (th2 + th.py).

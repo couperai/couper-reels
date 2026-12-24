@@ -1,0 +1,5 @@
+import * as THREE from 'three';import {initPeople,person,texReady} from './people.js';import {CAST} from './cast.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1920,1080);r.toneMapping=THREE.ACESFilmicToneMapping;const s=new THREE.Scene();s.background=new THREE.Color(0x7a868f);const c=new THREE.PerspectiveCamera(26,16/9,.05,100);s.add(new THREE.HemisphereLight(0xffffff,0x6a5a46,1.3));const d=new THREE.DirectionalLight(0xfff0dc,2.6);d.position.set(3,4,5);s.add(d);
+await initPeople();const V=(...a)=>new THREE.Vector3(...a);const p=await person(CAST.tr);s.add(p.g);await texReady();
+const G={flat:0,relax:.25,half:.5,fist:.85};
+window.shot=n=>{const[k,t]=n.split('-');p.reset().stand();const pal=t=='b'?-1:1;for(const e of['L','R']){const q=e=='L'?1:-1;p.arm(e,q*.17,1.12,.42).hand(e,t=='d'?[0,0,1]:[0,1,.1],t=='d'?[0,-1,0]:[0,0,pal]);if(k=='point'){p.grip(e,.85,.7);for(const j of[1,2,3])p.B(`finger2-${j}.${e}`).quaternion.identity()}else p.grip(e,G[k],G[k]*.7)}p.done();c.position.set(.0,1.3,1.75);c.lookAt(0,1.2,.4);r.render(s,c);return r.domElement.toDataURL('image/jpeg',.92)};window.ready=1;

@@ -268,7 +268,8 @@
   "Reel97 kundli hook, topic 99, 23 Dec 15:30, av_black_full, 5 scenes/31 s",
   "Reel98 7 staff/chai hook, topic 100, desk template, 23 Dec 20:30",
   "Hire11 Gwalior mummy hook, desk template, 23 Dec 18:00 (IG+FB)",
-  "Reel99 gym 1 Jan/5 Jan retire hook, topic 101, desk, av_orange_full celebrate, 23 Dec 22:00"
+  "Reel99 gym 1 Jan/5 Jan retire hook, topic 101, desk, av_orange_full celebrate, 23 Dec 22:00",
+  "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)"
  ],
  "presenter_rotation": [
   "av_orange_full",
@@ -276,5 +277,12 @@
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 0
+ "presenter_next": 0,
+ "pending_build": {
+  "spec": "specs/r100.json",
+  "name": "Reel100_Ankit",
+  "topic": 102,
+  "why": "no voice quota 24 Dec 06:55",
+  "use_for": "first slot after 13:30 IST (15:30)"
+ }
 }

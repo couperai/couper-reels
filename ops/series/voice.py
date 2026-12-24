@@ -12,7 +12,7 @@ def keys(prefix):
 
 import time
 
-def gemini_tts(text, tries=3):
+def gemini_tts(text, tries=2):
     for a in range(tries):
         r = _gemini_tts(text)
         if r: return r

@@ -47,7 +47,7 @@ const Body: React.FC<{s: DScene; f: number; n: number; pack: string}> = ({s, f, 
   if (s.kind === 'hook') { const src = `${pack}/${s.pose || 'shock'}`; const ar = (AR as Record<string, number>)[src] || 2.1; const h = 860, w = h / ar; const g = f + 30;
     return <>
       <div style={{position: 'absolute', top: 200, left: 40, right: 40, textAlign: 'center', fontFamily: A, textTransform: 'uppercase', lineHeight: 1.12, transform: `scale(${1 + 0.05 * Math.exp(-f / 5)})`}}>
-        <div style={{fontSize: 150, color: '#fff'}}>{s.h1}</div><div style={{fontSize: 112, color: BLUE}}>{s.h2}</div></div>
+        <div style={{fontSize: Math.min(150, 2150 / (s.h1 || ' ').length), color: '#fff'}}>{s.h1}</div><div style={{fontSize: Math.min(125, 2150 / (s.h2 || ' ').length), color: BLUE}}>{s.h2}</div></div>
       <Img src={staticFile(`${src}.png`)} style={{position: 'absolute', zIndex: 2, left: 540 - w / 2, top: 510, width: w, height: h, transform: `translateY(${-((s.amp || [])[f] || 0) * 5}px) scale(${1 + f * 0.0002})`, transformOrigin: 'bottom', filter: 'drop-shadow(0 30px 40px rgba(0,0,0,.6))'}} />
       {(s.chips || []).map((c, i) => { const left = i % 2 === 0; const row = Math.floor(i / 2); return <div key={i} style={{position: 'absolute', top: 560 + row * 205, [left ? 'left' : 'right']: 44, width: 232, background: '#fff', borderRadius: 26, padding: '14px 8px', textAlign: 'center', fontFamily: P, fontWeight: 800, fontSize: 31, color: '#0B1F45', boxShadow: '0 16px 36px rgba(0,0,0,.45)',
         transform: `translateY(${Math.sin(g / 11 + i) * 7}px) rotate(${left ? -3 : 3}deg) scale(${i < 2 ? 1 : pop(f, 4 + i * 4, 9)})`}}><div style={{fontSize: 64, lineHeight: 1.15}}>{c.e}</div>{c.t}</div>; })}

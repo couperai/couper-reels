@@ -1,0 +1,170 @@
+{
+ "template": "desk",
+ "presenter": "av_black_full",
+ "cover_t": 1,
+ "thumb": {
+  "pose": "sad",
+  "l1": "Raat ko dard",
+  "l2": "Subah gayab!",
+  "badge": "Dentist? Kal!",
+  "tone": "loss"
+ },
+ "caption": "Daant ka dard raat 2 baje hota hai… aur appointment ke din gayab! 😂🦷 Aapke saath bhi? | Dental Clinic Appointment Reminder Automation | Couper Ai\n\n😳 Dard gaya tha, keeda nahi! 10 din baad wapas aaya… double hokar.\n👉 Dard apne aap chala jaye, tab bhi dentist ko dikha lena. Problem aksar andar hi rehti hai.\n\n🏥 Aur udhar clinic mein? Doctor ki kursi khaali, kyunki mere jaise log appointment bhool gaye.\n\n✅ Couper Ai clinic ke liye kya karta hai:\n💬 Ek din pehle WhatsApp reminder: \"Aa rahe ho?\"\n✅ Patient ek reply mein confirm ya time change kare\n🔁 Slot khaali ho to waiting wale patient ko turant message\n📞 Ankita, hamari AI receptionist, call bhi uthati hai\n\n🛠️ Hum template product nahi bechte – aapke clinic ki requirement samajh kar custom-coded system banate hain.\nℹ️ Video mein naam aur numbers sample hain.\n\n❓ Sach batao, aapne dentist ka appointment kitni baar taala? Comment karo 👇\n🔁 Us dost ko share karo jo dentist ke naam se hi darta hai 😄 | ➕ FOLLOW @couper_ai_in\n🎁 Follow karo + DM \"AUDIT\" → aapke clinic ka FREE AI Audit\n👇 Clinic hai? Comment karo \"CLINIC\" + apna shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139 | 🌐 couperai.in\n\n#DentistIndia #DentalClinic #ClinicOwner #DoctorsOfIndia #AppointmentReminder #ToothPain #ClinicAutomation #WhatsAppAutomation #AIReceptionist #HealthcareIndia #SmallBusinessIndia #AIinHindi #CouperAi #FunnyReels",
+ "yt_title": "Daant Ka Dard Raat 2 Baje, Appointment Ke Din Gayab 😂🦷 Clinic Reminder | Couper Ai #Shorts",
+ "scenes": [
+  {
+   "kind": "hook",
+   "h1": "RAAT 2 BAJE DARD",
+   "h2": "DENTIST KE DIN GAYAB!",
+   "pose": "sad",
+   "stamp": "KAL PAKKA JAUNGA!",
+   "chips": [
+    {
+     "e": "🦷",
+     "t": "Dard!"
+    },
+    {
+     "e": "🌙",
+     "t": "2 AM"
+    },
+    {
+     "e": "😭",
+     "t": "Mummyyy"
+    },
+    {
+     "e": "📅",
+     "t": "Appointment"
+    },
+    {
+     "e": "😎",
+     "t": "Ab theek"
+    },
+    {
+     "e": "🙈",
+     "t": "Kal jaunga"
+    }
+   ],
+   "cap": "Daant ka dard|raat 2 baje hota hai…|aur appointment ke din|gayab!",
+   "say": "दाँत का दर्द रात दो बजे होता है... और अपॉइंटमेंट के दिन, ग़ायब!"
+  },
+  {
+   "kind": "rows",
+   "badge": "MERI KAHANI",
+   "h1": "Dard gaya tha",
+   "h2": "Keeda nahi!",
+   "who": "Phir kya hua?",
+   "rows": [
+    {
+     "e": "😎",
+     "t": "Din 1",
+     "s": "Dard gayab, main nahi gaya",
+     "tag": "Bach gaya",
+     "tone": "gain"
+    },
+    {
+     "e": "🍫",
+     "t": "Din 5",
+     "s": "Chocolate bhi khayi",
+     "tag": "Mazaa",
+     "tone": "warm"
+    },
+    {
+     "e": "😭",
+     "t": "Din 10",
+     "s": "Raat 2 baje, phir se",
+     "tag": "DOUBLE!",
+     "tone": "loss"
+    }
+   ],
+   "cap": "To main gaya hi nahi.|Par dard gaya tha,|keeda nahi!|Das din baad,|double hokar aaya",
+   "say": "तो मैं गया ही नहीं। पर दर्द गया था, कीड़ा नहीं! दस दिन बाद, डबल होकर आया।"
+  },
+  {
+   "kind": "rows",
+   "twist": true,
+   "badge": "TWIST",
+   "clock": "11 AM",
+   "h1": "Udhar clinic",
+   "h2": "Kursi khaali",
+   "who": "Dr. Neha ke appointment",
+   "note": "SAMPLE",
+   "rows": [
+    {
+     "e": "🪑",
+     "t": "10 AM: Main",
+     "s": "\"Kal pakka\"",
+     "tag": "Nahi aaya",
+     "tone": "loss"
+    },
+    {
+     "e": "🪑",
+     "t": "11 AM: Pooja",
+     "s": "Yaad hi nahi raha",
+     "tag": "Bhool gayi",
+     "tone": "loss"
+    },
+    {
+     "e": "🪑",
+     "t": "12 PM: Aman",
+     "s": "Meeting aa gayi",
+     "tag": "Nahi aaya",
+     "tone": "loss"
+    }
+   ],
+   "cap": "Aur twist?|Udhar doctor ki|kursi khaali padi thi.|Mere jaise teen log|bhool gaye the",
+   "say": "और ट्विस्ट? उधर डॉक्टर की कुर्सी ख़ाली पड़ी थी। मेरे जैसे तीन लोग भूल गए थे।"
+  },
+  {
+   "kind": "chat",
+   "badge": "COUPER AI",
+   "h1": "Ek din pehle",
+   "h2": "Ek message",
+   "who": "Dr. Neha Dental (sample)",
+   "msgs": [
+    {
+     "from": "b",
+     "t": "Kal 11 baje appointment hai. Dard gaya ho tab bhi aaiye 😄"
+    },
+    {
+     "from": "c",
+     "t": "Pakka aa raha hoon 🙏"
+    }
+   ],
+   "ok": "Confirm ho gaya",
+   "cap": "Ab Couper Ai|ek din pehle poochta hai,|aa rahe ho na?",
+   "say": "अब कूपर एआई एक दिन पहले पूछता है, आ रहे हो ना?"
+  },
+  {
+   "kind": "slots",
+   "badge": "COUPER AI",
+   "h1": "Koi nahi aaya?",
+   "h2": "Slot phir bhi bhara",
+   "who": "Waiting patient",
+   "slots": [
+    "10 AM",
+    "11 AM",
+    "12 PM",
+    "4 PM",
+    "5 PM",
+    "6 PM"
+   ],
+   "taken": [
+    0,
+    2,
+    3
+   ],
+   "pick": 1,
+   "ok": "Khaali slot bhar gaya",
+   "cap": "Aur koi mana kare,|to wo slot|waiting wale patient ko|de deta hai",
+   "say": "और कोई मना करे, तो वो स्लॉट वेटिंग वाले पेशेंट को दे देता है।"
+  },
+  {
+   "kind": "end",
+   "kw": "CLINIC",
+   "sub": "+ aapka shehar",
+   "foot": "Har clinic ke liye custom, template nahi",
+   "cap": "Clinic hai?|Comment karo CLINIC,|aapke liye custom banayenge.|Aur us dost ko share karo|jo dentist se darta hai!|Follow bhi kar lena",
+   "say": "क्लिनिक है? कमेंट करो क्लिनिक, आपके लिए कस्टम बनाएँगे। और उस दोस्त को शेयर करो जो डेंटिस्ट से डरता है! फ़ॉलो भी कर लेना।"
+  }
+ ]
+}

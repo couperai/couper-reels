@@ -264,3 +264,10 @@ Problem: viewers leave in the first 3 sec. Fix:
 - 23 Dec 20:30 slot is already filled by Reel98 (post via Poster). The 19:50 run must only chain the next run + log stats, not build another reel.
 - Topics 1-100 are finished. Use /home/claude/auto/topics_next.md in order from 101.
 - desk extra: kind "big"(amt,ok,note); end card props sub, extra. With shrug/wide poses use 6+ chips; chips sit behind the avatar.
+- youtube_title hard limit 100 chars (schedule_post refuses longer).
+
+## 24 Dec 06:55 — VOICE OUTAGE (read before every run)
+- Free Gemini TTS = 10 requests per DAY (gemini-3.1-flash-tts), resets 13:30 IST. GEMINI_PAID = 403 "billing account has a payment or verification issue". Sarvam = 402 no credit. So no voice until 13:30 IST today unless Ankit fixes billing.
+- Do NOT switch to another voice, and do not post a reel without voice. If a voice request fails: chain the next run, set state.pending_build, tell Ankit once (not again in every run), stop. Never loop retries: each try burns the daily 10.
+- From 13:30: ONE request per reel, no re-takes for small things. After the evening reel, use left-over requests to voice the next morning's 07:30, 10:00 and 12:30 reels (run voice step early; build.py reuses v_<Name>/full.wav when the say text is unchanged).
+- Missed slots stay missed; never post two reels together to catch up.

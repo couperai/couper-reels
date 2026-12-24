@@ -112,3 +112,12 @@ Lesson: realistic "moment" hook did not stop scroll. Ankit's new rule (23 Dec): 
 | Ayush explainer (desk format, 98 s) | 130 | 57.7% | 9.6 s (best) | 5 (best) | 2 / 1 (only one shared) |
 Reel95/97 rows: see post_stats 37 / 45. Lesson: Ayush format = longest watch and the only shares. Desk template default is right; one concrete business person as the "victim" of the story helps. All reels still stop near 110-136 views: small sample, do not over-read.
 - 23 Dec 21:20: Reel98 (post 47) + Hire11 (48) stats not collected yet; check next morning. Reel99 = gym, story told from the customer's side.
+
+## 24 Dec 06:50 check (IG)
+| Reel | views | 3s skip | avg watch | likes | shares | saves |
+|---|---|---|---|---|---|---|
+| 98 7 staff/chai (desk) | 145 | 54.1% | 6.6 s | 5 | 0 | 3 |
+| 99 gym 1 Jan/5 Jan (desk) | 127 | 44.9% (best of the week) | 6.7 s | 3 | 2 | 0 |
+| Hire11 mummy (desk) | 133 (FB 190) | 53.3% | 6.2 s | 2 | 0 | 0 |
+| Ayush | 171 | 52.1% | 9.7 s | 6 | 2 | 1 |
+Lesson: best hook = a joke about something the VIEWER himself does (gym retire). But people still leave right after the hook (~6-7 s) when it turns into a business pitch. From Reel100: keep the viewer's own story going one more scene (with an open question), bring the business in only after ~10 s.

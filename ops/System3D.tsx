@@ -3,6 +3,12 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
+import {useFrame, useThree} from '@react-three/fiber';
+import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const NAVY = '#0B2A4A', TEAL = '#16B8A6', RED = '#B00020', GREEN = '#12A150', WOOD = '#C98B4B', WOOD2 = '#A96E35', WHITE = '#FFFFFF', ORG = '#F28C28';
@@ -30,7 +36,44 @@ const Cyl: React.FC<{r: number; h: number; p?: V3; c: string; rot?: V3; o?: any;
   <mesh position={p} rotation={rot} castShadow receiveShadow geometry={geo(`c${r},${r2},${h}`, () => new THREE.CylinderGeometry(r2 ?? r, r, h, 28))} material={mat(c, o)} />;
 const Ball: React.FC<{r: number; p: V3; c: string; o?: any}> = ({r, p, c, o}) =>
   <mesh position={p} castShadow geometry={geo('s' + r, () => new THREE.SphereGeometry(r, 24, 18))} material={mat(c, o)} />;
-const glow = (c: string, k = 0.9) => ({emissive: c, emissiveIntensity: k, roughness: 0.4});
+const glow = (c: string, k = 0.9) => ({emissive: c, emissiveIntensity: k * 2.6, roughness: 0.4});
+const lerpC = (a: string, b: string, t: number) => new THREE.Color(a).lerp(new THREE.Color(b), t);
+
+/* INSTANCING: many copies, one draw call */
+const Inst: React.FC<{n: number; g: THREE.BufferGeometry; m: THREE.Material; at: (i: number, o: THREE.Object3D) => void; shadow?: boolean}> = ({n, g, m, at, shadow}) => {
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => { const o = new THREE.Object3D(); const x = ref.current; if (!x) return; for (let i = 0; i < n; i++) { o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); at(i, o); o.updateMatrix(); x.setMatrixAt(i, o.matrix); } x.instanceMatrix.needsUpdate = true; });
+  return <instancedMesh ref={ref} args={[g, m, n]} frustumCulled={false} castShadow={shadow} receiveShadow />;
+};
+const rnd = (i: number, s = 1) => { const v = Math.sin(i * 127.1 * s + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+/* PARTICLES: sawdust, paint mist, floating dust, confetti */
+const Burst: React.FC<{p: V3; f: number; n?: number; c: string; up?: number; sp?: number; r?: number; life?: number; e?: number}> = ({p, f, n = 40, c, up = 2.2, sp = 1.6, r = 0.05, life = 34, e = 0}) =>
+  <Inst n={n} g={geo('pt' + r, () => new THREE.SphereGeometry(r, 8, 6))} m={mat(c, e ? glow(c, e) : {})} at={(i, o) => { const q = ((f + rnd(i) * life) % life) / life; const an = rnd(i, 2) * 6.28; const R = sp * q * (0.4 + rnd(i, 3)); o.position.set(p[0] + Math.cos(an) * R, p[1] + up * (0.4 + rnd(i, 4)) * q - 3.2 * q * q, p[2] + Math.sin(an) * R); o.scale.setScalar(Math.max(0.01, 1 - q)); }} />;
+const Dust: React.FC<{f: number}> = ({f}) => <Inst n={140} g={geo('dust', () => new THREE.SphereGeometry(0.045, 6, 5))} m={mat('#FFE7B0', glow('#FFD27A', 0.55))} at={(i, o) => o.position.set(-16 + rnd(i) * 38 + Math.sin(f / 50 + i) * 0.5, 0.8 + ((rnd(i, 2) * 9 + f * 0.012 * (0.5 + rnd(i, 3))) % 9), -5 + rnd(i, 4) * 14)} />;
+
+/* WATER SHADER around the factory island */
+const waterMat = new THREE.ShaderMaterial({uniforms: {u: {value: 0}, day: {value: 1}, cam: {value: new THREE.Vector3()}, far: {value: new THREE.Color()}},
+  vertexShader: 'varying vec3 w; void main(){ vec4 q = modelMatrix * vec4(position,1.); w = q.xyz; gl_Position = projectionMatrix * viewMatrix * q; }',
+  fragmentShader: `uniform float u, day; uniform vec3 cam, far; varying vec3 w;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+  float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+  float wv(vec2 p){ return n(p*.55+vec2(u*.5,u*.3))*.6 + n(p*1.3-vec2(u*.4,-u*.55))*.3 + n(p*2.7+vec2(-u*.7,u*.2))*.12; }
+  void main(){ vec2 p=w.xz; float e=.08; float a=wv(p); vec3 N=normalize(vec3((a-wv(p+vec2(e,0)))/e*.55, 1., (a-wv(p+vec2(0,e)))/e*.55)); vec3 V=normalize(cam-w); float fr=pow(1.-max(dot(N,V),0.),3.);
+    vec3 deep=mix(vec3(.012,.045,.11), vec3(.03,.30,.47), day); vec3 sky=mix(vec3(.05,.13,.26), vec3(.50,.76,.90), day); vec3 c=mix(deep, sky, clamp(fr*.85+a*.28,0.,1.));
+    vec3 L=normalize(vec3(.42,.8,.4)); float sp=pow(max(dot(reflect(-L,N),V),0.),90.); c+=sp*mix(vec3(.35,.5,.8), vec3(1.5,1.45,1.3), day); float caps=smoothstep(.70,.80,a); c=mix(c, mix(vec3(.10,.22,.38),vec3(.86,.96,1.),day), caps*.35);
+    float d=length(w-cam); c=mix(c, far, smoothstep(45.,130.,d)); gl_FragColor=vec4(c,1.); }`});
+const Water: React.FC<{f: number; day: number; cam: V3; far: THREE.Color}> = ({f, day, cam, far}) => { const q = waterMat.uniforms; q.u.value = f / 22; q.day.value = day; q.cam.value.set(...cam); q.far.value.copy(far); return <mesh position={[4, -0.75, 4]} rotation={[-Math.PI / 2, 0, 0]} material={waterMat}><planeGeometry args={[320, 320]} /></mesh>; };
+
+/* BLOOM + COLOUR GRADING */
+const Grade = {uniforms: {tDiffuse: {value: null}, day: {value: 1}}, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float day; varying vec2 v; void main(){ vec3 c=max(texture2D(tDiffuse,v).rgb,0.); c=mix(c, c/(1.+max(max(c.r,max(c.g,c.b))-.92,0.)), 1.); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,mix(1.12,1.2,day)); c*=mix(vec3(.93,.99,1.12), vec3(1.035,1.0,.965), smoothstep(.05,.8,l)); c=pow(c, vec3(mix(1.02,1.08,day))); vec2 q=v-.5; c*=1.-dot(q,q)*mix(.55,.26,day);
+  c=mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308,c)); gl_FragColor=vec4(c,1.); }`};
+const Post: React.FC<{cam: THREE.Camera; day: number}> = ({cam, day}) => {
+  const {gl, scene} = useThree();
+  const P = React.useMemo(() => { const rt = new THREE.WebGLRenderTarget(W, H, {type: THREE.HalfFloatType, samples: 4}); const c = new EffectComposer(gl, rt); c.setPixelRatio(1); c.setSize(W, H); c.addPass(new RenderPass(scene, cam)); const b = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.55, 1.05); c.addPass(b); const g = new ShaderPass(Grade); c.addPass(g); const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; return {c, b, g}; }, [gl, scene, cam]);
+  useFrame(() => { P.b.strength = 0.16 + (1 - day) * 0.59; P.b.threshold = 1.05 + day * 0.55; P.g.uniforms.day.value = day; scene.environmentIntensity = 0.16 + 0.14 * day; P.c.render(); }, 1);
+  return null;
+};
 
 /* pipe between two points, drawn from 0..1 */
 const Pipe: React.FC<{a: V3; b: V3; t: number; c: string; f: number; pulse?: boolean}> = ({a, b, t, c, f, pulse}) => {
@@ -137,13 +180,17 @@ const World: React.FC<{k: string; lf: number; t: number; f: number; idx: number;
   const planks = k === 'stock' ? Math.round(interpolate(t, [0, 0.42, 0.62, 0.9], [11, 2, 2, 12], cl)) : 9;
   const tap = 0.36;
   return <>
-    <mesh position={[4, -0.62, 4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[260, 260]} /><meshStandardMaterial color="#C4D9EF" roughness={1} /></mesh>
+    
     <B s={[38, 0.5, 17]} p={[2, -0.26, 0.6]} c="#EAF1F9" r={0.24} />
-    {Array.from({length: 12}, (_, j) => <B key={'g' + j} s={[0.06, 0.03, 16.4]} p={[-16 + j * 3.2, 0, 0.6]} c="#D3E0EE" ns />)}{[-5, 3.4, 6.6].map((z) => <B key={'h' + z} s={[37.4, 0.03, 0.06]} p={[2, 0, z]} c="#D3E0EE" ns />)}
+    <Inst n={12} g={geo('gl', () => new THREE.BoxGeometry(0.06, 0.03, 16.4))} m={mat('#D3E0EE')} at={(j, o) => o.position.set(-16 + j * 3.2, 0, 0.6)} />{[-5, 3.4, 6.6].map((z) => <B key={'h' + z} s={[37.4, 0.03, 0.06]} p={[2, 0, z]} c="#D3E0EE" ns />)}
     <B s={[37, 2.6, 0.3]} p={[2, 1.2, -5.2]} c="#D5E4F3" r={0.12} /><B s={[37.1, 0.3, 0.34]} p={[2, 2.4, -5.2]} c={TEAL} r={0.1} />
     {/* conveyor */}
     <B s={[28.5, 0.42, 2.1]} p={[0.6, 0.22, 0.6]} c={NAVY} r={0.2} /><B s={[28.1, 0.08, 1.7]} p={[0.6, 0.45, 0.6]} c="#34506E" />
-    {Array.from({length: 24}, (_, j) => { const s = bad ? 0 : (f / 18) % 1.17; return <B key={j} s={[0.12, 0.05, 1.6]} p={[-13 + j * 1.17 + s, 0.5, 0.6]} c="#5C7B9C" ns />; })}
+    <Inst n={48} g={geo('slat', () => new THREE.BoxGeometry(0.1, 0.05, 1.6))} m={mat('#5C7B9C', {metalness: 0.5, roughness: 0.35})} at={(j, o) => o.position.set(-13.2 + j * 0.585 + (bad ? 0 : (f / 18) % 0.585), 0.5, 0.6)} />
+    <Inst shadow n={46} g={geo('bolt', () => new THREE.CylinderGeometry(0.11, 0.11, 0.1, 12))} m={mat('#C9D6E4', {metalness: 0.9, roughness: 0.25})} at={(j, o) => { o.position.set(-13.2 + Math.floor(j / 2) * 1.23, 0.26, 0.6 + (j % 2 ? 1.07 : -1.07)); o.rotation.x = Math.PI / 2; }} />
+    <Dust f={f} />
+    {!bad && <><Burst p={[-6, 1.5, -2.6]} f={f} n={46} c="#E8B878" /><Burst p={[6, 1.9, -2.9]} f={f} n={40} c="#7FF0E2" up={3} sp={1.1} r={0.06} e={0.4} /></>}
+    {k === 'build' && lf > 56 && <Inst n={150} g={geo('conf', () => new THREE.BoxGeometry(0.2, 0.02, 0.12))} m={mat('#FFD166', glow('#FFC233', 0.45))} at={(i, o) => { const q = (lf - 56) / 40; const an = rnd(i) * 6.28, R = (1 + rnd(i, 2) * 11) * Math.min(1, q * 1.6); o.position.set(Math.cos(an) * R, 8 + rnd(i, 3) * 6 * Math.min(1, q * 2) - q * q * 5, -5 + Math.sin(an) * R * 0.7); o.rotation.set(f / 5 + i, f / 7 + i * 2, 0); }} />}
     {STX.map((_, j) => <Station key={j} i={j} f={f} bad={bad} on={built} />)}
     {k !== 'flow' && [0, 1, 2, 3, 4].map((s) => { const m = bad ? 0 : ((f / 60) % 1) * 0; return <Product key={s} st={s} p={[STX[s] + m, 0.5, 0.6]} ry={bad ? Math.sin(s * 9) * 0.25 : 0} s={0.85} />; })}
     {k === 'flow' && <><Product st={pst} p={[px, 0.52 + Math.abs(Math.sin(f / 5)) * 0.03, 0.6]} s={1.12} />{[-8.5, -2.5, 3.6, 9.6].map((x, j) => { const d = Math.abs(px - x); return d < 1.1 ? Array.from({length: 10}, (_, q) => { const an = q / 10 * Math.PI * 2, R = 0.5 + ramp(px - x, -1.1, 1.1) * 2.2; return <Ball key={j + '-' + q} r={0.13} p={[x + Math.cos(an) * R, 1.3 + Math.sin(an) * R, 0.9]} c={q % 2 ? TEAL : ORG} o={glow(q % 2 ? TEAL : ORG, 0.8)} />; }) : null; })}</>}
@@ -208,14 +255,16 @@ export const System3D: React.FC<S3Props> = ({scenes, brand = 'COUPER AI'}) => {
   cam.position.set(...C.p); cam.lookAt(...C.t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   const pj = (p: V3) => { const v = new THREE.Vector3(...p).project(cam); return {x: (0.5 + v.x / 2) * W, y: (0.5 - v.y / 2) * H}; };
   const L = (p: V3, sc: number, ch: any, o: any = {}) => { const q = pj(p); return <Tag x={q.x} y={q.y} s={sc} {...o}>{ch}</Tag>; };
+  const bi = order.indexOf('build'); const day = idx < bi ? 0 : idx > bi ? 1 : ease(ramp(lf, 34, 62)); const dark = day < 0.5; const sky = lerpC('#101C36', '#BFDDF3', day); const INK = dark ? '#FFFFFF' : NAVY;
   const hs = idx === 0 ? 1 : Math.min(1.06, pop(lf, 5)); const settled = idx === 0 ? 1 : ramp(lf, 14, 20);
   const px = flowX(t); const st = px < -8.5 ? 0 : px < -2.5 ? 1 : px < 3.6 ? 2 : px < 9.6 ? 3 : 4; const names = ['Order', 'Cutting', 'Frame', 'Polish', 'Packing'];
-  return <AbsoluteFill style={{background: 'linear-gradient(180deg,#F7FBFF 0%,#E6F0FB 45%,#DCE9F7 100%)'}}>
-    <ThreeCanvas width={W} height={H} camera={cam as any} flat shadows={{type: THREE.PCFSoftShadowMap} as any} gl={{antialias: true, alpha: true}}>
-      <fog attach="fog" args={['#E3EEFA', k === 'cta' ? 90 : 45, k === 'cta' ? 190 : 95]} />
-      <hemisphereLight args={['#ffffff', '#A9C2DE', 1.35]} />
-      <Sun t={C.t} wide={k === 'cta'} /><directionalLight position={[-20, 14, 20]} intensity={0.45} color="#CFE4FF" />
-      <World k={k} lf={lf} t={t} f={f} idx={idx} order={order} />
+  return <AbsoluteFill style={{background: '#101C36'}}>
+    <ThreeCanvas width={W} height={H} camera={cam as any} flat shadows={{type: THREE.PCFSoftShadowMap} as any} gl={{antialias: false, alpha: false}}>
+      <color attach="background" args={['#' + sky.getHexString()]} /><Post cam={cam} day={day} />
+      <fog attach="fog" args={['#' + sky.getHexString(), (k === 'cta' ? 90 : 45) + 45 * day, (k === 'cta' ? 190 : 95) + 130 * day]} />
+      <hemisphereLight args={['#ffffff', '#7E9BC0', 0.34 + 0.3 * day]} />
+      <Sun day={day} t={C.t} wide={k === 'cta'} /><directionalLight position={[-20, 14, 20]} intensity={0.3 - 0.12 * day} color="#A9CBFF" />
+      <Water f={f} day={day} cam={C.p} far={sky} /><World k={k} lf={lf} t={t} f={f} idx={idx} order={order} />
     </ThreeCanvas>
     {/* tags */}
     {k === 'hook' && ([['Mera sofa kahan hai? 😡', [4, 3.5, 6.2], 0], ['Lakdi khatam!', [-3.5, 3.6, 0], 18], ['Kiska order late hai?', [2.4, 4, -1], 34], ['Paisa aaya kya?', [9, 3.7, 0], 50], ['☎️ 50 call roz!', [12.2, 3.6, 6], 66]] as any[]).map(([x, p, d], i) => <React.Fragment key={i}>{L(p, i === 0 ? 1 : pop(lf, d), x, {bg: RED, c: WHITE, z: 34 + i * 2})}</React.Fragment>)}
@@ -226,13 +275,13 @@ export const System3D: React.FC<S3Props> = ({scenes, brand = 'COUPER AI'}) => {
     {k === 'phone' && (() => { const z = pop(lf, Math.round(n * 0.44)); return z < 0.02 ? null : <div style={{position: 'absolute', left: 70, right: 70, top: 1165, background: '#fff', borderRadius: 36, padding: '26px 34px', fontFamily: 'Poppins', boxShadow: '0 20px 50px rgba(11,42,74,.35)', transform: `translateY(${(1 - z) * 260}px) scale(${0.8 + 0.2 * z})`, borderLeft: '16px solid #25D366'}}><div style={{fontWeight: 800, fontSize: 34, color: '#128C4A'}}>WhatsApp · Sharma ji ko gaya ✓✓</div><div style={{fontWeight: 600, fontSize: 40, color: NAVY, marginTop: 8, lineHeight: 1.3}}>Namaste! Aapke sofe ki polish ho gayi 🛋️ Delivery shukravar ko.</div></div>; })()}
     {k === 'stock' && settled > 0 && <>{t < 0.6 ? L([-9.8, 5.2, 5], t > 0.34 ? pop(lf, Math.round(n * 0.34)) : 0, '⚠️ Lakdi 2 din ki bachi', {bg: RED, c: WHITE, z: 44}) : L([-9.8, 5.2, 5], pop(lf, Math.round(n * 0.6)), '✅ Supplier ko order gaya', {bg: GREEN, c: WHITE, z: 44})}</>}
     {k === 'cta' && ([['Clinic', [-9.5, 4.6, 15]], ['Gym', [0, 4.6, 15]], ['Dukaan', [9.5, 4.6, 15]], ['School', [-5, 6.6, 23]], ['Real estate', [5, 7.4, 23]]] as any[]).map(([x, p], i) => <React.Fragment key={i}>{L(p, pop(lf, 16 + i * 6), x, {z: 30})}</React.Fragment>)}
-    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 470, background: 'linear-gradient(180deg,rgba(247,251,255,.96) 0%,rgba(247,251,255,.88) 62%,rgba(247,251,255,0) 100%)'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 470, background: dark ? 'linear-gradient(180deg,rgba(12,20,40,.94) 0%,rgba(12,20,40,.8) 62%,rgba(12,20,40,0) 100%)' : 'linear-gradient(180deg,rgba(247,251,255,.96) 0%,rgba(247,251,255,.88) 62%,rgba(247,251,255,0) 100%)'}} />
     {/* header */}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: 'rgba(11,42,74,.1)'}}><div style={{height: 8, width: `${((idx + t) / scenes.length) * 100}%`, background: TEAL}} /></div>
-    <div style={{position: 'absolute', left: 56, top: 70, display: 'flex', alignItems: 'center', gap: 14, fontFamily: 'Poppins', fontWeight: 800, fontSize: 32, color: NAVY, letterSpacing: 1}}><Img src={staticFile('couper_mark.png')} style={{width: 54, height: 54, objectFit: 'contain'}} />{brand}</div>
+    <div style={{position: 'absolute', left: 56, top: 70, display: 'flex', alignItems: 'center', gap: 14, fontFamily: 'Poppins', fontWeight: 800, fontSize: 32, color: INK, letterSpacing: 1}}><Img src={staticFile('couper_mark.png')} style={{width: 54, height: 54, objectFit: 'contain', background: dark ? '#fff' : undefined, borderRadius: 14, padding: dark ? 6 : 0}} />{brand}</div>
     <div style={{position: 'absolute', left: 56, right: 56, top: 150, transform: `translateY(${(1 - hs) * -40}px)`, opacity: Math.min(1, hs)}}>
       {s.k && <div style={{display: 'inline-block', background: s.tone === 'bad' ? RED : s.tone === 'good' ? GREEN : TEAL, color: '#fff', fontFamily: 'Poppins', fontWeight: 800, fontSize: 32, padding: '8px 24px', borderRadius: 16, marginBottom: 12}}>{s.k}</div>}
-      <div style={{fontFamily: 'Poppins', fontWeight: 900, fontSize: Math.min(92, 1750 / Math.max(s.h1.length, (s.h2 || '').length)), lineHeight: 1.08, color: NAVY, WebkitTextStroke: '14px rgba(255,255,255,.9)', paintOrder: 'stroke fill'}}>{s.h1}{s.h2 && <><br /><span style={{color: s.tone === 'bad' ? RED : s.tone === 'good' ? GREEN : '#0C9C8C'}}>{s.h2}</span></>}</div></div>
+      <div style={{fontFamily: 'Poppins', fontWeight: 900, fontSize: Math.min(92, 1750 / Math.max(s.h1.length, (s.h2 || '').length)), lineHeight: 1.08, color: INK, WebkitTextStroke: dark ? '14px rgba(12,20,40,.9)' : '14px rgba(255,255,255,.9)', paintOrder: 'stroke fill'}}>{s.h1}{s.h2 && <><br /><span style={{color: s.tone === 'bad' ? (dark ? '#FF5C6E' : RED) : s.tone === 'good' ? (dark ? '#2EE59D' : GREEN) : '#0C9C8C'}}>{s.h2}</span></>}</div></div>
     {k === 'cta' ? <div style={{position: 'absolute', left: 60, right: 60, top: 1180, textAlign: 'center', fontFamily: 'Poppins'}}>
       <div style={{transform: `scale(${pop(lf, 26)})`, background: NAVY, borderRadius: 40, padding: '30px 30px', color: '#fff', boxShadow: '0 24px 60px rgba(11,42,74,.45)'}}><div style={{fontWeight: 700, fontSize: 40, color: '#A9D8FF'}}>DM karo</div><div style={{fontWeight: 900, fontSize: 72, lineHeight: 1.1, color: '#2FE3CF'}}>APNE BUSINESS<br />KA NAAM</div></div>
       <div style={{transform: `scale(${pop(lf, 44)})`, marginTop: 20, display: 'flex', justifyContent: 'center', gap: 16, fontWeight: 800, fontSize: 31, color: '#fff'}}><span style={{background: '#1FA855', borderRadius: 20, padding: '12px 22px'}}>WhatsApp 96755 47948</span><span style={{background: TEAL, borderRadius: 20, padding: '12px 22px'}}>couperai.in</span></div></div> : <Cap s={s} lf={lf} />}
@@ -240,7 +289,8 @@ export const System3D: React.FC<S3Props> = ({scenes, brand = 'COUPER AI'}) => {
     {(k === 'owner' || k === 'phone' || k === 'flow') && <div style={{position: 'absolute', right: 40, top: 1800, fontFamily: 'Poppins', fontWeight: 600, fontSize: 24, color: '#5B748E'}}>Demo data</div>}
   </AbsoluteFill>;
 };
-const Sun: React.FC<{t: V3; wide: boolean}> = ({t, wide}) => {
+const dayC = (d: number) => '#' + lerpC('#8FB2F0', '#FFF3DF', d).getHexString();
+const Sun: React.FC<{t: V3; wide: boolean; day: number}> = ({t, wide, day}) => {
   const tg = React.useMemo(() => new THREE.Object3D(), []); tg.position.set(...t); tg.updateMatrixWorld(); const r = wide ? 42 : 22;
-  return <><primitive object={tg} /><directionalLight key={String(wide)} position={[t[0] + 14, t[1] + 30, t[2] + 16]} target={tg} intensity={1.75} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-r} shadow-camera-right={r} shadow-camera-top={r} shadow-camera-bottom={-r} shadow-camera-far={110} shadow-bias={-0.0006} shadow-normalBias={0.04} /></>;
+  return <><primitive object={tg} /><directionalLight key={String(wide)} position={[t[0] + 14, t[1] + 30, t[2] + 16]} target={tg} intensity={0.75 + 0.75 * day} color={dayC(day)} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-r} shadow-camera-right={r} shadow-camera-top={r} shadow-camera-bottom={-r} shadow-camera-far={110} shadow-bias={-0.0006} shadow-normalBias={0.04} /></>;
 };

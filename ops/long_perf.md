@@ -56,3 +56,7 @@ Windsor YouTube quota EMPTY (reset 13:30 IST), vidIQ 1 credit → no data. C0/1n
 - 23 Dec 14:45 tgbslRjnLrs: yellow cartoon thumb → white avatar thumbs/tgbs_v6.jpg (Ankit style lock); title "School Fees Time Par Nahi Aati? 😟 Parents Ko 1 WhatsApp Message Bhejo (Hindi)" (dropped unproven "100% fees aayi"). Check 25 Dec, not 24.
 - 23 Dec 18:00 L8 live: kF29BJQfldM (Poster post 43)
 - 24 Dec 10:15: Windsor quota empty, no data; L8 kF29BJQfldM 0 views after 16 h (Poster stats). No video was past its 48 h wait anyway. Retry 14:15 for C0Ylnh68Lc4 + 1n18B48oAFs.
+- 24 Dec 14:15 check: Windsor analytics only reach 21 Dec (2-3 day lag); public counts via vidIQ (5 credits) used instead, see state line below.
+  Public counts: C0 1 (+0), 1n 12 (+0), tgbs 5 (+1), p87 2, Nyj 1, h5k 1, kF2 0, rEKni 35.
+- 24 Dec 14:20 SWAP v6 (search-style how-to instead of curiosity): C0 "AI Receptionist Kya Hai? ..." + thumbs/C0_v6.jpg, and FOUND its description + tags were EMPTY -> filled. 1n "ChatGPT Aur Google AI Mein Apni Dukaan Ka Naam Kaise Laye? 7 Step Checklist" + 1n_v6.jpg + tags (were empty). Next look 26 Dec 14:20+. rEKni tags empty too (left: best video, add only tags if needed).
+- LESSON: always check description/tags are not empty after upload. Six swaps with +0 views = no impressions; stop swapping these two after 26 Dec if still flat, spend effort on Shorts/new search topics.

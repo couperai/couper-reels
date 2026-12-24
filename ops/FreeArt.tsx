@@ -347,6 +347,19 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <Person x={540} y={1880} s={0.7} mood={out ? 'shock' : 'happy'} look={H} armL={-150} armR={-150} />
     </svg>;
   }
+  if (kind === 'party') {
+    const full = opt?.dir === 'in';
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#1B1464" /><rect y={1450} width={1080} height={470} fill="#6D4C41" />
+      {Array.from({length: 5}, (_, b) => { const t = ((f + b * 23) % 70) / 70; const cx = 130 + b * 210, cy = 480 + (b % 2) * 150; return <g key={b} opacity={1 - t}>{Array.from({length: 12}, (_, i) => { const a = (i / 12) * Math.PI * 2; const r = 30 + t * 150; return <circle key={i} cx={cx + Math.cos(a) * r} cy={cy + Math.sin(a) * r} r={9} fill={['#FFD600', '#FF4FA3', '#00E5FF', '#7CFC00', '#FF7043'][b]} />; })}</g>; })}
+      {Array.from({length: 14}, (_, i) => <circle key={i} cx={i * 84} cy={760 + Math.sin(i * 0.9) * 26} r={16} fill={(Math.floor(f / 8) + i) % 2 ? '#FFD600' : '#FF7043'} stroke={OL} strokeWidth={4} />)}
+      <rect x={250} y={830} width={580} height={130} rx={24} fill="#C1121F" stroke={OL} strokeWidth={SW} /><text x={540} y={920} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={66} fill="#fff">{opt?.sign || 'NEW YEAR'}</text>
+      {full && [210, 540, 870].map((x, i) => <Person key={i} x={x} y={1500 + Math.sin(f / 6 + i) * 8} s={0.62} mood="happy" talk look={[LOOKS.owner_woman, LOOKS.young, LOOKS.salon][i]} armL={150 + Math.sin(f / 5 + i) * 15} armR={-150 + Math.sin(f / 5 + i) * 15} />)}
+      {(full ? [190, 540, 890] : [170, 910]).map((x, i) => <g key={i} transform={full ? undefined : `translate(0,-120)`}><ellipse cx={x} cy={1500} rx={150} ry={44} fill="#fff" stroke={OL} strokeWidth={SW} /><rect x={x - 12} y={1540} width={24} height={150} fill="#4E342E" stroke={OL} strokeWidth={5} />
+        <g transform={`translate(${x},${1440 + Math.sin(f / 9 + i) * 5})`}><rect x={-88} y={-34} width={176} height={68} rx={14} fill={full ? '#12B76A' : '#B00020'} stroke={OL} strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={42} fill="#fff">{full ? 'FULL' : 'KHAALI'}</text></g></g>)}
+      {!full && <Person x={540} y={1840} s={1.05} mood="worry" look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-140} />}
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

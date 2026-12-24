@@ -1,6 +1,6 @@
 {
- "next_topic": 104,
- "next_reel": 102,
+ "next_topic": 105,
+ "next_reel": 103,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -238,7 +238,8 @@
    "template": "explain+ankit"
   },
   "Partner04_Ankit 22 Dec Poster post 21",
-  "p5 23 Dec 14:00 post 42"
+  "p5 23 Dec 14:00 post 42",
+  "p6 24 Dec 14:00 post 61 toon"
  ],
  "hire_city_next": 11,
  "twist_experiment": {
@@ -249,7 +250,8 @@
   "2026-12-23 20:30": "Reel98_Ankit (topic 100, desk template) - built 15:40, scheduled; 19:50 run must not build another",
   "2026-12-24 14:00": "Partner06_Leads",
   "2026-12-24 15:30": "Reel101_Admission",
-  "2026-12-24 18:00": "Hire12_Gorakhpur"
+  "2026-12-24 18:00": "Hire12_Gorakhpur",
+  "2026-12-24 20:30": "Reel102_NewYearTable"
  },
  "template": "toon",
  "log": [
@@ -275,7 +277,9 @@
   "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)",
   "24 Dec 10:00 hiring slot missed (voice outage). specs/hire/h12.json (Gorakhpur, city idx 10) is written and ready: 17:20 run builds it.",
   "Reel100 dentist (topic 102) 24 Dec 12:30, desk. Voice back 11:50 (paid billing fixed). The 13:32 VOICE BACK CHECK has nothing left to do.",
-  "24 Dec 12:30: back to toon by data (see RUNBOOK); Partner06, Reel101, Hire12 built + scheduled. Evaluate 27 Dec 10:15."
+  "24 Dec 12:30: back to toon by data (see RUNBOOK); Partner06, Reel101, Hire12 built + scheduled. Evaluate 27 Dec 10:15.",
+  "24 Dec: Reel101 post 62 (15:30), Hire12 post 63 (18:00)",
+  "Reel102 restaurant New Year (topic 104) toon, 24 Dec 20:30. New art party; no white flash on frame 0. 22:00 slot OPEN (Reel103, topic 105)."
  ],
  "presenter_rotation": [
   "av_orange_full",

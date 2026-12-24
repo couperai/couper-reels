@@ -281,3 +281,11 @@ Reference specs: r101.json, partner/p6.json, hire/h12.json. cover_t 1.6 (cover =
 DECISION 27 Dec 10:15: median of toon reels 24-26 Dec. >= 500 keep; < 250 = format was not the cause -> next test fewer posts/day (ask Ankit) and tell him honestly.
 Desk/Ayush format stays for long videos and client explainers.
 24 Dec filled already: 14:00 Partner06, 15:30 Reel101, 18:00 Hire12. Runs 13:32/13:35/14:50/17:20 must NOT build those again: chain, log stats, prepare the next spec.
+
+## 24 Dec 13:30 — Chat with the 2 job commenters (Ankit: "Ha bhej do and chat bhi kar lena")
+People: FB "Job MANDLA mp" (comment 433, reel 1115650598156788; DM thread possibly 36903, NOT confirmed same person), IG ranjitsharma8100 "Indore" (comment 718, DM thread 40074). First reply sent 24 Dec 13:30.
+In every reel run: list_comments (unreplied) + dm_messages of 40074/36903. If either of these two wrote back, answer as Couper Ai in short polite Hinglish, one message at a time, and note it in the closing reply.
+Say ONLY: month 1 training; month 2 product-wise commission; month 3+ fixed salary + fixed % commission; Rs 30-35k/month tak possible, no guarantee, no upper limit; own city; needs education + sales experience, likes meeting people; apply till 31 Dec; WhatsApp 96755 47948 with name, city, experience.
+Never: promise the job, fix an interview, ask for ID/bank/fees. Those questions -> "Ankit ji confirm karke batayenge" + tell Ankit. If asked whether it is a bot/person: say honestly it is Couper Ai's AI assistant.
+DMs allowed only within 24 h of their last message. Other people's comments: draft and ask Ankit first.
+- 24 Dec 13:31 Ankit on "training paid or unpaid?": "Free". Read as: month 1 training costs the candidate nothing AND has no salary. Say both plainly, never only "free". He also gave permission to chat in DM ("chat kar lena dm me. Permission hai") with these job people.

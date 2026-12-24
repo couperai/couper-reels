@@ -1,0 +1,1 @@
+cd /home/claude/story3d; rm -f /tmp/c_*.jpg; for s in "$@"; do ffmpeg -y -v error -i vf/$s.mp4 -vf "select='not(mod(n,14))',scale=360:-1,tile=6x1" -frames:v 1 -fps_mode vfr /tmp/c_$s.jpg; done; convert $(for s in "$@"; do echo /tmp/c_$s.jpg; done) -append /tmp/cs.jpg

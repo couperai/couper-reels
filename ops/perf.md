@@ -123,3 +123,5 @@ Reel95/97 rows: see post_stats 37 / 45. Lesson: Ayush format = longest watch and
 Lesson: best hook = a joke about something the VIEWER himself does (gym retire). But people still leave right after the hook (~6-7 s) when it turns into a business pitch. From Reel100: keep the viewer's own story going one more scene (with an open question), bring the business in only after ~10 s.
 
 ## 24 Dec 12:10 — 112 reels, 30 days: format decides reach. toon median 1,146; every other template 134-198. See RUNBOOK "DEFAULT TEMPLATE IS toon AGAIN".
+
+## 24 Dec 20:05 — first toon results: Reel101 387 views in ~4 h, skip 36.8%, 9.3 s watch; Partner06 196 in ~5.5 h, skip 34.8%, 8.0 s. Same day desk Reel100: 133, skip 57%, 6.4 s. 23 Dec desk/kinetic reels: 124-181 after 24 h. Early sign the format matters; no comments/shares yet (Partner06 1 save).

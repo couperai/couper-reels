@@ -1,6 +1,6 @@
 {
- "next_topic": 105,
- "next_reel": 103,
+ "next_topic": 106,
+ "next_reel": 104,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -251,7 +251,8 @@
   "2026-12-24 14:00": "Partner06_Leads",
   "2026-12-24 15:30": "Reel101_Admission",
   "2026-12-24 18:00": "Hire12_Gorakhpur",
-  "2026-12-24 20:30": "Reel102_NewYearTable"
+  "2026-12-24 20:30": "Reel102_NewYearTable",
+  "2026-12-24 22:00": "Reel103_HotelNight"
  },
  "template": "toon",
  "log": [

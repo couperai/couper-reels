@@ -269,7 +269,8 @@
   "Reel98 7 staff/chai hook, topic 100, desk template, 23 Dec 20:30",
   "Hire11 Gwalior mummy hook, desk template, 23 Dec 18:00 (IG+FB)",
   "Reel99 gym 1 Jan/5 Jan retire hook, topic 101, desk, av_orange_full celebrate, 23 Dec 22:00",
-  "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)"
+  "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)",
+  "24 Dec 10:00 hiring slot missed (voice outage). specs/hire/h12.json (Gorakhpur, city idx 10) is written and ready: 17:20 run builds it."
  ],
  "presenter_rotation": [
   "av_orange_full",

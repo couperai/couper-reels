@@ -1,0 +1,160 @@
+{
+ "template": "desk",
+ "presenter": "av_orange_full",
+ "cover_t": 1,
+ "thumb": {
+  "pose": "think",
+  "l1": "Kal se pakka!",
+  "l2": "Snooze...",
+  "badge": "Gorakhpur mein job",
+  "tone": "gain"
+ },
+ "caption": "Gorakhpur, Deoria, Kushinagar, Basti Jobs 💼 | Couper Ai Sales Partner Job – apne shehar mein ₹30–35k+ mahina tak (sirf 31 Dec tak) 🚀\n\n🌙 Raat 12 baje: \"Kal se life badal dunga!\"\n⏰ Subah 6 baje: Snooze… Snooze… Snooze 😂\n😳 TWIST: alarm badalne se life nahi badli. Kaam badalne se badlegi!\n\n🤝 Kaam kya hai? Gorakhpur aur aas-paas ki dukaan, clinic aur school ko Couper Ai ka system dikhana aur bechna.\n\n✅ Kaise chalega:\n1️⃣ Mahina 1: product details + training 🎓\n2️⃣ Mahina 2: har sale par product-wise commission 💰\n3️⃣ Mahina 3 se: fixed salary + fixed % commission 📈\n\n💪 ₹30–35k mahina tak. Jitni takat utni kamai, koi upper limit nahi. Fixed amount ki guarantee nahi.\n🎯 Kiske liye: padhe-likhe, sales ka experience, logon se milna pasand ho. Kaam professional aur thoda technical.\n🛠️ Hum template product nahi bechte – har client ki requirement samajh kar custom-coded system banate hain.\n\n❓ Aap subah kitni baar snooze dabate ho? Sach batana 👇\n🔁 Us dost ko share karo jo har raat \"kal se pakka\" bolta hai 😄 | ➕ FOLLOW @couper_ai_in – sales + AI tips\n👇 Comment karo \"JOB\" + aapka shehar\n📞 WhatsApp Jarvis: 96755 47948 | 🗣️ Ankita AI: 94294 91139\n\n#GorakhpurJobs #Gorakhpur #Deoria #Kushinagar #Basti #UPJobs #SalesJobs #JobsInGorakhpur #SalesPartner #SalesTraining #WorkFromYourCity #CouperAi #Hiring #FunnyReels",
+ "scenes": [
+  {
+   "kind": "hook",
+   "h1": "KAL SE PAKKA!",
+   "h2": "LIFE BADAL DUNGA",
+   "pose": "celebrate",
+   "stamp": "SNOOZE... SNOOZE...",
+   "chips": [
+    {
+     "e": "🌙",
+     "t": "12 AM"
+    },
+    {
+     "e": "🔥",
+     "t": "Josh!"
+    },
+    {
+     "e": "⏰",
+     "t": "6 AM"
+    },
+    {
+     "e": "😴",
+     "t": "Snooze"
+    },
+    {
+     "e": "⏰",
+     "t": "6:10"
+    },
+    {
+     "e": "😴",
+     "t": "Snooze"
+    }
+   ],
+   "cap": "Raat ko 12 baje,|kal se life badal dunga!|Subah 6 baje… snooze!",
+   "say": "रात को बारह बजे, कल से लाइफ़ बदल दूँगा! सुबह छह बजे... स्नूज़!"
+  },
+  {
+   "kind": "rows",
+   "badge": "SACH BATANA",
+   "h1": "Mera hafta",
+   "h2": "Wahi kahani",
+   "who": "Life badlo plan",
+   "rows": [
+    {
+     "e": "💪",
+     "t": "Somvaar",
+     "s": "Kal se pakka",
+     "tag": "Snooze",
+     "tone": "warm"
+    },
+    {
+     "e": "🙂",
+     "t": "Budhvaar",
+     "s": "Agle hafte se",
+     "tag": "Snooze",
+     "tone": "warm"
+    },
+    {
+     "e": "🛌",
+     "t": "Ravivaar",
+     "s": "Naye saal se",
+     "tag": "Snooze",
+     "tone": "loss"
+    }
+   ],
+   "cap": "Somvaar, kal se.|Budhvaar, agle hafte se.|Ravivaar, naye saal se!",
+   "say": "सोमवार, कल से। बुधवार, अगले हफ़्ते से। रविवार, नए साल से!"
+  },
+  {
+   "kind": "chat",
+   "twist": true,
+   "badge": "GORAKHPUR",
+   "h1": "Twist!",
+   "h2": "Kaam badlo",
+   "who": "Dost",
+   "msgs": [
+    {
+     "from": "c",
+     "t": "Alarm nahi, kaam badal bhai 😄"
+    },
+    {
+     "from": "c",
+     "t": "Couper Ai Sales Partner. Gorakhpur, Deoria, Kushinagar, Basti"
+    },
+    {
+     "from": "b",
+     "t": "Ghar chhode bina? 😳"
+    }
+   ],
+   "ok": "Haan, apne shehar mein",
+   "cap": "Phir dost ne bola,|alarm nahi, kaam badal!|Couper Ai Sales Partner,|Gorakhpur mein hi",
+   "say": "फिर दोस्त ने बोला, अलार्म नहीं, काम बदल! कूपर एआई सेल्स पार्टनर, गोरखपुर में ही।"
+  },
+  {
+   "kind": "rows",
+   "badge": "PLAN",
+   "h1": "3 mahine",
+   "h2": "Seekho aur kamao",
+   "who": "Mahina dar mahina",
+   "rows": [
+    {
+     "e": "🎓",
+     "t": "Mahina 1",
+     "s": "Product + training",
+     "tag": "Seekho",
+     "tone": "info"
+    },
+    {
+     "e": "💰",
+     "t": "Mahina 2",
+     "s": "Har sale par",
+     "tag": "Commission",
+     "tone": "warm"
+    },
+    {
+     "e": "📈",
+     "t": "Mahina 3 se",
+     "s": "Commission ke saath",
+     "tag": "Fixed salary",
+     "tone": "gain"
+    }
+   ],
+   "cap": "Dukaan, clinic, school ko|hamara system becho.|Pehle training,|phir commission,|phir fixed salary bhi",
+   "say": "दुकान, क्लिनिक, स्कूल को हमारा सिस्टम बेचो। पहले ट्रेनिंग, फिर कमीशन, फिर फ़िक्स सैलरी भी।"
+  },
+  {
+   "kind": "big",
+   "badge": "KAMAI",
+   "h1": "Jitni takat",
+   "h2": "Utni kamai",
+   "who": "Kamai",
+   "note": "mahina tak",
+   "amt": "₹30–35K+",
+   "ok": "Upper limit nahi",
+   "cap": "Kamai pentees hazaar|mahina tak, aur jitni takat,|utni kamai.|Fixed guarantee nahi",
+   "say": "कमाई पैंतीस हज़ार महीना तक, और जितनी ताक़त, उतनी कमाई। फ़िक्स गारंटी नहीं।"
+  },
+  {
+   "kind": "end",
+   "kw": "JOB",
+   "sub": "+ aapka shehar",
+   "extra": "🎁 Sales tips",
+   "foot": "Sales Partner · 31 Dec tak",
+   "cap": "Padhe-likhe ho,|sales ka anubhav hai?|Comment karo JOB|aur apna shehar.|Us dost ko share karo|jo kal se pakka bolta hai,|aur follow karo.|Aaj hi, snooze mat karna!",
+   "say": "पढ़े-लिखे हो, सेल्स का अनुभव है? कमेंट करो जॉब और अपना शहर। उस दोस्त को शेयर करो जो कल से पक्का बोलता है, और फ़ॉलो करो। आज ही, स्नूज़ मत करना!"
+  }
+ ]
+}

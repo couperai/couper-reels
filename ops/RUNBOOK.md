@@ -307,3 +307,9 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - The skill has known limits (no fingers, simple faces): his points 4 need new people models. Improve those first.
 - 2 LONG VIDEOS in this 3D style, uploaded to @couper_ai; thumbnail from REAL photos (licensed free: Wikimedia/Pexels/Unsplash type, no public figures), must look real. Topics: ask him (asked 24 Dec 21:15).
 - A/B/C question (avatar or not): not answered in words; skill rule = no avatar mixed with 3D people.
+
+## 24 Dec 21:41 — LONG VIDEOS = OWNER'S STRUGGLE STORY, NOT SELLING (Ankit, every long video)
+"isme aisa nahi lagna chahiye ke hum kuch selling kar rahe hai, sirf ek business owner ka struggle dikhana hai har long me, aur last me apna solution, but branding full video me rahegi."
+- ~85% = one named (fictional) owner's human story; no Couper pitch, features, phone numbers or CTA in it. Solution only in the last ~30-40 s, told as what the owner changed. Branding = small Couper Ai logo in a corner for the whole video + natural set props. End line "kahani kalpanik hai". No invented results/clients.
+- Topics OK'd ("ye theek hai"): 1 furniture factory, 2 clinic night call. Script 1 in series/long/scripts/S1_ramesh_furniture.txt. Next step: his OK on the script -> 6 stills -> "ab edit karo".
+- His "ye theek hai" also taken as yes to: cartoon (toon) reels keep running automatically in the daily slots (topic/hiring/partner) until 3D reels are approved. Told him so 24 Dec 21:45; if he objects, stop. Fri 25 Dec 11:30 long run: do NOT build an old-style long video; work on this one instead.

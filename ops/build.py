@@ -59,11 +59,12 @@ def toon(S, name, vd, pieces):
     open(f'{vd}/mix.txt', 'w').write(';'.join(flt) + ';' + ''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,afade=t=out:st={tot - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[o]')
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
     props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes, 'theme': S.get('theme', 'yellow'), 'capStyle': S.get('capStyle', 'karaoke')}
-    comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk'}.get(S.get('template'), 'Toon')
+    comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk', 'system3d': 'System3D'}.get(S.get('template'), 'Toon')
     for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette'):
         if k in S: props[k] = S[k]
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
-    sh(f'cd {REEL} && npx remotion render src/index.ts {comp} {vd}/v.mp4 --props={vd}/props.json --codec=h264 --crf=20 --muted --concurrency=2 --browser-executable={B} --log=error')
+    gl = '--gl=angle ' if comp == 'System3D' else ''
+    sh(f'cd {REEL} && npx remotion render src/index.ts {comp} {vd}/v.mp4 --props={vd}/props.json --codec=h264 --crf=20 --muted --concurrency=2 {gl}--browser-executable={B} --log=error')
     sh(f'ffmpeg -y -i {vd}/v.mp4 -i {vd}/mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart {OUT}/{name}.mp4')
     cov = S.get('cover_t', round(sum(d[:2]) + 1.2, 2))
     sh(f'ffmpeg -y -ss {cov} -i {OUT}/{name}.mp4 -frames:v 1 -q:v 2 {OUT}/{name}_cover.jpg')
@@ -86,7 +87,7 @@ def main(spec_path, name):
     os.makedirs(vd, exist_ok=True); open(f'{vd}/say.md5', 'w').write(hv)
     pieces = voice.main(spec_path, vd) or json.load(open(f'{vd}/pieces.json'))
     pieces = json.load(open(f'{vd}/pieces.json'))
-    if S.get('template') in ('toon', 'explain', 'kinetic', 'desk'):
+    if S.get('template') in ('toon', 'explain', 'kinetic', 'desk', 'system3d'):
         return toon(S, name, vd, pieces)
     sfx(vd)
     t = 0.0; inputs = []; filt = []; scenes = []

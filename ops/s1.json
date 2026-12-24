@@ -1,0 +1,80 @@
+{
+ "template": "system3d",
+ "cover_t": 2.4,
+ "caption": "Agar ye furniture factory HUM chala rahe hote… 🏭 | Furniture manufacturing ke liye custom software + WhatsApp automation\n\nAbhi: order diary mein 📒, design WhatsApp par 💬, hisaab Excel mein 📊. Malik ko din mein 50 call: \"Mera sofa kahan hai?\" 😡\n\nHum aisa system banate 👇\n1️⃣ Har order LIVE dikhe: cutting, frame, polish, packing 🪚\n2️⃣ Karigar ka 1 tap, customer ko WhatsApp apne aap 📲\n3️⃣ Lakdi khatam hone se 2 din pehle alert ⚠️\n4️⃣ Malik ko 1 screen: late order, baaki paisa, is hafte ki delivery ☕\n\n🛠️ Hum template nahi bechte. Pehle aapka kaam samajhte hain, phir sirf aapke liye custom system banate hain.\n\n🎭 Ye ek example system hai, numbers samjhane ke liye hain.\n\n💬 Aapke business ka system kaisa dikhega? DM karo: APNE BUSINESS KA NAAM\n📌 Save karo | 🔁 Factory wale dost ko bhejo | ➕ Follow @couper_ai_in\n🎁 Follow + DM karne par FREE AI Audit\n📞 WhatsApp: 96755 47948 | 🗣️ Ankita AI: 94294 91139\n🌐 couperai.in\n\n#FurnitureManufacturer #ManufacturingIndia #CustomSoftware #FactoryAutomation #FurnitureBusiness #MSMEIndia #ProductionManagement #WhatsAppAutomation #SmallBusinessIndia #CustomCRM #CouperAi #BusinessSystem",
+ "yt_title": "Agar Ye Furniture Factory Hum Chalate? 🏭 Custom Software System 3D Mein (Hindi) #shorts",
+ "scenes": [
+  {
+   "kind": "hook",
+   "k": "FURNITURE FACTORY",
+   "h1": "Agar ye factory",
+   "h2": "HUM chalate?",
+   "tone": "bad",
+   "cap": "Agar ye furniture factory hum chala rahe hote... to malik ka phone din mein ~50 ~baar nahi bajta.",
+   "say": "अगर ये फ़र्नीचर फ़ैक्ट्री हम चला रहे होते... तो मालिक का फ़ोन दिन में पचास बार नहीं बजता।"
+  },
+  {
+   "kind": "problem",
+   "k": "ABHI KYA HOTA HAI",
+   "h1": "3 jagah kaam,",
+   "h2": "jawab kahin nahi",
+   "tone": "bad",
+   "cap": "Order diary mein, design WhatsApp par, hisaab Excel mein. Sofa kahan atka hai? ~Kisi ~ko ~nahi ~pata!",
+   "say": "ऑर्डर डायरी में, डिज़ाइन व्हाट्सऐप पर, हिसाब एक्सेल में। सोफ़ा कहाँ अटका है? किसी को नहीं पता!"
+  },
+  {
+   "kind": "build",
+   "k": "HUM YE KARTE",
+   "h1": "Sab kuch",
+   "h2": "EK system mein",
+   "tone": "good",
+   "cap": "Hum sabse pehle ye teeno hata kar... poori factory ko *ek *system se jod dete.",
+   "say": "हम सबसे पहले ये तीनों हटाकर... पूरी फ़ैक्ट्री को एक सिस्टम से जोड़ देते।"
+  },
+  {
+   "kind": "flow",
+   "k": "STEP 1",
+   "h1": "Har order",
+   "h2": "LIVE dikhta",
+   "tone": "good",
+   "cap": "Order aate hi cutting ko khabar. Phir frame, polish, packing. Har sofa *live dikhta, bina kisi se pooche.",
+   "say": "ऑर्डर आते ही कटिंग को ख़बर। फिर फ़्रेम, पॉलिश, पैकिंग। हर सोफ़ा लाइव दिखता, बिना किसी से पूछे।"
+  },
+  {
+   "kind": "phone",
+   "k": "STEP 2",
+   "h1": "Karigar ka",
+   "h2": "1 tap",
+   "tone": "good",
+   "cap": "Karigar phone par bas *ek *tap karta... aur customer ko WhatsApp *apne *aap chala jaata.",
+   "say": "कारीगर फ़ोन पर बस एक टैप करता... और कस्टमर को व्हाट्सऐप अपने आप चला जाता।"
+  },
+  {
+   "kind": "stock",
+   "k": "STEP 3",
+   "h1": "Lakdi khatam?",
+   "h2": "Pehle hi pata",
+   "tone": "good",
+   "cap": "Lakdi khatam hone se ~do ~din ~pehle alert aata, aur supplier ko *order bhi chala jaata.",
+   "say": "लकड़ी ख़त्म होने से दो दिन पहले अलर्ट आता, और सप्लायर को ऑर्डर भी चला जाता।"
+  },
+  {
+   "kind": "owner",
+   "k": "NATEEJA",
+   "h1": "Malik ke haath mein",
+   "h2": "chai aur 1 screen",
+   "tone": "good",
+   "cap": "Aur malik? Chai peete hue ek screen dekhta: kaunsa order ~late hai, aur kitna *paisa aana baaki hai.",
+   "say": "और मालिक? चाय पीते हुए एक स्क्रीन देखता: कौन सा ऑर्डर लेट है, और कितना पैसा आना बाक़ी है।"
+  },
+  {
+   "kind": "cta",
+   "k": "AAPKI BAARI",
+   "h1": "Aapka system",
+   "h2": "kaisa dikhega?",
+   "tone": "",
+   "cap": "",
+   "say": "आपके बिज़नेस का सिस्टम कैसा दिखेगा? अपने बिज़नेस का नाम डीएम करो। हम शुरू से, सिर्फ़ आपके लिए बनाते हैं। सेव करो, शेयर करो, और फ़ॉलो करो।"
+  }
+ ]
+}

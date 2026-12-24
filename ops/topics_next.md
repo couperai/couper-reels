@@ -14,3 +14,6 @@
 113 Furniture showroom: visit ke baad follow-up
 114 Wholesaler: order WhatsApp par bikhre hue
 115 Event/banquet: date available hai? calls
+
+## SYSTEM3D week (after Ankit's OK on the furniture sample, 24 Dec). A = "agar hum chalate" system, B = "competition ko beat karke zyada client"
+D1 A furniture (done s1) / B gym | D2 A garment factory / B dental clinic | D3 A bakery+mithai / B real estate | D4 A car service garage / B coaching | D5 A pharma distributor / B salon | D6 A packaging-printing unit / B hotel | D7 A transport-logistics / B jeweller

@@ -1,6 +1,6 @@
 {
- "next_topic": 103,
- "next_reel": 101,
+ "next_topic": 104,
+ "next_reel": 102,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -194,7 +194,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 12,
+ "hire_next": 13,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -216,7 +216,7 @@
   }
  ],
  "hire_pending": null,
- "partner_next": 6,
+ "partner_next": 7,
  "partner_posted": [
   {
    "name": "Partner01_Competitor",
@@ -240,15 +240,18 @@
   "Partner04_Ankit 22 Dec Poster post 21",
   "p5 23 Dec 14:00 post 42"
  ],
- "hire_city_next": 10,
+ "hire_city_next": 11,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },
  "slot_done": {
   "2026-12-19 22:00": "Reel80 Toon CA March posted early 21:27 IST (IG 17920850973493094, FB 112922483752246_1503237991989109)",
-  "2026-12-23 20:30": "Reel98_Ankit (topic 100, desk template) - built 15:40, scheduled; 19:50 run must not build another"
+  "2026-12-23 20:30": "Reel98_Ankit (topic 100, desk template) - built 15:40, scheduled; 19:50 run must not build another",
+  "2026-12-24 14:00": "Partner06_Leads",
+  "2026-12-24 15:30": "Reel101_Admission",
+  "2026-12-24 18:00": "Hire12_Gorakhpur"
  },
- "template": "desk",
+ "template": "toon",
  "log": [
   "Reel81 GST 20 Dec 07:30 toon IG 18088040006718525 FB 112922483752246_1503634748616100 (Windsor fallback)",
   "Hire04 Kanpur 20 Dec 10:00 toon IG 17888638680523100 FB 112922483752246_1503734795272762",
@@ -271,7 +274,8 @@
   "Reel99 gym 1 Jan/5 Jan retire hook, topic 101, desk, av_orange_full celebrate, 23 Dec 22:00",
   "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)",
   "24 Dec 10:00 hiring slot missed (voice outage). specs/hire/h12.json (Gorakhpur, city idx 10) is written and ready: 17:20 run builds it.",
-  "Reel100 dentist (topic 102) 24 Dec 12:30, desk. Voice back 11:50 (paid billing fixed). The 13:32 VOICE BACK CHECK has nothing left to do."
+  "Reel100 dentist (topic 102) 24 Dec 12:30, desk. Voice back 11:50 (paid billing fixed). The 13:32 VOICE BACK CHECK has nothing left to do.",
+  "24 Dec 12:30: back to toon by data (see RUNBOOK); Partner06, Reel101, Hire12 built + scheduled. Evaluate 27 Dec 10:15."
  ],
  "presenter_rotation": [
   "av_orange_full",

@@ -1,0 +1,363 @@
+import React from 'react';
+import {useCurrentFrame, interpolate, spring, useVideoConfig, Easing} from 'remotion';
+
+// 100% code-drawn cartoon scenes (no image API). Flat 2D style with thick outlines.
+const OL = '#1b1b1f'; const SW = 7;
+const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
+
+export type Look = {skin?: string; shirt?: string; vest?: string; pants?: string; hair?: string; moustache?: boolean; glasses?: boolean; bald?: boolean; saree?: string; kid?: boolean};
+export const SHARMA: Look = {skin: '#E8A877', shirt: '#9CC9F0', vest: '#24346B', pants: '#7A5134', hair: '#1b1b1f', moustache: true, glasses: true, bald: true};
+export const LOOKS: Record<string, Look> = {
+  sharma: SHARMA,
+  doctor: {skin: '#D9A07A', shirt: '#FFFFFF', vest: '#FFFFFF', pants: '#2B2D42', hair: '#1b1b1f', glasses: true, moustache: false},
+  salon: {skin: '#C98B5E', shirt: '#F72585', vest: '#111111', pants: '#222222', hair: '#1b1b1f', moustache: true},
+  teacher: {skin: '#E0AC85', saree: '#3A86FF', hair: '#1b1b1f', glasses: true},
+  owner_woman: {skin: '#D9A07A', saree: '#C1121F', hair: '#1b1b1f'},
+  shopkeeper: {skin: '#C98B5E', shirt: '#FFBE0B', vest: '#8338EC', pants: '#5C4033', hair: '#1b1b1f', moustache: true},
+  young: {skin: '#D9A07A', shirt: '#06D6A0', vest: '#073B4C', pants: '#1D3557', hair: '#1b1b1f'},
+  hotel: {skin: '#E8A877', shirt: '#FFFFFF', vest: '#7B2CBF', pants: '#222222', hair: '#1b1b1f', moustache: true},
+};
+export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number; time?: string; chat?: {from: 'b' | 'c'; t: string}[]; bars?: {l: string; v: number; tone?: 'gain' | 'loss'}[]; dir?: 'in' | 'out'; left?: string; right?: string};
+const looks = (o?: ArtOpt) => LOOKS[o?.look || 'sharma'] || SHARMA;
+
+// Character: origin at feet centre. mood: worry | happy | shock | neutral. arms: angles (deg) for left/right upper arm.
+export const Person: React.FC<{x: number; y: number; s?: number; look?: Look; mood?: string; talk?: boolean; armL?: number; armR?: number; walk?: boolean; flip?: boolean; hold?: 'phone' | 'paper' | 'bag' | null; t0?: number}> = ({x, y, s = 1, look = SHARMA, mood = 'neutral', talk, armL = 10, armR = -10, walk, flip, hold, t0 = 0}) => {
+  const f = useCurrentFrame() + t0;
+  const L = {...SHARMA, moustache: false, glasses: false, bald: false, ...look};
+  const blink = f % 90 > 84;
+  const mouthOpen = talk ? (Math.sin(f * 0.9) + Math.sin(f * 1.7)) > 0.4 : false;
+  const bob = walk ? Math.abs(Math.sin(f * 0.35)) * 10 : Math.sin(f / 14) * 2;
+  const leg = walk ? Math.sin(f * 0.35) * 22 : 0;
+  const ey = mood === 'worry' ? 1 : mood === 'shock' ? -1 : 0;
+  const kidS = L.kid ? 0.62 : 1;
+  return <g transform={`translate(${x},${y - bob}) scale(${(flip ? -1 : 1) * s * kidS},${s * kidS})`}>
+    {/* legs */}
+    <g transform={`rotate(${leg},-28,-260)`}><rect x={-52} y={-260} width={44} height={250} rx={18} fill={L.saree ? L.saree : L.pants} stroke={OL} strokeWidth={SW} /><ellipse cx={-34} cy={-8} rx={36} ry={16} fill={OL} /></g>
+    <g transform={`rotate(${-leg},28,-260)`}><rect x={8} y={-260} width={44} height={250} rx={18} fill={L.saree ? L.saree : L.pants} stroke={OL} strokeWidth={SW} /><ellipse cx={34} cy={-8} rx={36} ry={16} fill={OL} /></g>
+    {L.saree && <path d="M-80,-470 L80,-470 L95,-20 L-95,-20 Z" fill={L.saree} stroke={OL} strokeWidth={SW} />}
+    {/* arms (behind torso for back arm) */}
+    <g transform={`rotate(${armL},-78,-470)`}><rect x={-100} y={-475} width={40} height={190} rx={18} fill={L.shirt} stroke={OL} strokeWidth={SW} /><circle cx={-80} cy={-280} r={22} fill={L.skin} stroke={OL} strokeWidth={SW} />
+      {hold === 'paper' && <g transform="translate(-130,-370) rotate(-8)"><rect width={110} height={140} rx={6} fill="#fff" stroke={OL} strokeWidth={6} />{[0, 1, 2, 3].map(i => <g key={i}><rect x={14} y={20 + i * 28} width={16} height={16} fill="none" stroke={OL} strokeWidth={4} /><rect x={40} y={25 + i * 28} width={55} height={6} rx={3} fill="#bbb" /></g>)}</g>}
+    </g>
+    {/* torso */}
+    <path d="M-85,-480 Q-90,-250 -70,-245 L70,-245 Q90,-250 85,-480 Q0,-510 -85,-480 Z" fill={L.saree ? L.saree : L.shirt} stroke={OL} strokeWidth={SW} />
+    {!L.saree && <path d="M-75,-470 Q-78,-260 -62,-250 L62,-250 Q78,-260 75,-470 L30,-480 L0,-420 L-30,-480 Z" fill={L.vest} stroke={OL} strokeWidth={SW} strokeLinejoin="round" />}
+    <g transform={`rotate(${armR},78,-470)`}><rect x={60} y={-475} width={40} height={190} rx={18} fill={L.shirt} stroke={OL} strokeWidth={SW} /><circle cx={80} cy={-280} r={22} fill={L.skin} stroke={OL} strokeWidth={SW} />
+      {hold === 'phone' && <g transform="translate(55,-400)"><rect width={80} height={150} rx={14} fill={OL} /><rect x={7} y={12} width={66} height={120} rx={8} fill="#25D366" />{[0, 1, 2].map(i => <rect key={i} x={14} y={24 + i * 34} width={50} height={22} rx={6} fill="#fff" />)}</g>}
+      {hold === 'bag' && <g transform="translate(40,-290)"><rect width={110} height={80} rx={10} fill="#6B3E1F" stroke={OL} strokeWidth={6} /><path d="M30,0 Q55,-30 80,0" fill="none" stroke={OL} strokeWidth={8} /></g>}
+    </g>
+    {/* neck + head */}
+    <rect x={-20} y={-530} width={40} height={50} fill={L.skin} stroke={OL} strokeWidth={SW} />
+    <g transform={`translate(0,-640) rotate(${talk ? Math.sin(f / 8) * 3 : 0})`}>
+      <circle cx={-92} cy={10} r={22} fill={L.skin} stroke={OL} strokeWidth={SW} /><circle cx={92} cy={10} r={22} fill={L.skin} stroke={OL} strokeWidth={SW} />
+      <ellipse cx={0} cy={0} rx={92} ry={108} fill={L.skin} stroke={OL} strokeWidth={SW} />
+      {L.bald ? <><path d="M-92,-10 Q-96,-60 -70,-70 L-70,10 Z" fill={L.hair} /><path d="M92,-10 Q96,-60 70,-70 L70,10 Z" fill={L.hair} /></>
+        : <path d={L.saree ? 'M-95,20 Q-110,-110 0,-112 Q110,-110 95,20 Q95,-60 0,-70 Q-95,-60 -95,20 Z' : 'M-90,-20 Q-95,-115 0,-112 Q95,-115 90,-20 Q70,-70 0,-72 Q-70,-70 -90,-20 Z'} fill={L.hair} stroke={OL} strokeWidth={5} />}
+      {L.saree && <circle cx={0} cy={-38} r={7} fill="#D7263D" />}
+      {/* brows */}
+      <path d={`M-62,${-38 + ey * 6} L-18,${-38 - ey * 6}`} stroke={OL} strokeWidth={9} strokeLinecap="round" />
+      <path d={`M18,${-38 - ey * 6} L62,${-38 + ey * 6}`} stroke={OL} strokeWidth={9} strokeLinecap="round" />
+      {/* eyes */}
+      {blink ? <><path d="M-52,-8 L-26,-8" stroke={OL} strokeWidth={6} /><path d="M26,-8 L52,-8" stroke={OL} strokeWidth={6} /></>
+        : <><ellipse cx={-39} cy={-8} rx={mood === 'shock' ? 15 : 11} ry={mood === 'shock' ? 17 : 13} fill={OL} /><ellipse cx={39} cy={-8} rx={mood === 'shock' ? 15 : 11} ry={mood === 'shock' ? 17 : 13} fill={OL} /><circle cx={-35} cy={-13} r={4} fill="#fff" /><circle cx={43} cy={-13} r={4} fill="#fff" /></>}
+      {L.glasses && <g fill="none" stroke={OL} strokeWidth={7}><rect x={-72} y={-32} width={64} height={48} rx={8} /><rect x={8} y={-32} width={64} height={48} rx={8} /><path d="M-8,-12 L8,-12" /></g>}
+      <path d="M0,0 Q-10,32 4,38" fill="none" stroke={OL} strokeWidth={6} strokeLinecap="round" />
+      {/* mouth */}
+      {mood === 'shock' || mouthOpen ? <ellipse cx={0} cy={68} rx={mood === 'shock' ? 20 : 18} ry={mood === 'shock' ? 24 : 12} fill="#7a1f1f" stroke={OL} strokeWidth={5} />
+        : mood === 'happy' ? <path d="M-34,58 Q0,96 34,58 Z" fill="#7a1f1f" stroke={OL} strokeWidth={5} />
+        : mood === 'worry' ? <path d="M-26,74 Q0,56 26,74" fill="none" stroke={OL} strokeWidth={7} strokeLinecap="round" />
+        : <path d="M-24,64 Q0,78 24,64" fill="none" stroke={OL} strokeWidth={7} strokeLinecap="round" />}
+      {L.moustache && <path d="M-50,52 Q-25,30 0,44 Q25,30 50,52 Q30,58 0,52 Q-30,58 -50,52 Z" fill={OL} />}
+      {mood === 'worry' && <path d={`M70,${-60 + (f % 30)} q10,18 0,24 q-10,-6 0,-24`} fill="#7FD3FF" stroke={OL} strokeWidth={3} />}
+    </g>
+  </g>;
+};
+
+const Sky: React.FC<{top: string; bot: string}> = ({top, bot}) => <>
+  <defs><linearGradient id={`sk${top}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="1" stopColor={bot} /></linearGradient></defs>
+  <rect width={1080} height={1920} fill={`url(#sk${top})`} /></>;
+
+const Shop: React.FC<{x: number; w: number; c: string; awn: string}> = ({x, w, c, awn}) => <g>
+  <rect x={x} y={700} width={w} height={760} fill={c} stroke={OL} strokeWidth={SW} />
+  <path d={`M${x - 15},900 L${x + w + 15},900 L${x + w},980 L${x},980 Z`} fill={awn} stroke={OL} strokeWidth={SW} />
+  {Array.from({length: Math.floor(w / 60)}, (_, i) => <path key={i} d={`M${x + i * 60},980 q30,40 60,0`} fill={awn} stroke={OL} strokeWidth={5} />)}
+  <rect x={x + 30} y={760} width={w - 60} height={100} rx={10} fill="#fff8" stroke={OL} strokeWidth={5} />
+</g>;
+
+const Pigeon: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => { const w = Math.sin(t * 0.6) * 18;
+  return <g transform={`translate(${x},${y})`}><ellipse rx={26} ry={14} fill="#8a8fa0" stroke={OL} strokeWidth={4} /><path d={`M-6,-4 L-34,${-20 - w} L4,-8 Z`} fill="#6c7184" stroke={OL} strokeWidth={4} /><circle cx={24} cy={-8} r={9} fill="#8a8fa0" stroke={OL} strokeWidth={4} /></g>; };
+
+const Files: React.FC<{x: number; y: number; n: number; seed?: number; box?: boolean}> = ({x, y, n, seed = 0, box}) => box ? <g>{Array.from({length: Math.ceil(n / 2)}, (_, i) => <g key={i}><rect x={x + (i % 2) * 18} y={y - (i + 1) * 70} width={160} height={68} fill="#C68B59" stroke={OL} strokeWidth={5} /><path d={`M${x + (i % 2) * 18 + 60},${y - (i + 1) * 70} v68`} stroke="#8B5A2B" strokeWidth={8} /></g>)}</g> : <g>
+  {Array.from({length: n}, (_, i) => <rect key={i} x={x + ((i * 37 + seed) % 23) - 11} y={y - i * 26} width={170} height={24} rx={4}
+    fill={['#F4D35E', '#EE964B', '#F95738', '#9BC1BC', '#fff'][(i + seed) % 5]} stroke={OL} strokeWidth={5} />)}
+</g>;
+
+const Burst: React.FC<{a: string; b: string; f: number}> = ({a, b, f}) => <g>
+  <rect width={1080} height={1920} fill={a} />
+  <g transform={`translate(540,900) rotate(${f * 0.6})`}>{Array.from({length: 18}, (_, i) => <path key={i} d="M0,0 L-160,-1600 L160,-1600 Z" fill={b} transform={`rotate(${i * 20})`} />)}</g>
+</g>;
+
+export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) => {
+  const H = looks(opt);
+  const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const pop = (d: number, damp = 10) => spring({frame: f - d, fps, config: {damping: damp, stiffness: 180, mass: 0.7}});
+  if (kind === 'street') {
+    const sh = interpolate(f, [8, 40], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#7EC8F2" bot="#FFE7B8" />
+      <circle cx={850} cy={330} r={90} fill="#FFD84D" stroke={OL} strokeWidth={SW} />
+      <g opacity={0.5}><path d="M80,700 Q180,520 280,700 Z" fill="#E9DCC6" /><rect x={170} y={470} width={20} height={80} fill="#E9DCC6" /></g>
+      <Shop x={-40} w={300} c="#F2A65A" awn="#3FA7D6" />
+      <Shop x={820} w={300} c="#B8E0D2" awn="#F95738" />
+      {/* our office */}
+      <rect x={260} y={640} width={560} height={820} fill="#FFF1D6" stroke={OL} strokeWidth={SW} />
+      <rect x={300} y={680} width={480} height={110} rx={12} fill={OL} />
+      <text x={540} y={760} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={(opt?.sign || 'OFFICE').length > 10 ? 52 : 70} fill="#FFD600">{opt?.sign || 'OFFICE'}</text>
+      <rect x={300} y={830} width={480} height={630} fill="#5b4636" stroke={OL} strokeWidth={SW} />
+      <rect x={340} y={880} width={180} height={200} fill="#fff" stroke={OL} strokeWidth={5} /><text x={430} y={1000} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={80} fill="#D7263D">{opt?.cal || '31'}</text><text x={430} y={925} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={32} fill={OL}>{opt?.calSub || 'MARCH'}</text>
+      <circle cx={430} cy={975} r={70} fill="none" stroke="#D7263D" strokeWidth={8} opacity={interpolate(f, [40, 50], [0, 1], clamp)} />
+      <Files box={opt?.stack === 'boxes'} x={580} y={1420} n={9} /><Files box={opt?.stack === 'boxes'} x={620} y={1250} n={5} seed={3} />
+      <g transform={`translate(0,${-sh * 600})`}><rect x={300} y={830} width={480} height={630} fill="#A7ADB8" stroke={OL} strokeWidth={SW} />
+        {Array.from({length: 15}, (_, i) => <path key={i} d={`M300,${870 + i * 40} L780,${870 + i * 40}`} stroke="#7d8390" strokeWidth={6} />)}</g>
+      <rect x={0} y={1460} width={1080} height={460} fill="#C9B79C" stroke={OL} strokeWidth={SW} />
+      {[0, 1, 2].map(i => <Pigeon key={i} x={(120 + i * 260 + f * (4 + i)) % 1200 - 60} y={420 + i * 70 + Math.sin(f / 6 + i) * 10} t={f + i * 9} />)}
+      <Person look={H} x={250} y={1700} s={1.05} mood="worry" talk armR={-160 + Math.sin(f / 5) * 8} armL={20} />
+    </svg>;
+  }
+  if (kind === 'office') {
+    const ring = f % 40 < 20 ? Math.sin(f * 2) * 8 : 0;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#FBE7C6" />
+      <rect x={0} y={1350} width={1080} height={570} fill="#D9B98C" stroke={OL} strokeWidth={SW} />
+      {[460, 620].map(y => <rect key={y} x={60} y={y} width={420} height={22} fill="#8B5A2B" stroke={OL} strokeWidth={5} />)}
+      {Array.from({length: 7}, (_, i) => <rect key={i} x={80 + i * 55} y={360} width={42} height={100} fill={['#F95738', '#3FA7D6', '#F4D35E', '#59CD90'][i % 4]} stroke={OL} strokeWidth={4} />)}
+      {/* queue */}
+      {[0, 1, 2, 3, 4].map(i => { const p = pop(4 + i * 5, 12);
+        return <g key={i} transform={`translate(0,${(1 - p) * 500})`}><Person x={560 + i * 110} y={1330 - i * 30} s={0.62 + i * -0.03} mood="worry" t0={i * 13}
+          look={i % 2 ? {skin: '#C98B5E', shirt: ['#E07A5F', '#81B29A', '#F2CC8F'][i % 3], vest: ['#E07A5F', '#81B29A', '#F2CC8F'][i % 3], pants: '#3D405B', hair: OL} : {skin: '#D9A07A', saree: ['#C1121F', '#7209B7', '#2A9D8F'][i % 3], hair: OL}} armR={-30} armL={30} /></g>; })}
+      {/* desk */}
+      <rect x={20} y={1420} width={760} height={60} fill="#8B5A2B" stroke={OL} strokeWidth={SW} />
+      <rect x={60} y={1480} width={680} height={330} fill="#A0522D" stroke={OL} strokeWidth={SW} />
+      <Person look={H} x={330} y={1780} s={0.95} mood="worry" talk armR={-150} armL={-30} />
+      <rect x={20} y={1420} width={760} height={60} fill="#8B5A2B" stroke={OL} strokeWidth={SW} />
+      {[60, 560, 640].map((x, i) => <Files key={x} box={opt?.stack === 'boxes'} x={x} y={1400} n={Math.round(interpolate(f, [0, 60], [3, [14, 11, 16][i]], clamp))} seed={i} />)}
+      <g transform={`translate(420,1330) rotate(${ring})`}><rect width={130} height={70} rx={14} fill="#D7263D" stroke={OL} strokeWidth={6} /><rect x={20} y={-30} width={90} height={34} rx={14} fill="#D7263D" stroke={OL} strokeWidth={6} /></g>
+      {ring !== 0 && <g stroke={OL} strokeWidth={6}><path d="M570,1330 l30,-20" /><path d="M575,1360 l36,0" /><path d="M400,1330 l-30,-20" /></g>}
+    </svg>;
+  }
+  if (kind === 'twist') {
+    const b = pop(10, 7);
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Burst a="#FF4D2E" b="#FFB800" f={f} />
+      <g transform={`translate(780,560) scale(${b})`}><circle r={90} fill="#FFF36B" stroke={OL} strokeWidth={SW} /><rect x={-40} y={80} width={80} height={60} rx={10} fill="#999" stroke={OL} strokeWidth={SW} />
+        {Array.from({length: 8}, (_, i) => <path key={i} d="M0,-120 L0,-170" stroke={OL} strokeWidth={8} strokeLinecap="round" transform={`rotate(${i * 45})`} />)}</g>
+      <Person look={H} x={480} y={2150} s={1.7} mood="shock" armL={-160} armR={-20} hold="paper" />
+    </svg>;
+  }
+  if (kind === 'phone') {
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#CFEFFF" />
+      <rect x={0} y={1400} width={1080} height={520} fill="#D9B98C" stroke={OL} strokeWidth={SW} />
+      {[0, 1, 2].map(i => <g key={i}><rect x={720} y={760 + i * 200} width={260} height={150} rx={14} fill={['#59CD90', '#3FA7D6', '#F4D35E'][i]} stroke={OL} strokeWidth={SW} /><rect x={720} y={735 + i * 200} width={110} height={40} rx={10} fill={['#59CD90', '#3FA7D6', '#F4D35E'][i]} stroke={OL} strokeWidth={SW} /></g>)}
+      {[0, 1, 2, 3, 4, 5].map(i => { const t = ((f - i * 10) % 60) / 60; if (f < i * 10) return null;
+        const x = interpolate(t, [0, 1], [560, 820]); const y = interpolate(t, [0, 1], [1050, 800 + (i % 3) * 200]) - Math.sin(t * Math.PI) * 220;
+        return <g key={i} transform={`translate(${x},${y}) scale(${1 - t * 0.4}) rotate(${t * 40})`} opacity={1 - t * 0.6}><rect x={-40} y={-50} width={80} height={100} rx={8} fill="#fff" stroke={OL} strokeWidth={5} /><rect x={-26} y={-12} width={52} height={26} rx={4} fill="#D7263D" /><text y={8} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={20} fill="#fff">PDF</text></g>; })}
+      {[0, 1].map(i => <Person key={i} x={150 + i * 760} y={1500} s={0.55} mood="happy" t0={i * 20} armR={-150} armL={20}
+        look={i ? {skin: '#D9A07A', saree: '#2A9D8F', hair: OL} : {skin: '#C98B5E', shirt: '#E07A5F', vest: '#E07A5F', pants: '#3D405B', hair: OL}} />)}
+      <Person look={H} x={420} y={1880} s={1.15} mood="happy" talk armR={-115} armL={15} hold="phone" />
+    </svg>;
+  }
+  if (kind === 'home') {
+    const walkX = interpolate(f, [0, 150], [240, 560], clamp);
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#FF8C42" bot="#FFD6A5" />
+      <circle cx={540} cy={1000} r={170} fill="#FFE066" opacity={0.9} />
+      <path d="M0,1150 Q270,1050 540,1130 T1080,1100 L1080,1920 L0,1920 Z" fill="#E3A35F" />
+      <rect x={620} y={820} width={420} height={560} fill="#F6E7CB" stroke={OL} strokeWidth={SW} />
+      <path d="M590,830 L830,640 L1070,830 Z" fill="#B5442E" stroke={OL} strokeWidth={SW} />
+      <rect x={780} y={1060} width={120} height={320} fill="#7A4A2A" stroke={OL} strokeWidth={SW} />
+      <rect x={660} y={900} width={100} height={100} fill="#FFE9A8" stroke={OL} strokeWidth={SW} />
+      <rect x={0} y={1380} width={1080} height={540} fill="#C9A27A" stroke={OL} strokeWidth={SW} />
+      <Person x={880} y={1420} s={0.62} mood="happy" look={H.saree ? {skin: '#C98B5E', shirt: '#F2CC8F', vest: '#5C4033', pants: '#3D405B', hair: OL, moustache: true} : {skin: '#D9A07A', saree: '#7209B7', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
+      <Person x={980} y={1420} s={0.62} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
+      <Person look={H} x={walkX} y={1800} s={1.0} mood="happy" walk talk hold="bag" armR={10} armL={Math.sin(f * 0.35) * 20} />
+    </svg>;
+  }
+
+  if (kind === 'beach') {
+    const wave = (k: number) => `M0,${1180 + k * 60} ` + Array.from({length: 12}, (_, i) => `q45,${(i % 2 ? 1 : -1) * 18} 90,0`).join(' ') + ` L1080,1920 L0,1920 Z`;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#4FC3F7" bot="#FFE0B2" />
+      <circle cx={820} cy={380} r={110} fill="#FFD84D" stroke={OL} strokeWidth={SW} />
+      {[0, 1, 2].map(i => <g key={i} transform={`translate(${(f * (1.5 + i * 0.5) + i * 380) % 1300 - 200},${220 + i * 90})`}><ellipse rx={90} ry={34} fill="#fff" /><ellipse cx={50} cy={-20} rx={60} ry={34} fill="#fff" /></g>)}
+      <g transform={`translate(${Math.sin(f / 20) * 10},0)`}><path d={wave(0)} fill="#1E88E5" stroke={OL} strokeWidth={5} /></g>
+      <g transform={`translate(${-Math.sin(f / 16) * 14},0)`}><path d={wave(1)} fill="#42A5F5" stroke={OL} strokeWidth={5} /></g>
+      <path d="M0,1420 Q540,1330 1080,1420 L1080,1920 L0,1920 Z" fill="#F6D7A7" stroke={OL} strokeWidth={SW} />
+      {[[90, 1450, 1], [990, 1430, -1]].map(([x, y, d], i) => <g key={i} transform={`translate(${x},${y}) scale(${d},1)`}>
+        <path d="M0,0 Q40,-300 10,-560" fill="none" stroke="#8B5A2B" strokeWidth={30} strokeLinecap="round" />
+        {[-60, -20, 20, 60, 100].map((a, j) => <path key={j} d="M10,-560 q120,-40 220,60 q-110,-10 -220,-60 Z" fill="#2E9E4F" stroke={OL} strokeWidth={5} transform={`rotate(${a + Math.sin(f / 15 + j) * 4},10,-560)`} />)}
+      </g>)}
+      <g transform="translate(760,1560)"><path d="M0,0 L160,-180 L320,0 Z" fill="#E53935" stroke={OL} strokeWidth={SW} /><path d="M160,-180 L160,40" stroke={OL} strokeWidth={10} /></g>
+      <Person x={330} y={1820} s={0.95} mood="happy" talk look={H} armR={-150 + Math.sin(f / 4) * 20} armL={20} />
+      <Person x={560} y={1800} s={0.6} mood="happy" look={{skin: '#D9A07A', saree: '#7209B7', hair: OL}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
+      <Person x={660} y={1800} s={0.6} mood="happy" look={{skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL, kid: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
+    </svg>;
+  }
+
+  if (kind === 'hills') {
+    const busX = interpolate(f, [0, 150], [-260, 1180], clamp);
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#81D4FA" bot="#E1F5FE" />
+      <circle cx={180} cy={330} r={80} fill="#FFE082" stroke={OL} strokeWidth={SW} />
+      {[0, 1].map(i => <g key={i} transform={`translate(${(f * (1 + i) + i * 500) % 1300 - 200},${260 + i * 120})`}><ellipse rx={100} ry={36} fill="#fff" /><ellipse cx={60} cy={-22} rx={64} ry={34} fill="#fff" /></g>)}
+      <path d="M-50,1150 L260,560 L460,900 L640,480 L920,960 L1130,700 L1130,1300 L-50,1300 Z" fill="#78909C" stroke={OL} strokeWidth={SW} strokeLinejoin="round" />
+      <path d="M260,560 L320,675 L280,660 L230,700 L210,655 Z M640,480 L710,610 L660,590 L610,630 L590,580 Z" fill="#fff" stroke={OL} strokeWidth={5} />
+      <path d="M-50,1300 Q300,1100 600,1250 T1130,1200 L1130,1500 L-50,1500 Z" fill="#43A047" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(820,1000)"><rect x={-60} y={0} width={120} height={140} fill="#FFF3E0" stroke={OL} strokeWidth={6} /><path d="M-75,0 L0,-120 L75,0 Z" fill="#FF7043" stroke={OL} strokeWidth={6} /><path d="M0,-120 L0,-170 L40,-155 L0,-140" fill="#FF9800" stroke={OL} strokeWidth={5} /><rect x={-18} y={70} width={36} height={70} fill="#8D6E63" /></g>
+      <path d="M-50,1520 Q540,1440 1130,1520 L1130,1600 Q540,1520 -50,1600 Z" fill="#616161" stroke={OL} strokeWidth={5} />
+      <g transform={`translate(${busX},${1470 + Math.sin(f / 3) * 3})`}><rect width={260} height={110} rx={18} fill="#FDD835" stroke={OL} strokeWidth={SW} />{[0, 1, 2, 3].map(i => <rect key={i} x={20 + i * 58} y={18} width={44} height={40} rx={6} fill="#B3E5FC" stroke={OL} strokeWidth={4} />)}<circle cx={60} cy={112} r={24} fill={OL} /><circle cx={200} cy={112} r={24} fill={OL} /></g>
+      <rect x={0} y={1600} width={1080} height={320} fill="#A1887F" stroke={OL} strokeWidth={SW} />
+      <Person x={330} y={1850} s={0.95} mood="happy" talk look={H} armR={-150 + Math.sin(f / 4) * 20} armL={20} />
+      {[0, 1, 2].map(i => <Person key={i} x={560 + i * 120} y={1830} s={i === 2 ? 0.5 : 0.58} mood="happy" t0={i * 9} armR={-150 + Math.sin(f / 4 + i) * 25}
+        look={[{skin: '#D9A07A', saree: '#E65100', hair: OL}, {skin: '#C98B5E', shirt: '#FFF', vest: '#FFF', pants: '#FFF', hair: '#ddd', moustache: true}, {skin: '#D9A07A', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, kid: true}][i]} />)}
+    </svg>;
+  }
+
+  if (kind === 'room') {
+    const lamp = 0.6 + Math.sin(f / 10) * 0.1;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#F3E5D8" />
+      <rect x={0} y={0} width={1080} height={1350} fill="#B2DFDB" />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 120} y={0} width={60} height={1350} fill="#A5D6D0" />)}
+      <rect x={0} y={1350} width={1080} height={570} fill="#D7B899" stroke={OL} strokeWidth={SW} />
+      {Array.from({length: 6}, (_, i) => <path key={i} d={`M${i * 200},1350 L${i * 200 - 160},1920`} stroke="#C4A27F" strokeWidth={6} />)}
+      <g transform="translate(330,520)"><rect width={420} height={300} fill="#FFF8E1" stroke={OL} strokeWidth={SW} /><path d="M20,280 L150,120 L240,220 L300,160 L400,280 Z" fill="#81C784" stroke={OL} strokeWidth={5} /><circle cx={320} cy={80} r={36} fill="#FFB74D" stroke={OL} strokeWidth={5} /></g>
+      <g transform="translate(900,700)"><rect x={-8} y={0} width={16} height={560} fill={OL} /><path d="M-90,0 L90,0 L60,-120 L-60,-120 Z" fill="#FFE082" stroke={OL} strokeWidth={6} /><ellipse cx={0} cy={60} rx={160} ry={90} fill="#FFF59D" opacity={lamp * 0.5} /></g>
+      <g transform="translate(140,1000)"><rect x={0} y={120} width={640} height={200} rx={40} fill="#5C6BC0" stroke={OL} strokeWidth={SW} /><rect x={-30} y={40} width={110} height={290} rx={40} fill="#3F51B5" stroke={OL} strokeWidth={SW} /><rect x={560} y={40} width={110} height={290} rx={40} fill="#3F51B5" stroke={OL} strokeWidth={SW} />
+        <rect x={60} y={20} width={520} height={140} rx={40} fill="#7986CB" stroke={OL} strokeWidth={SW} />{[0, 1].map(i => <rect key={i} x={110 + i * 280} y={60} width={140} height={110} rx={24} fill={i ? '#FFB74D' : '#E57373'} stroke={OL} strokeWidth={5} transform={`rotate(${i ? 6 : -6},${180 + i * 280},115)`} />)}</g>
+      <g transform="translate(60,1240)"><path d="M0,0 L40,-170 L80,0 Z" fill="#8D6E63" stroke={OL} strokeWidth={5} />{[-40, 0, 40].map((a, i) => <path key={i} d="M40,-170 q-60,-80 -10,-180 q50,90 10,180 Z" fill="#43A047" stroke={OL} strokeWidth={4} transform={`rotate(${a + Math.sin(f / 18 + i) * 3},40,-170)`} />)}</g>
+      <ellipse cx={540} cy={1560} rx={360} ry={70} fill="#E57373" stroke={OL} strokeWidth={5} opacity={0.85} />
+      <Person x={360} y={1860} s={0.95} mood="happy" talk look={H} armR={-140 + Math.sin(f / 4) * 15} armL={20} />
+      <Person x={720} y={1830} s={0.62} mood="happy" t0={7} look={{skin: '#D9A07A', saree: '#00897B', hair: OL}} armR={-150 + Math.sin(f / 4 + 1) * 25} />
+      <Person x={830} y={1830} s={0.62} mood="happy" t0={14} look={{skin: '#C98B5E', shirt: '#90A4AE', vest: '#37474F', pants: '#3D405B', hair: OL, moustache: true}} armR={-150 + Math.sin(f / 4 + 2) * 25} />
+    </svg>;
+  }
+
+  if (kind === 'factory') {
+    const truckX = interpolate(f, [20, 150], [560, 1300], clamp);
+    const belt = (f * 6) % 120;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#90CAF9" bot="#FFF3E0" />
+      {[0, 1].map(i => <g key={i} transform={`translate(${150 + i * 120},${520 - ((f * 2 + i * 40) % 160)})`} opacity={0.6}><circle r={40 + ((f + i * 30) % 60) * 0.4} fill="#ECEFF1" /></g>)}
+      <rect x={120} y={560} width={70} height={340} fill="#B0BEC5" stroke={OL} strokeWidth={SW} /><rect x={240} y={620} width={70} height={280} fill="#B0BEC5" stroke={OL} strokeWidth={SW} />
+      <path d="M40,1300 L40,880 L260,760 L260,880 L480,760 L480,880 L700,760 L700,880 L920,760 L920,1300 Z" fill="#FFCC80" stroke={OL} strokeWidth={SW} strokeLinejoin="round" />
+      {[0, 1, 2, 3].map(i => <rect key={i} x={90 + i * 210} y={960} width={120} height={90} fill="#B3E5FC" stroke={OL} strokeWidth={5} />)}
+      <rect x={300} y={1100} width={240} height={200} fill="#6D4C41" stroke={OL} strokeWidth={SW} />
+      <rect x={0} y={1300} width={1080} height={620} fill="#BDBDBD" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(0,1380)"><rect x={-20} y={0} width={620} height={40} fill="#424242" stroke={OL} strokeWidth={5} />
+        {Array.from({length: 7}, (_, i) => <g key={i} transform={`translate(${i * 120 + belt - 120},-70)`}><rect width={80} height={70} fill="#C68B59" stroke={OL} strokeWidth={5} /><path d="M40,0 v70" stroke="#8B5A2B" strokeWidth={6} /></g>)}</g>
+      <g transform={`translate(${truckX},1300)`}><rect x={0} y={0} width={300} height={170} fill="#1E88E5" stroke={OL} strokeWidth={SW} /><rect x={300} y={50} width={110} height={120} rx={10} fill="#FDD835" stroke={OL} strokeWidth={SW} /><rect x={330} y={70} width={60} height={45} fill="#B3E5FC" stroke={OL} strokeWidth={4} />
+        <text x={150} y={100} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#fff">DISPATCH</text><circle cx={70} cy={175} r={30} fill={OL} /><circle cx={340} cy={175} r={30} fill={OL} /></g>
+      <Person x={330} y={1860} s={0.95} mood="happy" talk look={H} armR={-120} armL={20} hold="phone" />
+      <Person x={700} y={1840} s={0.6} mood="happy" t0={9} look={{skin: '#C98B5E', shirt: '#FF7043', vest: '#FF7043', pants: '#37474F', hair: OL}} armR={-150 + Math.sin(f / 4) * 25} />
+    </svg>;
+  }
+
+  if (kind === 'night') {
+    const glow = 0.55 + Math.sin(f / 6) * 0.08; const buzz = f % 45 < 6 ? Math.sin(f * 3) * 6 : 0;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#1A237E" />
+      <rect x={640} y={300} width={300} height={360} fill="#0D1440" stroke={OL} strokeWidth={SW} /><circle cx={800} cy={420} r={60} fill="#FFF59D" /><circle cx={825} cy={405} r={55} fill="#0D1440" />
+      {[0, 1, 2, 3, 4].map(i => <circle key={i} cx={680 + i * 55} cy={560 - (i % 2) * 60} r={4} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f / 8 + i)} />)}
+      <g transform="translate(250,570)"><circle r={110} fill="#fff" stroke={OL} strokeWidth={SW} /><text y={20} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={58} fill={OL}>{opt?.time || '11:47'}</text><text y={70} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={28} fill="#D7263D">{(opt?.time || '').startsWith('12:') ? 'AM' : 'PM'}</text></g>
+      <rect x={60} y={1150} width={960} height={420} rx={30} fill="#5D4037" stroke={OL} strokeWidth={SW} />
+      <rect x={90} y={1080} width={900} height={200} rx={40} fill="#E8EAF6" stroke={OL} strokeWidth={SW} />
+      <rect x={110} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} /><rect x={700} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(810,1010)"><ellipse rx={95} ry={110} fill="#D9A07A" stroke={OL} strokeWidth={SW} /><path d="M-95,-10 Q-110,-120 0,-120 Q110,-120 95,-10 Q60,-70 0,-70 Q-60,-70 -95,-10" fill={OL} /><path d="M-45,0 q15,10 30,0 M15,0 q15,10 30,0" stroke={OL} strokeWidth={6} fill="none" /><text x={110} y={-90} fontFamily="Poppins" fontWeight={900} fontSize={50} fill="#C5CAE9">z z</text></g>
+      <path d="M90,1180 Q540,1120 990,1180 L990,1300 L90,1300 Z" fill="#7986CB" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(330,980)"><ellipse cx={0} cy={0} rx={160} ry={120} fill="#FFF59D" opacity={glow} /></g>
+      <Person x={300} y={1720} s={0.9} mood="worry" look={H} armR={-150 + buzz} armL={-140} hold="phone" />
+      <g transform={`translate(${420 + buzz},760)`}><rect width={250} height={90} rx={20} fill="#25D366" stroke={OL} strokeWidth={5} /><text x={125} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">+{Math.min(99, 12 + Math.floor(f / 6))} msg</text></g>
+    </svg>;
+  }
+  if (kind === 'dinner') {
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#FFE0B2" /><rect x={0} y={1250} width={1080} height={670} fill="#BCAAA4" stroke={OL} strokeWidth={SW} />
+      <rect x={380} y={360} width={320} height={240} fill="#FFF8E1" stroke={OL} strokeWidth={SW} /><path d="M400,580 L520,460 L600,540 L680,480 L680,580 Z" fill="#AED581" />
+      <circle cx={540} cy={240} r={40} fill="#FFF59D" stroke={OL} strokeWidth={5} /><path d="M540,200 L540,120" stroke={OL} strokeWidth={6} />
+      <Person x={250} y={1560} s={0.75} mood="worry" t0={4} look={{skin: '#D9A07A', saree: '#C1121F', hair: OL}} armR={20} armL={-20} />
+      <Person x={820} y={1560} s={0.75} mood="worry" t0={11} look={{skin: '#D9A07A', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, kid: true}} armR={10} />
+      <Person x={540} y={1640} s={0.85} mood="worry" talk look={H} armR={-120} armL={20} hold="phone" />
+      <rect x={60} y={1300} width={960} height={60} rx={14} fill="#8D6E63" stroke={OL} strokeWidth={SW} /><rect x={110} y={1360} width={40} height={300} fill="#6D4C41" /><rect x={930} y={1360} width={40} height={300} fill="#6D4C41" />
+      {[200, 420, 660, 860].map((x, i) => <g key={i}><ellipse cx={x} cy={1290} rx={80} ry={22} fill="#fff" stroke={OL} strokeWidth={5} /><ellipse cx={x} cy={1282} rx={50} ry={12} fill={['#FFB74D', '#FFF176', '#A1887F', '#FFB74D'][i]} />
+        <path d={`M${x - 20},${1250 - (f % 40)} q10,-20 0,-40`} stroke="#fff" strokeWidth={5} fill="none" opacity={i === 2 ? 0 : 0.7} /></g>)}
+      <g transform="translate(540,1180)"><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#1E88E5">❄ खाना ठंडा</text></g>
+    </svg>;
+  }
+  if (kind === 'chatfull') {
+    const chat = opt?.chat || [];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#ECE5DD" />
+      {Array.from({length: 40}, (_, i) => <circle key={i} cx={(i * 137) % 1080} cy={(i * 263) % 1920} r={8} fill="#D9D2C9" />)}
+      <rect x={0} y={0} width={1080} height={510} fill="#075E54" /><circle cx={140} cy={440} r={50} fill="#B2DFDB" stroke="#fff" strokeWidth={4} />
+      <text x={220} y={445} fontFamily="Poppins" fontWeight={800} fontSize={50} fill="#fff">{opt?.sign || 'Customer'}</text><text x={220} y={488} fontFamily="Poppins" fontSize={32} fill="#C8E6C9">{f % 60 < 30 ? 'typing…' : 'online'}</text>
+      {chat.map((m, i) => { const d = 8 + i * 22; const p = spring({frame: f - d, fps, config: {damping: 12}}); const me = m.from === 'b'; const y = 560 + i * 225;
+        return <g key={i} transform={`translate(${me ? 80 : 1000},${y}) scale(${p})`}>
+          <rect x={me ? 0 : -820} y={0} width={820} height={180} rx={36} fill={me ? '#fff' : '#DCF8C6'} stroke={OL} strokeWidth={5} />
+          <foreignObject x={me ? 30 : -790} y={20} width={760} height={150}><div style={{fontFamily: 'Poppins', fontWeight: 700, fontSize: 46, color: '#111', lineHeight: 1.2}}>{m.t}</div></foreignObject>
+          {!me && <text x={-70} y={160} fontFamily="Poppins" fontSize={34} fill="#34B7F1">✓✓</text>}</g>; })}
+      <rect x={0} y={1720} width={1080} height={200} fill="#F0F0F0" /><rect x={40} y={1760} width={860} height={110} rx={55} fill="#fff" stroke="#ccc" strokeWidth={4} /><circle cx={980} cy={1815} r={60} fill="#25D366" />
+    </svg>;
+  }
+  if (kind === 'clock') {
+    const sp = f * 18;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#263238" />
+      {Array.from({length: 12}, (_, i) => <rect key={i} x={0} y={i * 160} width={1080} height={80} fill="#2E3B42" />)}
+      <g transform="translate(540,800)"><circle r={330} fill="#fff" stroke={OL} strokeWidth={14} />
+        {Array.from({length: 12}, (_, i) => <rect key={i} x={-6} y={-300} width={12} height={40} fill={OL} transform={`rotate(${i * 30})`} />)}
+        <rect x={-10} y={-200} width={20} height={200} rx={10} fill={OL} transform={`rotate(${sp / 12})`} /><rect x={-6} y={-280} width={12} height={280} rx={6} fill="#D7263D" transform={`rotate(${sp})`} /><circle r={22} fill={OL} /></g>
+      {[0, 1, 2].map(i => { const t = ((f + i * 20) % 60) / 60; return <g key={i} transform={`translate(${200 + i * 340},${1300 + t * 300}) rotate(${t * 60})`} opacity={1 - t}><rect x={-80} y={-90} width={160} height={180} fill="#fff" stroke={OL} strokeWidth={6} /><rect x={-80} y={-90} width={160} height={50} fill="#D7263D" /><text y={50} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill={OL}>{18 + i}</text></g>; })}
+      <text x={540} y={1250} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={80} fill="#FFD600">{opt?.sign || 'समय निकल रहा है'}</text>
+    </svg>;
+  }
+  if (kind === 'chart') {
+    const bars = opt?.bars || [{l: 'पहले', v: 30, tone: 'loss'}, {l: 'अब', v: 90, tone: 'gain'}];
+    const max = Math.max(...bars.map(b => b.v)); const W = 760 / bars.length;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#FAFAFA" />
+      {Array.from({length: 9}, (_, i) => <path key={i} d={`M140,${600 + i * 110} L980,${600 + i * 110}`} stroke="#E0E0E0" strokeWidth={4} />)}
+      <path d="M140,560 L140,1500 L980,1500" stroke={OL} strokeWidth={10} fill="none" />
+      {bars.map((b, i) => { const p = interpolate(spring({frame: f - 10 - i * 12, fps, config: {damping: 14}}), [0, 1], [0, 1]); const h = (b.v / max) * 820 * p; const x = 180 + i * W;
+        const c = b.tone === 'gain' ? '#0FA958' : b.tone === 'loss' ? '#B00020' : '#3FA7D6';
+        return <g key={i}><rect x={x} y={1500 - h} width={W - 60} height={h} fill={c} stroke={OL} strokeWidth={6} />
+          <text x={x + (W - 60) / 2} y={1480 - h - 20} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={64} fill={c}>{Math.round(b.v * p)}</text>
+          <text x={x + (W - 60) / 2} y={1580} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={48} fill={OL}>{b.l}</text></g>; })}
+      <Person x={900} y={1880} s={0.55} mood={bars[bars.length - 1].tone === 'gain' ? 'happy' : 'worry'} look={H} armR={-150} />
+    </svg>;
+  }
+  if (kind === 'money') {
+    const out = opt?.dir !== 'in';
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={out ? '#FFEBEE' : '#E8F5E9'} />
+      <g transform="translate(540,1300)"><rect x={-220} y={-140} width={440} height={280} rx={40} fill="#6D4C41" stroke={OL} strokeWidth={SW} /><rect x={60} y={-50} width={180} height={100} rx={30} fill="#8D6E63" stroke={OL} strokeWidth={SW} /><circle cx={130} cy={0} r={18} fill="#FFD600" /></g>
+      {Array.from({length: 10}, (_, i) => { const t = ((f * 1.2 + i * 14) % 90) / 90; const sx = 540 + (i - 5) * 30, sy = 1250; const ex = 540 + (i - 5) * 150 + Math.sin(i) * 80, ey = 200 + (i % 3) * 120;
+        const [x, y] = out ? [sx + (ex - sx) * t, sy + (ey - sy) * t] : [ex + (sx - ex) * t, ey + (sy - ey) * t];
+        return <g key={i} transform={`translate(${x},${y}) rotate(${t * 360 * (i % 2 ? 1 : -1)})`} opacity={out ? 1 - t * 0.6 : 0.4 + t * 0.6}><rect x={-90} y={-45} width={180} height={90} rx={8} fill="#A5D6A7" stroke={OL} strokeWidth={5} /><text y={18} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={48} fill="#1B5E20">₹</text></g>; })}
+      <Person x={540} y={1880} s={0.7} mood={out ? 'shock' : 'happy'} look={H} armL={-150} armR={-150} />
+    </svg>;
+  }
+  if (kind === 'split') {
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />
+      <text x={270} y={560} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill="#B00020">{opt?.left || 'पहले'}</text>
+      <text x={810} y={560} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={70} fill="#0FA958">{opt?.right || 'अब'}</text>
+      <Files x={110} y={1500} n={12} /><Files x={300} y={1500} n={8} seed={2} />
+      <Person x={270} y={1800} s={0.8} mood="worry" look={H} armR={-150 + Math.sin(f / 3) * 15} armL={-30} hold="paper" />
+      <Person x={810} y={1800} s={0.8} mood="happy" talk look={H} armR={-120} armL={20} hold="phone" />
+      <rect x={530} y={0} width={20} height={1920} fill={OL} transform={`translate(${Math.sin(f / 20) * 4},0)`} />
+      <g transform={`translate(540,${960 + Math.sin(f / 10) * 10})`}><circle r={70} fill="#FFD600" stroke={OL} strokeWidth={SW} /><text y={22} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={60} fill={OL}>VS</text></g>
+    </svg>;
+  }
+  return null;
+};

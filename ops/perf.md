@@ -121,3 +121,5 @@ Reel95/97 rows: see post_stats 37 / 45. Lesson: Ayush format = longest watch and
 | Hire11 mummy (desk) | 133 (FB 190) | 53.3% | 6.2 s | 2 | 0 | 0 |
 | Ayush | 171 | 52.1% | 9.7 s | 6 | 2 | 1 |
 Lesson: best hook = a joke about something the VIEWER himself does (gym retire). But people still leave right after the hook (~6-7 s) when it turns into a business pitch. From Reel100: keep the viewer's own story going one more scene (with an open question), bring the business in only after ~10 s.
+
+## 24 Dec 12:10 — 112 reels, 30 days: format decides reach. toon median 1,146; every other template 134-198. See RUNBOOK "DEFAULT TEMPLATE IS toon AGAIN".

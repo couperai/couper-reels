@@ -272,3 +272,12 @@ Problem: viewers leave in the first 3 sec. Fix:
 - From 13:30: ONE request per reel, no re-takes for small things. After the evening reel, use left-over requests to voice the next morning's 07:30, 10:00 and 12:30 reels (run voice step early; build.py reuses v_<Name>/full.wav when the say text is unchanged).
 - Missed slots stay missed; never post two reels together to catch up.
 - UPDATE 24 Dec 11:50: GEMINI_PAID works again (Ankit fixed billing). Outage over; normal schedule. 15:30 slot is OPEN (Reel101, topic 103). Still one voice request per reel.
+
+## ⭐ 24 Dec 12:10 — DEFAULT TEMPLATE IS "toon" AGAIN (overrides 22 Dec kinetic + 23 Dec desk for ALL reels: topic, hiring, partner)
+Ankit: "engagement nahi aa raha, solution dhundho and implement karo changes". 30-day data, 112 IG reels (median views): toon 1,146 (11 reels) | bold 176 | explain 136 | kinetic 134 | desk 145.
+Skip < 42% -> median ~1,170 views; skip > 50% -> ~140. Watch 13 s+ -> 1,263; < 8 s -> ~140. Gap 1.5 h did not hurt toon (1,146-1,238). Not 100% proven (toon days 19-21 Dec could also be an account-level high) -> 24-26 Dec is the test.
+RULES: 1) template toon, story character only, NO avatar (one character type per reel). 2) Named person + city + concrete number and the loss on frame 0 ("Admission sirf 38"), under 12 spoken words. 3) TWIST = surprising TRUTH about the customer, scene 3, by ~10 s. No unrelated joke hooks (AI shaadi/kundli/chai got 55-61% skip). 4) One FREE useful tip scene + "SAVE kar lo" list of 3 in the caption (best reel ever had 72 saves/59 shares because it was useful). 5) CTA: easy question sticker + KEYWORD + share to a named kind of person + follow + FREE AI Audit. 6) 32-40 s. 7) Caption has the "udaharan" line for made-up numbers. 8) Vary art kinds + theme every reel (street, office, night, dinner, chatfull, clock, chart, money, split, room, factory, home, beach, hills, phone, twist); add one new art per day.
+Reference specs: r101.json, partner/p6.json, hire/h12.json. cover_t 1.6 (cover = hook frame).
+DECISION 27 Dec 10:15: median of toon reels 24-26 Dec. >= 500 keep; < 250 = format was not the cause -> next test fewer posts/day (ask Ankit) and tell him honestly.
+Desk/Ayush format stays for long videos and client explainers.
+24 Dec filled already: 14:00 Partner06, 15:30 Reel101, 18:00 Hire12. Runs 13:32/13:35/14:50/17:20 must NOT build those again: chain, log stats, prepare the next spec.

@@ -271,3 +271,4 @@ Problem: viewers leave in the first 3 sec. Fix:
 - Do NOT switch to another voice, and do not post a reel without voice. If a voice request fails: chain the next run, set state.pending_build, tell Ankit once (not again in every run), stop. Never loop retries: each try burns the daily 10.
 - From 13:30: ONE request per reel, no re-takes for small things. After the evening reel, use left-over requests to voice the next morning's 07:30, 10:00 and 12:30 reels (run voice step early; build.py reuses v_<Name>/full.wav when the say text is unchanged).
 - Missed slots stay missed; never post two reels together to catch up.
+- UPDATE 24 Dec 11:50: GEMINI_PAID works again (Ankit fixed billing). Outage over; normal schedule. 15:30 slot is OPEN (Reel101, topic 103). Still one voice request per reel.

@@ -1,6 +1,6 @@
 {
- "next_topic": 102,
- "next_reel": 100,
+ "next_topic": 103,
+ "next_reel": 101,
  "schedule": {
   "start": "2026-12-16",
   "post_times_ist": [
@@ -270,7 +270,8 @@
   "Hire11 Gwalior mummy hook, desk template, 23 Dec 18:00 (IG+FB)",
   "Reel99 gym 1 Jan/5 Jan retire hook, topic 101, desk, av_orange_full celebrate, 23 Dec 22:00",
   "24 Dec 07:30 slot missed: voice outage (free quota + paid billing 403 + Sarvam 402)",
-  "24 Dec 10:00 hiring slot missed (voice outage). specs/hire/h12.json (Gorakhpur, city idx 10) is written and ready: 17:20 run builds it."
+  "24 Dec 10:00 hiring slot missed (voice outage). specs/hire/h12.json (Gorakhpur, city idx 10) is written and ready: 17:20 run builds it.",
+  "Reel100 dentist (topic 102) 24 Dec 12:30, desk. Voice back 11:50 (paid billing fixed). The 13:32 VOICE BACK CHECK has nothing left to do."
  ],
  "presenter_rotation": [
   "av_orange_full",
@@ -278,12 +279,5 @@
   "av_orange_half",
   "av_black_full"
  ],
- "presenter_next": 0,
- "pending_build": {
-  "spec": "specs/r100.json",
-  "name": "Reel100_Ankit",
-  "topic": 102,
-  "why": "no voice quota 24 Dec 06:55",
-  "use_for": "first slot after 13:30 IST (15:30)"
- }
+ "presenter_next": 0
 }

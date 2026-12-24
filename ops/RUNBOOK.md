@@ -328,3 +328,9 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - Stills sent 24 Dec ~23:00. Render ONLY after "ab edit karo". Thumbnail with real photo still pending (Wikimedia 429; candidate CC BY 2.0 "Carpentry workshop full of machines and wood" by Shixart1985; retry once later, one request).
 - Credits for description: SheenWoodLeatherSofa + GlamVelvetSofa (Khronos glTF Sample Assets, CC BY 4.0; read LICENSE.md for author names), MakeHuman CC0.
 - 25 Dec 11:30 run: no old long video; if no "ab edit karo" yet, only do thumbnail + animation prep.
+
+## 25 Dec 01:35 – S1 DONE
+- "Sofa Kahan Hai?" 3:27 rendered after "ab edit karo" (24 Dec 22:46). Poster ws:1 long post scheduled 25 Dec 18:30 IST. Check at 19:00: published? title/description/tags/thumbnail present? chapters?
+- 25 Dec 11:30 long run: S1 is finished, DO NOT remake. Use it for long 2 (clinic/doctor night-call struggle story): SCRIPT FIRST, show him, wait.
+- Pipeline (story3d): vo/script.txt -> vo/gen.py (3 parts, Puck) -> tr.py -> vo/cap.py -> shots_v.js/v_part.js -> python3 mkv.py -> node rv.mjs t <shot> (still) -> ./runall.sh in background (~1h45 for 3:27) -> snd_v.py -> concat l.txt. Movers outside the people bbox need `ext:` points or full:1, or they leave a ghost.
+- Thumbnail: 3D frame used because Wikimedia kept returning 429; swap if Ankit sends a real photo.

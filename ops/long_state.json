@@ -49,6 +49,13 @@
    "publish": "2026-12-23 18:00 IST",
    "length_s": 159,
    "thumb": "long/L8_udhaar.jpg"
+  },
+  {
+   "n": "S1",
+   "topic": "Sofa Kahan Hai (furniture factory owner story, 3D)",
+   "publish": "2026-12-25 18:30 IST",
+   "length_s": 207,
+   "thumb": "thumbs/S1_sofa_kahan_hai.jpg"
   }
  ],
  "missed": [
@@ -63,8 +70,8 @@
   }
  },
  "swaps": {
-  "C0Ylnh68Lc4": "v5 2026-12-22",
-  "1n18B48oAFs": "v5 2026-12-22",
+  "C0Ylnh68Lc4": "v6 2026-12-24",
+  "1n18B48oAFs": "v6 2026-12-24",
   "tgbslRjnLrs": "title v5 2026-12-22"
  }
 }

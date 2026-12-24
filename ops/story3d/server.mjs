@@ -1,0 +1,2 @@
+import http from 'http';import fs from 'fs';import path from 'path';const T={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
+export const serve=port=>http.createServer((q,r)=>{const f='.'+decodeURIComponent(q.url.split('?')[0]);fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(port,'127.0.0.1');

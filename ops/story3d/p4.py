@@ -1,0 +1,16 @@
+q=open('shots.py').read()
+i=q.index("r.arm('L',.3,.98,.24)");j=q.index("r.face(",i);q=q[:i]+"r.arm('L',.27,1.0,.2).hand('L',[-.1,.35,.9],[-.6,.8,0]).grip('L',.42,.3);ph.rotation.set(-1.0,.1,.5);r.hold(ph,'L',[-.012,.03,.03]);"+q[j:]
+q=q.replace("r.arm('L',.3,1.55,.6,V(.8,-.8,-.1))","r.arm('L',.26,1.42,.56,V(.8,-.9,-.1))").replace("1.74,z0+.5","1.6,z0+.5")
+i=q.index("b.arm('L',.1,1.02,.3)");j=q.index("b.face(",i);q=q[:i]+q[j:]
+q=q.replace("o:{foc:3.2,ap:.3,ex:1.15","o:{foc:2.9,ap:.17,ex:1.2")
+q=q.replace("o:{foc:2.9,ap:.28,ex:1.2,","o:{foc:2.9,ap:.2,ex:1.35,")
+open('shots.py','w').write(q)
+c=open('cast.js').read()
+c=c.replace("mous:{w:50,drop:18,g:.6,len:.007}","mous:{w:66,drop:30,g:.9,len:.0075,n:2300,top:9,col:0x1a1411,col2:0x5a504a}").replace("mous:{w:50,drop:14,","mous:{w:60,drop:26,top:8,n:1900,")
+open('cast.js','w').write(c)
+p=open('people.js').read()
+p=p.replace("y>224+q*q*18&&y<250+q*q*o.drop","y>224+(o.top||0)+q*q*22&&y<249+q*q*o.drop&&(q>.045)")
+open('people.js','w').write(p)
+k=open('skin.py').read()
+k=k.replace("range(2600)","range(900)").replace("u*52;y=rng.uniform(228,249-4*u)+u*u*26","u*62;y=rng.uniform(234,250-3*u)+u*u*30").replace("uniform(110,220)),2","uniform(60,140)),2")
+open('skin.py','w').write(k)

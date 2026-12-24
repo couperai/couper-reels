@@ -313,3 +313,18 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - ~85% = one named (fictional) owner's human story; no Couper pitch, features, phone numbers or CTA in it. Solution only in the last ~30-40 s, told as what the owner changed. Branding = small Couper Ai logo in a corner for the whole video + natural set props. End line "kahani kalpanik hai". No invented results/clients.
 - Topics OK'd ("ye theek hai"): 1 furniture factory, 2 clinic night call. Script 1 in series/long/scripts/S1_ramesh_furniture.txt. Next step: his OK on the script -> 6 stills -> "ab edit karo".
 - His "ye theek hai" also taken as yes to: cartoon (toon) reels keep running automatically in the daily slots (topic/hiring/partner) until 3D reels are approved. Told him so 24 Dec 21:45; if he objects, stop. Fri 25 Dec 11:30 long run: do NOT build an old-style long video; work on this one instead.
+
+## 24 Dec 22:05 — COUNT + SCRIPT 1 APPROVED (Ankit: "script ok. 2 long video per week and with great real looking thumbnail that drives ctr and 5 reels per day.")
+- 5 reels/day TOTAL (was 8): 07:30 topic, 10:00 hiring (till 31 Dec), 14:00 partner, 18:00 topic, 20:30 topic. No 12:30/15:30/22:00 any more. Told him this split.
+- 2 long videos/week (was Mon/Wed/Fri/Sat). Publish 18:00 IST after his approval.
+- S1 script approved. Next: 6 stills + thumbnail draft.
+- 3D people: MakeHuman CC0 (github makehumancommunity/makehuman) via Blender bpy (cp313 wheel). Real photos: upload.wikimedia.org is reachable from the shell; pexels/polyhaven are not.
+- The stored prompts of "Hiring reel run 10:00" and the Fri 25 Dec 11:30 long run could not be changed (need approval on his PC) and still show the old text: when they fire, THIS section wins (hiring once a day at 10:00 -> chain to next day 09:20; Friday -> continue S1, no old-style video).
+
+## 24 Dec 23:00 – STORY3D engine (long S1 "Sofa Kahan Hai?")
+- Folder /home/claude/story3d (backup couper-reels/ops/story3d). three.js only, NO Blender (user 22:21), no AI video. People = makehuman-threejs (CC0) in people.js, cast.js; sets in sets.js; look in film.js (PCSS, GTAO, bloom, DOF, shafts); shots: edit shots.py -> python3 shots.py -> node shoot.mjs s1 <shot>.
+- Reference reel DhTTVs1ESYv (promptroad, 11 techniques one by one). User wants render time LOW.
+- Measured 24 Dec: full frame 6-7 s; with o.rect (scissor around moving people) + no shadow update 2.0-2.5 s. Plan: static plate per shot, people at 12 fps, camera push done 2D in post => approx 3 h for 4.5 min.
+- Stills sent 24 Dec ~23:00. Render ONLY after "ab edit karo". Thumbnail with real photo still pending (Wikimedia 429; candidate CC BY 2.0 "Carpentry workshop full of machines and wood" by Shixart1985; retry once later, one request).
+- Credits for description: SheenWoodLeatherSofa + GlamVelvetSofa (Khronos glTF Sample Assets, CC BY 4.0; read LICENSE.md for author names), MakeHuman CC0.
+- 25 Dec 11:30 run: no old long video; if no "ab edit karo" yet, only do thumbnail + animation prep.

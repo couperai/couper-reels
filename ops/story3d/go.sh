@@ -1,0 +1,1 @@
+cd /home/claude/story3d; rm -f out_s1_*; node shoot.mjs s1 factory subah rang 2>&1 | grep -v "^ *at" | tail -${N:-8}; node shoot.mjs s1 kursi raat board 2>&1 | grep -v "^ *at" | tail -${N:-8}; montage out_s1_{factory,subah,rang,kursi,raat,board}.jpg -tile 2x -geometry 960x540+4+4 /tmp/p.jpg

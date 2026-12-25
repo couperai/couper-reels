@@ -124,6 +124,8 @@ def main(spec, outd):
                 if best is not None and bs > 0.35:
                     e, nxt = float(words[best]['end']), float(words[best + 1]['start'])
                     cand = [m for m, d in sil if e - 0.15 <= m <= nxt + 0.15]
+                    if not cand:  # STT times can be off: snap to the nearest real pause, never cut mid-word
+                        cand = sorted([m for m, d in sil if abs(m - (e + nxt) / 2) < 0.7], key=lambda m: abs(m - (e + nxt) / 2))
                     cut = cand[0] if cand else (e + nxt) / 2
                     pos = best + 1
             if cut is None:

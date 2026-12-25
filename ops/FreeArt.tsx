@@ -121,7 +121,7 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
         {Array.from({length: 15}, (_, i) => <path key={i} d={`M300,${870 + i * 40} L780,${870 + i * 40}`} stroke="#7d8390" strokeWidth={6} />)}</g>
       <rect x={0} y={1460} width={1080} height={460} fill="#C9B79C" stroke={OL} strokeWidth={SW} />
       {[0, 1, 2].map(i => <Pigeon key={i} x={(120 + i * 260 + f * (4 + i)) % 1200 - 60} y={420 + i * 70 + Math.sin(f / 6 + i) * 10} t={f + i * 9} />)}
-      <Person look={H} x={250} y={1700} s={1.05} mood="worry" talk armR={-160 + Math.sin(f / 5) * 8} armL={20} />
+      <Person look={H} x={250} y={1700} s={1.05} mood={opt?.dir === 'open' ? 'happy' : 'worry'} talk armR={-160 + Math.sin(f / 5) * 8} armL={20} />
     </svg>;
   }
   if (kind === 'office') {
@@ -277,7 +277,7 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <path d="M90,1180 Q540,1120 990,1180 L990,1300 L90,1300 Z" fill="#7986CB" stroke={OL} strokeWidth={SW} />
       <g transform="translate(330,980)"><ellipse cx={0} cy={0} rx={160} ry={120} fill="#FFF59D" opacity={glow} /></g>
       <Person x={300} y={1720} s={0.9} mood="worry" look={H} armR={-150 + buzz} armL={-140} hold="phone" />
-      <g transform={`translate(${420 + buzz},760)`}><rect width={250} height={90} rx={20} fill="#25D366" stroke={OL} strokeWidth={5} /><text x={125} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">+{Math.min(99, 12 + Math.floor(f / 6))} msg</text></g>
+      {opt?.left === 'quiet' ? <g transform="translate(400,760)"><rect width={300} height={90} rx={20} fill="#B00020" stroke={OL} strokeWidth={5} /><text x={150} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">0 jawab</text></g> : <g transform={`translate(${420 + buzz},760)`}><rect width={250} height={90} rx={20} fill="#25D366" stroke={OL} strokeWidth={5} /><text x={125} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">+{Math.min(99, 12 + Math.floor(f / 6))} msg</text></g>}
     </svg>;
   }
   if (kind === 'dinner') {
@@ -378,6 +378,21 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
         <g transform={`translate(${x},${1216 + Math.sin(f / 9 + i) * 6})`}>{(!full || true) && <g transform={full ? 'translate(0,-250)' : undefined}><rect x={-92} y={-34} width={184} height={68} rx={14} fill={full ? '#12B76A' : '#B00020'} stroke={OL} strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={42} fill="#fff">{full ? 'FULL' : 'KHAALI'}</text></g>}</g></g>)}
       {!full && <Person x={365} y={1850} s={0.9} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-140} />}
       {full && <Person x={365} y={1890} s={0.8} mood="happy" talk look={H} armR={-140 + Math.sin(f / 4) * 14} armL={20} />}
+    </svg>;
+  }
+  if (kind === 'cv') {
+    const n = Math.round(interpolate(f, [0, 26], [180, Number(opt?.left || 214)], clamp));
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill="#C9D6EE" />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 120} y={0} width={60} height={1400} fill="#fff" opacity={0.18} />)}
+      <rect y={1400} width={1080} height={520} fill="#C9A27A" stroke={OL} strokeWidth={SW} />
+      {Array.from({length: 9}, (_, i) => { const p = ((f + i * 15) % 130) / 130; return <g key={i} transform={`translate(${70 + ((i * 251) % 940)},${380 + p * 1050}) rotate(${Math.sin(f / 12 + i) * 22}) scale(0.8)`} opacity={0.85}><rect x={-50} y={-66} width={100} height={132} rx={8} fill="#fff" stroke={OL} strokeWidth={5} /><circle cx={-22} cy={-36} r={14} fill="#90A4AE" />{[0, 1, 2].map((k) => <rect key={k} x={-34} y={-4 + k * 20} width={68 - k * 12} height={8} fill="#90A4AE" />)}</g>; })}
+      <g transform="translate(110,560)"><rect width={860} height={410} rx={30} fill="#1F2937" stroke={OL} strokeWidth={SW} /><rect x={26} y={26} width={808} height={358} rx={16} fill="#fff" />
+        <text x={228} y={222} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={170} fill={OL}>{n}</text><text x={228} y={318} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={54} fill={OL}>CV bheje</text>
+        <rect x={428} y={60} width={6} height={290} fill="#CBD5E1" />
+        <g transform={`translate(632,222) scale(${1 + Math.sin(f / 6) * 0.04})`}><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={190} fill="#B00020">0</text></g><text x={632} y={318} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={54} fill="#B00020">jawab</text></g>
+      {Array.from({length: 7}, (_, i) => <rect key={i} x={690 + (i % 2) * 14} y={1500 - i * 26} width={270} height={24} fill={i % 2 ? '#fff' : '#EDEFF5'} stroke={OL} strokeWidth={4} />)}
+      <Person x={400} y={1850} s={0.9} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-120} hold="phone" />
     </svg>;
   }
   if (kind === 'split') {

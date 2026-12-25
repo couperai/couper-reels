@@ -47,8 +47,8 @@ const SceneView: React.FC<{s: ToonScene; idx: number; host?: boolean}> = ({s, id
   const punch = interpolate(pop(f, 0, fps, 14), [0, 1], [1.35, 1]);
   const prog = interpolate(f, [0, N], [0, 1]);
   const mv = s.move || (['in', 'left', 'out', 'right'] as const)[idx % 4];
-  const z = mv === 'in' ? 1 + prog * 0.2 : mv === 'out' ? 1.2 - prog * 0.2 : 1.1;
-  const x = mv === 'left' ? -prog * 90 : mv === 'right' ? -90 + prog * 90 : 0;
+  const z = mv === 'in' ? 1.02 + prog * 0.18 : mv === 'out' ? 1.2 - prog * 0.18 : 1.11; // side margin must stay > pan + sway
+  const x = mv === 'left' ? 45 - prog * 90 : mv === 'right' ? -45 + prog * 90 : 0;
   const sh = (s.shake && f < 24 ? Math.sin(f * 2.3) * (24 - f) * 0.9 : 0) + Math.sin(f / 23) * 6;
   const tr = idx % 4; const T2 = React.useContext(ThemeCtx);
   const flash = tr === 0 && idx > 0 ? interpolate(f, [0, 5], [0.9, 0], {extrapolateRight: 'clamp'}) : 0;

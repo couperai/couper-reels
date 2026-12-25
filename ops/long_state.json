@@ -84,5 +84,11 @@
   "topic": "43 Message – Dr. Anjali, Satara clinic",
   "status": "script sent 25 Dec 11:35, WAIT for his OK -> 6 stills -> \"ab edit karo\"",
   "script": "series/long/scripts/S2_doctor_anjali.txt"
+ },
+ "S1": {
+  "video": "cSn6B-Be15E",
+  "publish": "2026-12-25 18:30 IST",
+  "thumb": "v2 cartoon",
+  "post": 83
  }
 }

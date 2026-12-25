@@ -138,3 +138,8 @@ Lesson: exact clock time + exact empty count + rupee loss in the first line, tie
 
 ## 25 Dec 17:20 (IG stats collected 11:37 IST, early)
 Reel104 07:30: 160 views in 4 h, skip 38.7%, 9.6 s, YT 75. Hire13: 11 views after 1.5 h. Partner07: no data yet. Compare 104 with 102/103 (evening slots) at 24 h: morning slot may be weaker.
+
+## 25 Dec 19:55 (IG stats collected 17:37 IST)
+Reel104 07:30: 199 views in 10 h, skip 38.6%, 9.7 s, YT 94. Partner07: 145 in 3.6 h, skip 44.4%, 1 share + 1 save (first share). Hire13: 26 in 7.6 h, skip 47.4%. Reel105 posted 18:00, no data yet.
+Early sign: 07:30 and 10:00 are weak slots; 20:30/22:00 gave 1,100-1,400 on 24 Dec. Decide after 106 (20:30) at 24 h; include in the 27 Dec evaluation.
+Reel106 test: only 7 scenes (37 s), twist at ~9 s, hook = many message bubbles over the owner.

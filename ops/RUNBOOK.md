@@ -363,3 +363,7 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 ## 25 Dec 17:30
 - Toon.tsx: circle transition had one full BLACK frame in every toon reel; background is now the theme colour. edges.py now checks every frame -> must be EDGES OK.
 - night art: sleeper now looks like the owner; use opt.dir "sleep" when he is asleep (phone buzzes on the table, no second copy of him). New art: flats (dir out = KHAALI night, in = SOLD day).
+
+## 25 Dec 20:00
+- clock art: opt.time makes the hands stop on that time. New art: jewel (dir out = message storm, in = bride happy).
+- S1 long video is live: cSn6B-Be15E (post 83).

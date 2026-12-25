@@ -350,3 +350,7 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - voice.py cutter: when the STT word time misses a pause, it now snaps to the nearest real pause (it had cut "Bho|pal"). Still transcribe every piece p0..pN after a build.
 - New art kinds: salon (dir out/in), cv (left = count). night: opt.left "quiet" shows "0 jawab" instead of "+14 msg". street: opt.dir "open" = happy owner.
 - Hiring captions/voice must say plainly: month 1 free training, NO salary that month. Ref spec: specs/hire/h13.json.
+
+## 25 Dec 11:30 – LONG 2 = S2 "43 Message" (Dr. Anjali)
+- Script series/long/scripts/S2_doctor_anjali.txt sent to Ankit; wait for OK, then 6 stills (cartoon people, hands tested), then "ab edit karo". Long runs now Mon/Thu 11:30 (2 a week).
+- Medical safety: system never diagnoses; emergency = call / 108 / 112; keep the end line. VO file in Devanagari is made at voice time.

@@ -67,3 +67,4 @@ rEKni 35, 1n 12 (+0), tgbs 6 (+1), p87 2 (+0), Nyj 1 (+0), h5k 2 (64 h), C0 1 (+
 - p87 / Nyj: last swap brought +0 views. Swaps do not create impressions; do not keep swapping these.
 - Two Dukaan long videos are on this channel (gXNgU6V9ui4 23 Dec, eog_zGZusGM 24 Dec), not made here: told Ankit, do NOT touch.
 - L7 script says happy customers get the review link and unhappy ones go to the owner: that is review gating, against Google policy. Told Ankit; never repeat it. Ask ALL customers.
+- 25 Dec 14:51 h5kIvcM0Jls: thumb h5k_v2 + new title applied (Windsor). Waiting for Ankit: private + corrected version (review gating line)? Next look 27 Dec.

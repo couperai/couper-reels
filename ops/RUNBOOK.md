@@ -354,3 +354,8 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 ## 25 Dec 11:30 – LONG 2 = S2 "43 Message" (Dr. Anjali)
 - Script series/long/scripts/S2_doctor_anjali.txt sent to Ankit; wait for OK, then 6 stills (cartoon people, hands tested), then "ab edit karo". Long runs now Mon/Thu 11:30 (2 a week).
 - Medical safety: system never diagnoses; emergency = call / 108 / 112; keep the end line. VO file in Devanagari is made at voice time.
+
+## 25 Dec 13:50
+- Toon.tsx pan fixed (left/right moves showed a thin black strip at the side). After every build also run `python3 /home/claude/series/edges.py <mp4>` -> must say EDGES OK.
+- raw.githubusercontent.com caches a file for minutes: after a fix, publish under a NEW name (_v2), never overwrite before scheduling.
+- FREE tip scene: always add msgs with the list, so there is something to save.

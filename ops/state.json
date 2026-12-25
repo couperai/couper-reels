@@ -216,7 +216,7 @@
   }
  ],
  "hire_pending": null,
- "partner_next": 7,
+ "partner_next": 8,
  "partner_posted": [
   {
    "name": "Partner01_Competitor",
@@ -254,7 +254,8 @@
   "2026-12-24 20:30": "Reel102_NewYearTable",
   "2026-12-24 22:00": "Reel103_HotelNight",
   "2026-12-25 07:30": "Reel104 post 84",
-  "2026-12-25 10:00": "Hire13_Bhopal"
+  "2026-12-25 10:00": "Hire13_Bhopal",
+  "2026-12-25 14:00": "Partner07_Neha_v2"
  },
  "template": "toon",
  "log": [

@@ -6,6 +6,9 @@ POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f2
 - No pre-made topics. Each day look at 2-5 NEW videos from new / low-subscriber channels reaching lakhs/millions fast; study script, dialogue, storytelling, scene animation, motion graphics, editing. Take only the FORMAT; own topic angle, script, 3D. Never reuse clips, wording, characters.
 - USA / English-speaking audience: US English, American accent (Gemini TTS Puck), suspense, true and sourced facts (open the source, not search snippets; hedge when partial). Not made for kids. No "POV". CTA: comment, share, follow. Show on screen what is said. New sets/camera each time, a little better every time.
 - Emojis in every title/description/caption. Hinglish when talking to Ankit. Comment replies: draft, post only after his OK.
+## TOPIC GATE (25 Dec 23:01, Ankit asked "ye konsi viral video ki story thi" - video 001 failed this)
+Every new topic (long AND reel) must come from a specific reference video that is ALL of: uploaded in about the last 30 days, channel under ~20k subs, lakhs/millions of views (check with the watch-page fetch: viewCount, publishDate, subscriberCountText). Take its topic/curiosity area and format; write our own true, sourced story. No reference = no topic; say so honestly. In EVERY report give: reference title, link, channel, subs, views, date, and what we took from it.
+References so far: Goldie Guy bjPVvVEf61E (6.63k subs, 1,151,465 views, 22 Dec); The What If Door AYGzlDV1W8s (10.8k, 1,110,567, 8 Dec); Nicely Corrected GsxTAGKZ9Mw (1.54k, 315,922, 15 Oct).
 ## Slots (IST = US afternoon/evening)
 Reels 23:30 and 05:30 (first day 02:30, 06:30). Long: Sun, Mon, Wed, Fri 22:30. YT/FB `long`, IG `reel` with ig frame (full/frame.py).
 ## Pipeline (/home/claude/odd; backup couperai/couper-reels odd-stories/ops)

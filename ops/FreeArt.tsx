@@ -310,7 +310,9 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
     </svg>;
   }
   if (kind === 'clock') {
-    const sp = f * 18;
+    // with opt.time the hands spin fast and stop on that time; without it they keep spinning
+    const [ch, cm] = (opt?.time || '').split(':').map(Number); const tgt = opt?.time ? ((ch % 12) * 60 + cm) * 6 : 0;
+    const sp = opt?.time ? interpolate(f, [0, 42], [tgt - 2160, tgt], {...clamp, easing: (t: number) => 1 - Math.pow(1 - t, 3)}) : f * 18;
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={1080} height={1920} fill="#263238" />
       {Array.from({length: 12}, (_, i) => <rect key={i} x={0} y={i * 160} width={1080} height={80} fill="#2E3B42" />)}
@@ -413,6 +415,22 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {[60, 1010].map((x, i) => <g key={i} transform={`translate(${x},1420) rotate(${Math.sin(f / 20 + i) * 2})`}><rect x={-13} y={-120} width={26} height={130} fill="#7A4A2A" stroke={OL} strokeWidth={5} /><circle cy={-180} r={86} fill="#3FA34D" stroke={OL} strokeWidth={6} /></g>)}
       {sold && <Person x={790} y={1840} s={0.72} mood="happy" look={LOOKS.young} armL={-130 + Math.sin(f / 5) * 12} armR={-140} />}
       <Person x={sold ? 330 : 400} y={1870} s={0.9} mood={sold ? 'happy' : 'worry'} talk look={H} armL={sold ? 20 : -140 + Math.sin(f / 7) * 8} armR={sold ? -130 : -120} hold="phone" />
+    </svg>;
+  }
+  if (kind === 'jewel') {
+    const good = opt?.dir === 'in';
+    const necklace = (x: number, y: number, k: number) => <g key={`n${x}`} transform={`translate(${x},${y}) scale(${k})`}><path d="M-60,-70 Q-78,60 0,86 Q78,60 60,-70 Q0,-100 -60,-70 Z" fill="#7B1E3A" stroke={OL} strokeWidth={6} /><path d="M-40,-60 Q-46,34 0,46 Q46,34 40,-60" fill="none" stroke="#FFC933" strokeWidth={11} />{[-34, -18, 0, 18, 34].map((d, i) => <circle key={i} cx={d} cy={[14, 36, 46, 36, 14][i]} r={9} fill={i % 2 ? '#E63946' : '#FFC933'} stroke={OL} strokeWidth={3} />)}<path d="M0,56 l12,18 l-12,18 l-12,-18 Z" fill="#2EC4B6" stroke={OL} strokeWidth={3} /><g transform={`translate(${Math.sin(f / 9 + x) * 34},${-10 + Math.cos(f / 11 + x) * 26}) rotate(${f * 4})`} opacity={0.5 + 0.5 * Math.sin(f / 5 + x)}><path d="M0,-20 L5,-5 L20,0 L5,5 L0,20 L-5,5 L-20,0 L-5,-5 Z" fill="#fff" /></g></g>;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={good ? '#FFE3B3' : '#E9C9CF'} />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 120} y={0} width={60} height={1500} fill="#fff" opacity={0.2} />)}
+      {[0, 1].map((r) => <g key={r}><rect x={40} y={690 + r * 250} width={1000} height={24} rx={6} fill="#8D5A3B" stroke={OL} strokeWidth={5} /></g>)}
+      {[150, 345, 540, 735, 930].map((x) => necklace(x, 600, 0.95))}{[150, 345, 540, 735, 930].map((x) => necklace(x + 0.5, 850, 0.95))}
+      <Person x={good ? 300 : 540} y={1700} s={0.95} mood={good ? 'happy' : 'shock'} talk look={H} armL={good ? 20 : -150 + Math.sin(f / 6) * 8} armR={good ? -100 : -150} hold={good ? undefined : 'phone'} />
+      {good && <Person x={760} y={1700} s={0.92} mood="happy" look={{skin: '#E0AC85', saree: '#D90429', hair: '#1b1b1f'}} armL={-120 + Math.sin(f / 6) * 10} armR={30} />}
+      {good && <g transform={`translate(545,${1330 + Math.sin(f / 10) * 8}) scale(${1.1 * pop(6, 11)})`}>{necklace(0, 0, 1)}</g>}
+      <rect x={0} y={1500} width={1080} height={420} fill="#8D5A3B" stroke={OL} strokeWidth={SW} /><rect x={40} y={1540} width={1000} height={190} rx={16} fill="#CDEFFB" stroke={OL} strokeWidth={6} opacity={0.95} />
+      {[130, 290, 450, 610, 770, 930].map((x, i) => <g key={i} transform={`translate(${x},1640)`}><circle r={36} fill="none" stroke="#FFC933" strokeWidth={13} /><path d="M0,-66 l18,18 l-18,20 l-18,-20 Z" fill={i % 2 ? '#7DF9FF' : '#FF5D8F'} stroke={OL} strokeWidth={4} /></g>)}
+      {!good && Array.from({length: 11}, (_, i) => { const p = ((f * 1.6 + i * 34) % 374) / 374; const x = [40, 640, 330, 700, 60, 420, 690, 30, 560, 250, 650][i]; const hot = i === 5; return <g key={i} transform={`translate(${x},${1500 - p * 1180}) rotate(${Math.sin(f / 13 + i * 2) * 5})`}><rect width={hot ? 400 : 350} height={92} rx={24} fill={hot ? '#FF5D8F' : '#fff'} stroke={OL} strokeWidth={6} /><text x={hot ? 200 : 175} y={60} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={hot ? 42 : 40} fill={hot ? '#fff' : OL}>{hot ? 'Haar dikhao 💍' : 'Aaj ka rate? 🪙'}</text></g>; })}
     </svg>;
   }
   if (kind === 'split') {

@@ -273,10 +273,10 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <rect x={60} y={1150} width={960} height={420} rx={30} fill="#5D4037" stroke={OL} strokeWidth={SW} />
       <rect x={90} y={1080} width={900} height={200} rx={40} fill="#E8EAF6" stroke={OL} strokeWidth={SW} />
       <rect x={110} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} /><rect x={700} y={1000} width={230} height={120} rx={40} fill="#fff" stroke={OL} strokeWidth={SW} />
-      <g transform="translate(810,1010)"><ellipse rx={95} ry={110} fill="#D9A07A" stroke={OL} strokeWidth={SW} /><path d="M-95,-10 Q-110,-120 0,-120 Q110,-120 95,-10 Q60,-70 0,-70 Q-60,-70 -95,-10" fill={OL} /><path d="M-45,0 q15,10 30,0 M15,0 q15,10 30,0" stroke={OL} strokeWidth={6} fill="none" /><text x={110} y={-90} fontFamily="Poppins" fontWeight={900} fontSize={50} fill="#C5CAE9">z z</text></g>
+      <g transform="translate(810,1010)"><ellipse rx={95} ry={110} fill={H?.skin || '#D9A07A'} stroke={OL} strokeWidth={SW} />{H?.bald ? <><path d="M-94,-10 Q-98,-62 -72,-72 L-72,10 Z" fill={OL} /><path d="M94,-10 Q98,-62 72,-72 L72,10 Z" fill={OL} /></> : <path d="M-95,-10 Q-110,-120 0,-120 Q110,-120 95,-10 Q60,-70 0,-70 Q-60,-70 -95,-10" fill={OL} />}{H?.moustache && <path d="M-34,44 Q0,24 34,44 Q0,56 -34,44 Z" fill={OL} />}<path d="M-45,0 q15,10 30,0 M15,0 q15,10 30,0" stroke={OL} strokeWidth={6} fill="none" /><text x={110} y={-90} fontFamily="Poppins" fontWeight={900} fontSize={50} fill="#C5CAE9">z z</text></g>
       <path d="M90,1180 Q540,1120 990,1180 L990,1300 L90,1300 Z" fill="#7986CB" stroke={OL} strokeWidth={SW} />
       <g transform="translate(330,980)"><ellipse cx={0} cy={0} rx={160} ry={120} fill="#FFF59D" opacity={glow} /></g>
-      <Person x={300} y={1720} s={0.9} mood="worry" look={H} armR={-150 + buzz} armL={-140} hold="phone" />
+      {opt?.dir === 'sleep' ? <g transform={`translate(${200 + buzz},1390) rotate(${buzz})`}><rect x={-20} y={70} width={400} height={330} rx={14} fill="#8D5A3B" stroke={OL} strokeWidth={SW} /><rect x={110} y={-200} width={150} height={262} rx={22} fill="#111" stroke={OL} strokeWidth={6} /><rect x={122} y={-182} width={126} height={226} rx={10} fill="#25D366" /><text x={185} y={-50} textAnchor="middle" fontSize={70}>💬</text></g> : <Person x={300} y={1720} s={0.9} mood="worry" look={H} armR={-150 + buzz} armL={-140} hold="phone" />}
       {opt?.left === 'quiet' ? <g transform="translate(400,760)"><rect width={300} height={90} rx={20} fill="#B00020" stroke={OL} strokeWidth={5} /><text x={150} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">0 jawab</text></g> : <g transform={`translate(${420 + buzz},760)`}><rect width={250} height={90} rx={20} fill="#25D366" stroke={OL} strokeWidth={5} /><text x={125} y={58} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={38} fill="#fff">+{Math.min(99, 12 + Math.floor(f / 6))} msg</text></g>}
     </svg>;
   }
@@ -393,6 +393,26 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
         <g transform={`translate(632,222) scale(${1 + Math.sin(f / 6) * 0.04})`}><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={190} fill="#B00020">0</text></g><text x={632} y={318} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={54} fill="#B00020">jawab</text></g>
       {Array.from({length: 7}, (_, i) => <rect key={i} x={690 + (i % 2) * 14} y={1500 - i * 26} width={270} height={24} fill={i % 2 ? '#fff' : '#EDEFF5'} stroke={OL} strokeWidth={4} />)}
       <Person x={400} y={1850} s={0.9} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-120} hold="phone" />
+    </svg>;
+  }
+  if (kind === 'flats') {
+    const sold = opt?.dir === 'in'; const X = [230, 445, 660, 875], Y = [610, 800, 990];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top={sold ? '#7FD3F7' : '#2B3A67'} bot={sold ? '#E3F6FF' : '#8E7CC3'} />
+      {!sold && Array.from({length: 26}, (_, i) => <circle key={i} cx={(i * 173) % 1080} cy={330 + ((i * 97) % 330)} r={3 + (i % 3)} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))} />)}
+      <circle cx={960} cy={440} r={62} fill={sold ? '#FFD93D' : '#FFF6D5'} stroke={OL} strokeWidth={5} />
+      {[0, 1].map((i) => <rect key={i} x={i ? 960 : -20} y={900 + i * 60} width={150} height={520} fill={sold ? '#B8D8E8' : '#4A4E7A'} stroke={OL} strokeWidth={5} />)}
+      <rect x={110} y={540} width={880} height={870} fill={sold ? '#FFE8C2' : '#C9B8A6'} stroke={OL} strokeWidth={SW} /><rect x={80} y={505} width={940} height={48} rx={8} fill="#B5442E" stroke={OL} strokeWidth={SW} />
+      {Y.map((y, r) => X.map((x, c) => { const i = r * 4 + c; const lit = sold || [0, 6, 9].includes(i); const p = sold ? pop(6 + i * 3, 11) : 1; return <g key={i} transform={`translate(${x},${y})`}>
+        <rect x={-84} y={-34} width={168} height={128} rx={8} fill={lit ? '#FFE680' : '#39406B'} stroke={OL} strokeWidth={6} /><path d="M0,-34 V94 M-84,30 H84" stroke={OL} strokeWidth={5} />
+        <rect x={-94} y={90} width={188} height={22} rx={5} fill="#8D5A3B" stroke={OL} strokeWidth={5} />
+        {sold ? <g transform={`rotate(-9) scale(${p})`}><rect x={-78} y={-8} width={156} height={62} rx={10} fill="#12B76A" stroke={OL} strokeWidth={5} /><text y={40} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={42} fill="#fff">SOLD</text></g>
+          : !lit && <g transform={`rotate(${Math.sin(f / 12 + i) * 3})`}><rect x={-80} y={-4} width={160} height={54} rx={8} fill="#B00020" stroke={OL} strokeWidth={5} /><text y={38} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={36} fill="#fff">KHAALI</text></g>}</g>; }))}
+      <rect x={455} y={1190} width={190} height={220} rx={10} fill="#7A4A2A" stroke={OL} strokeWidth={SW} />
+      <rect y={1405} width={1080} height={515} fill={sold ? '#9BD770' : '#5E7A54'} stroke={OL} strokeWidth={SW} /><path d="M430,1410 L650,1410 L860,1920 L220,1920 Z" fill="#D9CBB6" stroke={OL} strokeWidth={5} />
+      {[60, 1010].map((x, i) => <g key={i} transform={`translate(${x},1420) rotate(${Math.sin(f / 20 + i) * 2})`}><rect x={-13} y={-120} width={26} height={130} fill="#7A4A2A" stroke={OL} strokeWidth={5} /><circle cy={-180} r={86} fill="#3FA34D" stroke={OL} strokeWidth={6} /></g>)}
+      {sold && <Person x={790} y={1840} s={0.72} mood="happy" look={LOOKS.young} armL={-130 + Math.sin(f / 5) * 12} armR={-140} />}
+      <Person x={sold ? 330 : 400} y={1870} s={0.9} mood={sold ? 'happy' : 'worry'} talk look={H} armL={sold ? 20 : -140 + Math.sin(f / 7) * 8} armR={sold ? -130 : -120} hold="phone" />
     </svg>;
   }
   if (kind === 'split') {

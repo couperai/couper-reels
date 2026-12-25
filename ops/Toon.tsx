@@ -54,7 +54,7 @@ const SceneView: React.FC<{s: ToonScene; idx: number; host?: boolean}> = ({s, id
   const flash = tr === 0 && idx > 0 ? interpolate(f, [0, 5], [0.9, 0], {extrapolateRight: 'clamp'}) : 0;
   const blur = tr === 0 && idx > 0 ? interpolate(f, [0, 5], [18, 0], {extrapolateRight: 'clamp'}) : 0;
   const wipe = interpolate(f, [0, 9], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
-  const circ = interpolate(f, [0, 10], [0, 160], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const circ = interpolate(f, [0, 10], [14, 160], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const autoFx = s.fx || (s.badge?.tone === 'loss' ? ['💸', '😩'] : s.badge?.tone === 'gain' ? ['✨', '🎉', '💚'] : s.shake ? ['❗', '⚡'] : []);
   const hp = pop(f, 3, fps, 9);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden', clipPath: idx > 0 && tr === 2 ? `circle(${circ}% at 50% 45%)` : undefined}}>
@@ -116,7 +116,7 @@ const SceneView: React.FC<{s: ToonScene; idx: number; host?: boolean}> = ({s, id
 export const Toon: React.FC<ToonProps> = (p) => {
   const f = useCurrentFrame(); const total = toonFrames(p); const th = THEMES[p.theme || 'yellow'] || THEMES.yellow;
   let at = 0;
-  return <ThemeCtx.Provider value={{acc: th.acc, capStyle: p.capStyle || 'karaoke'}}><AbsoluteFill style={{background: '#000'}}>
+  return <ThemeCtx.Provider value={{acc: th.acc, capStyle: p.capStyle || 'karaoke'}}><AbsoluteFill style={{background: th.acc}}>
     {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><SceneView s={s} idx={i} host={!!p.presenter} /></Sequence>; at += d; return el; })}
     <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: th.bar}} />
     <div style={{position: 'absolute', top: p.presenter ? 112 : 40, ...(p.presenter ? {left: 0, right: 0, justifyContent: 'center'} : {right: 40}), display: 'flex', gap: 10}}>

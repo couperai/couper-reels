@@ -359,3 +359,7 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - Toon.tsx pan fixed (left/right moves showed a thin black strip at the side). After every build also run `python3 /home/claude/series/edges.py <mp4>` -> must say EDGES OK.
 - raw.githubusercontent.com caches a file for minutes: after a fix, publish under a NEW name (_v2), never overwrite before scheduling.
 - FREE tip scene: always add msgs with the list, so there is something to save.
+
+## 25 Dec 17:30
+- Toon.tsx: circle transition had one full BLACK frame in every toon reel; background is now the theme colour. edges.py now checks every frame -> must be EDGES OK.
+- night art: sleeper now looks like the owner; use opt.dir "sleep" when he is asleep (phone buzzes on the table, no second copy of him). New art: flats (dir out = KHAALI night, in = SOLD day).

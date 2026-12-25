@@ -135,3 +135,6 @@ Lesson: best hook = a joke about something the VIEWER himself does (gym retire).
 | Partner06 14:00 | 228 | 38.3% | 7.8 s | 2 | 1 | - |
 | Hire12 18:00 | 110 | 30.8% | 6.6 s | 1 | 0 | - |
 Lesson: exact clock time + exact empty count + rupee loss in the first line, tied to New Year week = best. Hiring/partner reach stays low. Nobody comments or shares yet: make the question answerable with ONE number.
+
+## 25 Dec 17:20 (IG stats collected 11:37 IST, early)
+Reel104 07:30: 160 views in 4 h, skip 38.7%, 9.6 s, YT 75. Hire13: 11 views after 1.5 h. Partner07: no data yet. Compare 104 with 102/103 (evening slots) at 24 h: morning slot may be weaker.

@@ -345,3 +345,8 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - GEMINI_PAID prepaid credit is finished (HTTP 402). Free key: 3.1-flash-tts hits its 10/day limit.
 - voice.py now falls back to gemini-2.5-flash-preview-tts on the free key (same Puck voice, own daily limit). One take per reel; don't waste calls on tests.
 - If both are used up, Sarvam is the fallback for the WHOLE reel (never mix voices). Do not add billing; Ankit was told on 25 Dec 07:00.
+
+## 25 Dec 09:30
+- voice.py cutter: when the STT word time misses a pause, it now snaps to the nearest real pause (it had cut "Bho|pal"). Still transcribe every piece p0..pN after a build.
+- New art kinds: salon (dir out/in), cv (left = count). night: opt.left "quiet" shows "0 jawab" instead of "+14 msg". street: opt.dir "open" = happy owner.
+- Hiring captions/voice must say plainly: month 1 free training, NO salary that month. Ref spec: specs/hire/h13.json.

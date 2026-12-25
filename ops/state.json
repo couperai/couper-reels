@@ -194,7 +194,7 @@
  "missed": [
   "17 Dec 15:30/20:30/22:00 and 18 Dec 07:30 slots missed: run interrupted, chain broke"
  ],
- "hire_next": 13,
+ "hire_next": 14,
  "hire_posted": [
   {
    "name": "Hire02_Etawah",
@@ -241,7 +241,7 @@
   "p5 23 Dec 14:00 post 42",
   "p6 24 Dec 14:00 post 61 toon"
  ],
- "hire_city_next": 11,
+ "hire_city_next": 12,
  "twist_experiment": {
   "result": "KEEP twist (Toon+twist 2-6x views, first comments/shares). Evaluated 21 Dec 07:00."
  },
@@ -253,7 +253,8 @@
   "2026-12-24 18:00": "Hire12_Gorakhpur",
   "2026-12-24 20:30": "Reel102_NewYearTable",
   "2026-12-24 22:00": "Reel103_HotelNight",
-  "2026-12-25 07:30": "Reel104 post 84"
+  "2026-12-25 07:30": "Reel104 post 84",
+  "2026-12-25 10:00": "Hire13_Bhopal"
  },
  "template": "toon",
  "log": [

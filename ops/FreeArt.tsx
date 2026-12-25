@@ -360,6 +360,26 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {!full && <Person x={540} y={1840} s={1.05} mood="worry" look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-140} />}
     </svg>;
   }
+  if (kind === 'salon') {
+    const full = opt?.dir === 'in'; const hh = opt?.time || (full ? '3:10' : '3:10');
+    const cust: Look[] = [LOOKS.young, {skin: '#C98B5E', shirt: '#4FC3F7', vest: '#4FC3F7', pants: '#3D405B', hair: OL, moustache: true}, {skin: '#D9A07A', shirt: '#F4D35E', vest: '#F4D35E', pants: '#3D405B', hair: OL}];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={full ? '#BDEBE4' : '#CFC6E8'} />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 120} y={0} width={60} height={1470} fill="#fff" opacity={0.16} />)}
+      <rect y={1470} width={1080} height={450} fill="#E9DCC9" />{Array.from({length: 10}, (_, i) => <path key={i} d={`M${i * 120},1470 L${i * 150 - 140},1920`} stroke="#C9B79C" strokeWidth={5} />)}
+      <g transform={`translate(925,${560 + Math.sin(f / 14) * 4})`}><circle r={92} fill="#fff" stroke={OL} strokeWidth={SW} /><path d="M0,0 L0,-62" stroke={OL} strokeWidth={9} strokeLinecap="round" transform={`rotate(${f * 6})`} /><path d="M0,0 L44,0" stroke="#C1121F" strokeWidth={11} strokeLinecap="round" /><text y={62} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={34} fill={OL}>{hh}</text></g>
+      <g transform="translate(60,470)"><rect width={64} height={210} rx={30} fill="#fff" stroke={OL} strokeWidth={SW} /><clipPath id="pole"><rect width={64} height={210} rx={30} /></clipPath><g clipPath="url(#pole)">{Array.from({length: 9}, (_, i) => <path key={i} d={`M-10,${i * 60 - 120 + (f * 2) % 120} l84,-46 v24 l-84,46 z`} fill={i % 2 ? '#C1121F' : '#1D3557'} />)}</g></g>
+      {[190, 540, 890].map((x, i) => <g key={i}>
+        <rect x={x - 125} y={780} width={250} height={330} rx={34} fill="#EAF6FF" stroke={OL} strokeWidth={SW} /><path d={`M${x - 80},1060 L${x + 40},820`} stroke="#fff" strokeWidth={22} opacity={0.9} />
+        {[0, 1, 2, 3].map((b) => <circle key={b} cx={x - 96 + b * 64} cy={762} r={15} fill={(Math.floor(f / 9) + b + i) % 2 ? '#FFE066' : '#FFB703'} stroke={OL} strokeWidth={4} />)}
+        <rect x={x - 135} y={1112} width={270} height={26} rx={8} fill="#8D5A3B" stroke={OL} strokeWidth={5} />
+        {full && <Person x={x} y={1610} s={0.6} mood="happy" look={cust[i]} armL={12} armR={-12} t0={i * 5} />}
+        <g transform={`translate(${x},1400) rotate(${full ? 0 : Math.sin(f / 16 + i) * 2})`}>{!full && <rect x={-78} y={-150} width={156} height={170} rx={34} fill="#D7263D" stroke={OL} strokeWidth={SW} />}<rect x={-96} y={12} width={192} height={58} rx={24} fill="#B51D32" stroke={OL} strokeWidth={SW} /><rect x={-112} y={-34} width={30} height={70} rx={14} fill="#333" /><rect x={82} y={-34} width={30} height={70} rx={14} fill="#333" /><rect x={-13} y={70} width={26} height={76} fill="#9AA5B1" stroke={OL} strokeWidth={5} /><ellipse cy={150} rx={76} ry={20} fill="#9AA5B1" stroke={OL} strokeWidth={6} /></g>
+        <g transform={`translate(${x},${1216 + Math.sin(f / 9 + i) * 6})`}>{(!full || true) && <g transform={full ? 'translate(0,-250)' : undefined}><rect x={-92} y={-34} width={184} height={68} rx={14} fill={full ? '#12B76A' : '#B00020'} stroke={OL} strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={42} fill="#fff">{full ? 'FULL' : 'KHAALI'}</text></g>}</g></g>)}
+      {!full && <Person x={365} y={1850} s={0.9} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-140} />}
+      {full && <Person x={365} y={1890} s={0.8} mood="happy" talk look={H} armR={-140 + Math.sin(f / 4) * 14} armL={20} />}
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

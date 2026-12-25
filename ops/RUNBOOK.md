@@ -340,3 +340,8 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 - FINGERS: grip() bent the wrong way in S1; sign fixed in people.js. Before any render run `node shoot.mjs hd relax-f half-f fist-f point-f relax-b fist-b point-d` and look.
 - Finish checklist from reel DhQPyrSBIjr: bevel+subdivision (RoundedBox, no sharp blocks), procedural modeling, PBR, glass transmission, emissive, soft shadows, particles, depth of field, bloom + color grading.
 - Thumbnails must stop the scroll: two faces in conflict, one object that tells the story, 2-3 word text, readable at 246 px wide (th2 + th.py).
+
+## 25 Dec 07:00 – voice quota
+- GEMINI_PAID prepaid credit is finished (HTTP 402). Free key: 3.1-flash-tts hits its 10/day limit.
+- voice.py now falls back to gemini-2.5-flash-preview-tts on the free key (same Puck voice, own daily limit). One take per reel; don't waste calls on tests.
+- If both are used up, Sarvam is the fallback for the WHOLE reel (never mix voices). Do not add billing; Ankit was told on 25 Dec 07:00.

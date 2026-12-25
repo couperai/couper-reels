@@ -125,3 +125,13 @@ Lesson: best hook = a joke about something the VIEWER himself does (gym retire).
 ## 24 Dec 12:10 — 112 reels, 30 days: format decides reach. toon median 1,146; every other template 134-198. See RUNBOOK "DEFAULT TEMPLATE IS toon AGAIN".
 
 ## 24 Dec 20:05 — first toon results: Reel101 387 views in ~4 h, skip 36.8%, 9.3 s watch; Partner06 196 in ~5.5 h, skip 34.8%, 8.0 s. Same day desk Reel100: 133, skip 57%, 6.4 s. 23 Dec desk/kinetic reels: 124-181 after 24 h. Early sign the format matters; no comments/shares yet (Partner06 1 save).
+
+## 25 Dec 06:55 – toon confirmed again (IG)
+| Reel | views | 3s skip | avg watch | likes | saves | YT |
+|---|---|---|---|---|---|---|
+| 102 New Year table 20:30 | 1,409 | 32.3% | 12.0 s | 12 | 2 | 163 |
+| 103 Hotel night 22:00 | 1,144 | 26.2% (best) | 10.8 s | 11 | 3 | 0 |
+| 101 Admission 15:30 | 677 | 37.9% | 9.2 s | 3 | 0 | 822 |
+| Partner06 14:00 | 228 | 38.3% | 7.8 s | 2 | 1 | - |
+| Hire12 18:00 | 110 | 30.8% | 6.6 s | 1 | 0 | - |
+Lesson: exact clock time + exact empty count + rupee loss in the first line, tied to New Year week = best. Hiring/partner reach stays low. Nobody comments or shares yet: make the question answerable with ONE number.

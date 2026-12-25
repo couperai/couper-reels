@@ -16,7 +16,7 @@ def card(x,y,w,h,name,rate,rev,full,col,bad):
 mark=Image.open('/home/claude/reel/public/couper_mark.png'); mark.thumbnail((54,54)); im.paste(mark,(40,20),mark)
 d.text((104,26),'COUPER',font=font(30,'Black'),fill=NAVY); d.text((250,26),'AI',font=font(30,'Black'),fill=TEAL)
 card(40,92,660,268,'AAPKI DUKAAN','3.4','6 REVIEWS',3,RED,True)
-card(40,392,660,268,'BAGAL WALI','4.8','212 REVIEWS',5,GREEN,False)
+card(40,392,660,268,'BAGAL WALI','4.8','180 REVIEWS',5,GREEN,False)
 av=Image.open('/home/claude/reel/public/av_orange_half/angry.png' if len(sys.argv)<2 else sys.argv[1]); av=av.crop(av.getbbox()); s=700/av.height; av=av.resize((int(av.width*s),700))
 if av.width>620: s=620/av.width; av=av.resize((620,int(av.height*s)))
 px=W-av.width+10; py=H-av.height+4

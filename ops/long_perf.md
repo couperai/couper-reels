@@ -60,3 +60,10 @@ Windsor YouTube quota EMPTY (reset 13:30 IST), vidIQ 1 credit → no data. C0/1n
   Public counts: C0 1 (+0), 1n 12 (+0), tgbs 5 (+1), p87 2, Nyj 1, h5k 1, kF2 0, rEKni 35.
 - 24 Dec 14:20 SWAP v6 (search-style how-to instead of curiosity): C0 "AI Receptionist Kya Hai? ..." + thumbs/C0_v6.jpg, and FOUND its description + tags were EMPTY -> filled. 1n "ChatGPT Aur Google AI Mein Apni Dukaan Ka Naam Kaise Laye? 7 Step Checklist" + 1n_v6.jpg + tags (were empty). Next look 26 Dec 14:20+. rEKni tags empty too (left: best video, add only tags if needed).
 - LESSON: always check description/tags are not empty after upload. Six swaps with +0 views = no impressions; stop swapping these two after 26 Dec if still flat, spend effort on Shorts/new search topics.
+
+## Daily check 25 Dec 10:20 IST (public counts, vidIQ, 6 credits left until 19 Jan)
+rEKni 35, 1n 12 (+0), tgbs 6 (+1), p87 2 (+0), Nyj 1 (+0), h5k 2 (64 h), C0 1 (+0), kF2 0 (40 h).
+- h5k eligible: new white avatar thumb thumbs/h5k_v2.jpg (6 vs 180 reviews, numbers from the video; dropped "AB 90+ REVIEWS") + title in long_state.pending_swap. Windsor quota empty -> apply 14:50.
+- p87 / Nyj: last swap brought +0 views. Swaps do not create impressions; do not keep swapping these.
+- Two Dukaan long videos are on this channel (gXNgU6V9ui4 23 Dec, eog_zGZusGM 24 Dec), not made here: told Ankit, do NOT touch.
+- L7 script says happy customers get the review link and unhappy ones go to the owner: that is review gating, against Google policy. Told Ankit; never repeat it. Ask ALL customers.

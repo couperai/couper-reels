@@ -67,11 +67,22 @@
    "name": "L7_google_reviews",
    "publish": "2026-12-22 18:00 IST",
    "thumb": "v1"
+  },
+  "kF29BJQfldM": {
+   "name": "L8_udhaar",
+   "publish": "2026-12-23 18:00 IST",
+   "thumb": "v1"
   }
  },
  "swaps": {
   "C0Ylnh68Lc4": "v6 2026-12-24",
   "1n18B48oAFs": "v6 2026-12-24",
   "tgbslRjnLrs": "title v5 2026-12-22"
+ },
+ "pending_swap": {
+  "h5kIvcM0Jls": {
+   "thumb": "thumbs/h5k_v2.jpg",
+   "title": "Google Review Kaise Badhaye? 5 Free Tarike, QR Code + WhatsApp Message ⭐ Dukaandar Ke Liye (Hindi)"
+  }
  }
 }

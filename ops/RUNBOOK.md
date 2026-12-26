@@ -371,3 +371,7 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 ## 26 Dec 07:00 – HOOK PATTERN (wins: 102, 103, 105; 27–32% skip)
 Frame 0 = one calm wide picture of EMPTY things (rooms, flats, seats) at night, owner small and clear. Line 1 = exact night time + one customer asks + "subah tak doosre ke paas". Then rupee loss, twist = "use bas X chahiye tha". No clutter moving over the face. Use it for topic, partner and hiring reels where it fits, but change the setting and the X each time.
 Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New art: bus (dir out/in, sign).
+
+## 26 Dec 09:35 – voice backup status
+- Checked today: SARVAM and OPENAI accounts have NO credits, GEMINI_PAID empty (25 Dec). So the ONLY voice is the free Gemini Puck (3.1 ~10/day, then 2.5 with its own limit). If both are out: do not post a silent or mixed-voice reel; keep the slot for later the same day (limit resets 13:30 IST) and tell Ankit.
+- STT rounds "साढ़े तीन हज़ार" to 3,000 on long audio; check such numbers on the slowed last 2 s of the piece. New art: station (sign, time). Hire15: city idx 13.

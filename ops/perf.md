@@ -162,3 +162,5 @@ Next weak point: views come, but almost no comments/shares/saves. Test easier co
 ## 26 Dec 19:52 (IG collected 18:01)
 107: 1,251 (flat since 14:21), YT 322. P08: 225 in 4 h, 39.8% skip, 5 likes, 1 share = best partner reel so far (P07 152). 108: no data yet.
 The three hook-pattern reels all stop at ~1,250: next push needs saves/shares/comments. 109 test: one-word question HAAN/NAHI, owner's face above the caption line.
+
+## 26 Dec 21:00 – strategy change, see RUNBOOK. Baseline for the new plan (102-109): median ~1,150 views on topic reels, 0-1 shares, 0 comments. Target metric = shares+saves+comments per 1,000 views.

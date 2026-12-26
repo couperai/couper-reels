@@ -7,9 +7,9 @@ import {AbsoluteFill, Sequence, Img, useCurrentFrame, useVideoConfig, spring, in
 export type ToonScene = {img?: string; art?: string; opt?: ArtOpt; chips?: string[]; fx?: string[]; dur: number; cap: string; head?: string; headTone?: 'red' | 'green' | 'yel';
   move?: 'in' | 'out' | 'left' | 'right'; shake?: boolean; dark?: boolean;
   badge?: {t: string; tone: 'loss' | 'gain'; num?: number; suffix?: string; pre?: string; inr?: boolean};
-  msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]; q?: string; gift?: string};
+  msgs?: {from: 'b' | 'c'; t: string}[]; cta?: {kw: string; contacts: {l: string; n: string}[]; q?: string; gift?: string; send?: string; opts?: string[]};
   pose?: string; side?: 'l' | 'r'; bubble?: string; amp?: number[]};
-export type ToonProps = {brand?: string; scenes: ToonScene[]; theme?: string; capStyle?: 'karaoke' | 'box' | 'big'; presenter?: string; handle?: string};
+export type ToonProps = {brand?: string; scenes: ToonScene[]; theme?: string; capStyle?: 'karaoke' | 'box' | 'big'; presenter?: string; handle?: string; stages?: string[]};
 export const THEMES: Record<string, {acc: string; bar: string; dot: string}> = {yellow: {acc: '#FFD600', bar: '#FFD600', dot: '#FFD600'}, cyan: {acc: '#00E5FF', bar: '#00E5FF', dot: '#00E5FF'}, pink: {acc: '#FF4FA3', bar: '#FF4FA3', dot: '#FF4FA3'}, lime: {acc: '#C6FF00', bar: '#C6FF00', dot: '#C6FF00'}, orange: {acc: '#FF9100', bar: '#FF9100', dot: '#FF9100'}};
 const ThemeCtx = React.createContext<{acc: string; capStyle: string}>({acc: '#FFD600', capStyle: 'karaoke'});
 export const toonFrames = (p: ToonProps) => p.scenes.reduce((a, s) => a + Math.round(s.dur * 30), 0);
@@ -61,9 +61,9 @@ const SceneView: React.FC<{s: ToonScene; idx: number; host?: boolean}> = ({s, id
     <AbsoluteFill style={{transform: `translate(${x + sh}px, ${sh * 0.6}px) scale(${punch * z})`, filter: `blur(${blur + (tr === 3 ? interpolate(f, [0, 7], [22, 0], {extrapolateRight: 'clamp'}) : 0)}px) ${s.dark ? 'brightness(0.45)' : ''}`, rotate: tr === 3 && idx > 0 ? `${interpolate(f, [0, 9], [-9, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})}deg` : undefined}}>
       {s.art ? <FreeScene kind={s.art} opt={s.opt} /> : <Img src={staticFile(s.img!)} style={{width: 1280, height: 1920, objectFit: 'cover', marginLeft: -100}} />}
     </AbsoluteFill>
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%)'}} />
+    <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 60%, rgba(0,0,0,${s.art === 'checklist' ? 0.12 : 0.7}) 100%)`}} />
     {s.head && f < 16 && <AbsoluteFill style={{background: '#000', opacity: interpolate(f, [0, 6, 16], [0.55, 0.55, 0], {extrapolateRight: 'clamp'})}} />}
-    {s.head && <div style={{position: 'absolute', top: 175, left: 0, right: 0, textAlign: 'center', transform: `translateY(${interpolate(f, [0, 6, 16], [620, 620, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)})}px) scale(${interpolate(f, [0, 4, 6, 16], [3.2, 2.2, 2.2, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}) rotate(${-3 + (idx % 2) * 6 + Math.sin(f / 9) * 1.5}deg)`}}>
+    {s.head && <div style={{position: 'absolute', top: 175, left: 0, right: 0, textAlign: 'center', transform: `translateY(${interpolate(f, [0, 6, 16], [620, 620, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)})}px) scale(${interpolate(f, [0, 4, 6, 16], idx === 0 ? [1.45, 1.4, 1.4, 1] : [3.2, 2.2, 2.2, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}) rotate(${-3 + (idx % 2) * 6 + Math.sin(f / 9) * 1.5}deg)`}}>
       <span style={{display: 'inline-block', padding: '14px 40px', borderRadius: 26, background: s.headTone === 'red' ? RED : s.headTone === 'green' ? GREEN : YEL,
         color: s.headTone === 'yel' || !s.headTone ? INK : '#fff', fontFamily: S, fontWeight: 900, fontSize: 84, border: '7px solid #000', boxShadow: '0 12px 0 #000'}}>{s.head}</span>
     </div>}
@@ -78,7 +78,16 @@ const SceneView: React.FC<{s: ToonScene; idx: number; host?: boolean}> = ({s, id
         return <div key={i} style={{alignSelf: m.from === 'b' ? 'flex-start' : 'flex-end', transform: `scale(${p})`, transformOrigin: m.from === 'b' ? 'left' : 'right',
           background: m.from === 'b' ? '#fff' : '#DCF8C6', border: '5px solid #000', borderRadius: 28, padding: '16px 26px', fontFamily: S, fontWeight: 800, fontSize: 44, color: INK, boxShadow: '0 8px 0 #000'}}>{m.t}</div>; })}
     </div>}
-    {s.cta && <div style={{position: 'absolute', top: host ? 250 : 360, left: host ? 30 : 60, right: host ? 400 : 60, textAlign: 'center', fontFamily: S}}>
+    {s.cta?.send && <div style={{position: 'absolute', top: 300, left: 50, right: 50, textAlign: 'center', fontFamily: S}}>
+      <div style={{transform: `scale(${pop(f, 0, fps, 9)})`, background: '#fff', border: '8px solid #000', borderRadius: 38, padding: '34px 30px', boxShadow: '0 16px 0 #000', color: INK}}>
+        <div style={{fontSize: 150, lineHeight: 1, transform: `translateX(${Math.sin(f / 7) * 24}px) rotate(${Math.sin(f / 7) * 5}deg)`}}>📤</div>
+        <div style={{fontSize: 66, fontWeight: 900, lineHeight: 1.25, marginTop: 14}}>{s.cta.send}</div></div>
+      <div style={{marginTop: 46, transform: `scale(${pop(f, 42, fps, 8)})`, background: YEL, border: '8px solid #000', borderRadius: 38, padding: '26px 24px', boxShadow: '0 16px 0 #000', color: INK}}>
+        <div style={{fontSize: 54, fontWeight: 900, lineHeight: 1.25}}>💬 {s.cta.q}</div>
+        <div style={{display: 'flex', justifyContent: 'center', gap: 26, marginTop: 24}}>{(s.cta.opts || []).map((o, i) => <div key={i} style={{transform: `scale(${pop(f, 58 + i * 10, fps, 7) * (1 + Math.sin(f / 7 + i * 3) * 0.03)})`, background: i ? RED : GREEN, color: '#fff', border: '6px solid #000', borderRadius: 26, padding: '14px 34px', fontSize: 58, fontWeight: 900, boxShadow: '0 10px 0 #000'}}>{o}</div>)}</div></div>
+      <div style={{marginTop: 46, display: 'inline-block', transform: `scale(${pop(f, 80, fps, 8)})`, background: '#111', color: '#fff', border: `6px solid ${T2.acc}`, borderRadius: 999, padding: '16px 40px', fontSize: 48, fontWeight: 900}}>➕ Follow @couper_ai_in</div>
+    </div>}
+    {s.cta && !s.cta.send && <div style={{position: 'absolute', top: host ? 250 : 360, left: host ? 30 : 60, right: host ? 400 : 60, textAlign: 'center', fontFamily: S}}>
       <div style={{transform: `scale(${pop(f, 4, fps, 8)})`, display: 'inline-block', background: '#fff', border: '8px solid #000', borderRadius: 34, padding: '26px 50px', boxShadow: '0 14px 0 #000'}}>
         <div style={{fontSize: 56, fontWeight: 800, color: INK}}>Comment करो 👇</div>
         <div style={{fontSize: host ? 118 : 150, fontWeight: 900, color: GREEN, lineHeight: 1.05, WebkitTextStroke: '6px #000', paintOrder: 'stroke fill'}}>{s.cta.kw}</div>
@@ -120,7 +129,7 @@ export const Toon: React.FC<ToonProps> = (p) => {
     {p.scenes.map((s, i) => { const d = Math.round(s.dur * 30); const el = <Sequence key={i} from={at} durationInFrames={d}><SceneView s={s} idx={i} host={!!p.presenter} /></Sequence>; at += d; return el; })}
     <div style={{position: 'absolute', top: 0, left: 0, height: 14, width: `${(f / total) * 100}%`, background: th.bar}} />
     <div style={{position: 'absolute', top: p.presenter ? 112 : 40, ...(p.presenter ? {left: 0, right: 0, justifyContent: 'center'} : {right: 40}), display: 'flex', gap: 10}}>
-      {['समस्या', 'Twist', 'हल', 'नतीजा'].map((l, i) => { const on = f / total >= i / 4; return <div key={i} style={{background: on ? th.acc : 'rgba(0,0,0,0.45)', color: on ? '#000' : '#fff', border: '3px solid #000', borderRadius: 999, padding: '6px 16px', fontFamily: S, fontWeight: 800, fontSize: 26, transform: `scale(${on && f / total < (i + 1) / 4 ? 1.12 : 1})`}}>{l}</div>; })}
+      {(p.stages || ['समस्या', 'Twist', 'हल', 'नतीजा']).map((l, i) => { const nS = (p.stages || [1, 2, 3, 4]).length; const on = f / total >= i / nS; return <div key={i} style={{background: on ? th.acc : 'rgba(0,0,0,0.45)', color: on ? '#000' : '#fff', border: '3px solid #000', borderRadius: 999, padding: '6px 16px', fontFamily: S, fontWeight: 800, fontSize: 26, transform: `scale(${on && f / total < (i + 1) / nS ? 1.12 : 1})`}}>{l}</div>; })}
     </div>
     {p.presenter ? <div style={{position: 'absolute', top: 34, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}><div style={{display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(0,0,0,0.72)', border: `3px solid ${th.acc}`, borderRadius: 999, padding: '6px 22px 6px 8px'}}>
       <div style={{width: 50, height: 50, borderRadius: 999, background: th.acc, color: '#000', fontFamily: S, fontWeight: 900, fontSize: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin(f / 18) * 8}deg)`}}>CA</div>

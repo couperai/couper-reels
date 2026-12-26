@@ -387,3 +387,14 @@ Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New 
 ## 26 Dec 19:57
 - In new arts put the owner at y ~1660 (not 1880) so his face stays ABOVE the caption line (y ~1390). New look: mechanic. New art: garage (out = 3 KHAALI bays, in = 3 cars; sign).
 - 109 tests a one-word question (HAAN / NAHI).
+
+## 26 Dec 21:00 – NEW PLAN (Ankit 20:27: "video bhale he kam banao lekin engagement aana cahiye ... log jaise kar rahe hai waise karo, ek cheez pakad ke mat baitho"). OVERRIDES the 5-a-day plan and the 26 Dec hook-pattern rule.
+- ONE strong reel a day at 18:00 IST (IG + FB + YT). Daily hiring and partner reels are PAUSED (tasks disabled, not deleted).
+- Judge by shares + saves + comments, not views. Review after 7 reels (3 Jan).
+- Evidence: own Export reel (15 Dec) 2,972 views, 47 comments, 54 shares, 67 saves, 20.4 s. Competitor @busiman_official: "Website banwane ka paisa dene se pehle ye 4 sawaal" 2,388 likes + 464 comments in 23 h; the same page's story reel 25 likes, stat reel 51, WhatsApp-message reel 67 likes + 51 comments. (Paid boost cannot be ruled out.) Our "customer chala gaya, raat 9:52" stories: up to 1,250 views, ~0 shares, 0 comments.
+- Three formats, rotate, never the same format two days running: (A) paisa bachao checklist = useful even if they never buy from us; (B) funny owner skit about something the VIEWER himself does; (C) sawaal/debate with two easy answers.
+- No pitch, no phone numbers, no keyword + shahar in A/B/C. End = "is dost ko bhejo" + one easy question with 2 tap-size answers + follow. Couper Ai branding stays on screen.
+- One in 7 may be a direct offer reel (Export pattern: foreign buyer + time pressure + 3 badlaav + keyword).
+- Built: r110 (format A). New art: weblock (dir out/off/in), checklist (rows, n, dir in). cta.send + cta.opts = share card. spec "stages" = top chips. First headline now fits on frame 0. Never show a real-looking domain on screen.
+- edges.py prints false hits on dark navy checklist frames: look at the frame, ignore if no strip.
+- Next topics: B 111 "Owner jo khud kehta hai 'kal se pakka'..."; C 112 "Udhaar dena chahiye? HAAN / NAHI"; A 113 "Software lene se pehle 5 chhupe kharche"; A 114 "Social media agency ko paisa dene se pehle"; A 115 "Fake payment screenshot pehchano".

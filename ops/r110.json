@@ -1,0 +1,245 @@
+{
+ "template": "toon",
+ "theme": "yellow",
+ "cover_t": 1.6,
+ "stages": [
+  "धोखा",
+  "4 सवाल",
+  "भेजो"
+ ],
+ "caption": "Website banwane ka paisa dene se pehle ye 4 sawaal zaroor poochna 👇 (SAVE kar lo)\n\nSameer bhai ne ₹40,000 dekar website banwayi. Developer ne phone uthana band kiya… aur website bhi band 😰 Kyunki domain aur login, dono developer ke naam par the.\n\n✅ Paisa dene se pehle poocho:\n1️⃣ Domain kiske naam par hoga? (Aapke naam aur aapki email par hona chahiye) 🌐\n2️⃣ Admin login mujhe kab milega? (Hosting aur website, dono ka) 🔑\n3️⃣ Har saal ka kharcha kitna? (Domain + hosting + maintenance, likhkar) 📅\n4️⃣ Kaam chhoda to code aur data mujhe milega? (Backup ke saath) 📁\n\nJawab WhatsApp par likhwa lo. Jo achha developer hai, wo khushi se likh dega 🤝\n\n🎭 Sameer bhai ki kahani samjhane ke liye udaharan hai.\n\n💬 Aapki website ka domain kiske naam par hai? Comment mein likho: MERE ya PATA NAHI\n📤 Jo dost abhi website ya software banwa raha hai, use ye bhejo\n➕ Follow @couper_ai_in\n🌐 couperai.in\n\n#WebsiteDevelopment #SmallBusinessIndia #BusinessTipsHindi #DomainName #WebDeveloper #DukaanOnline #BusinessOwner #StartupIndia #MSMEIndia #OnlineBusiness #CouperAi",
+ "yt_title": "Website ka paisa dene se pehle ye 4 sawaal poocho ⚠️ #shorts",
+ "scenes": [
+  {
+   "art": "weblock",
+   "opt": {
+    "look": "shopkeeper",
+    "dir": "out"
+   },
+   "head": "₹40,000 गए 😱",
+   "headTone": "red",
+   "move": "in",
+   "cap": "₹40,000 देकर website बनवाई... पर वो website ~उसकी थी ~ही ~नहीं!",
+   "say": "चालीस हज़ार देकर वेबसाइट बनवाई... पर वो वेबसाइट उसकी थी ही नहीं!"
+  },
+  {
+   "art": "weblock",
+   "opt": {
+    "look": "shopkeeper",
+    "dir": "off"
+   },
+   "head": "Website बंद!",
+   "headTone": "red",
+   "move": "left",
+   "cap": "Developer ने phone उठाना बंद किया... और ~website ~भी ~बंद!",
+   "say": "डेवलपर ने फ़ोन उठाना बंद किया... और वेबसाइट भी बंद!",
+   "shake": true,
+   "fx": []
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "look": "shopkeeper",
+    "rows": [
+     {
+      "q": "Domain kiske naam par?",
+      "s": "Aapke naam + email par ho",
+      "ic": "globe"
+     },
+     {
+      "q": "Admin login kab milega?",
+      "s": "Aapke paas, pehle din se",
+      "ic": "key"
+     },
+     {
+      "q": "Har saal ka kharcha?",
+      "s": "Domain, hosting, likhkar",
+      "ic": "cal"
+     },
+     {
+      "q": "Kaam chhoda to code?",
+      "s": "Code + data ka backup mile",
+      "ic": "folder"
+     }
+    ],
+    "n": 0
+   },
+   "head": "4 सवाल पूछो",
+   "headTone": "yel",
+   "move": "in",
+   "cap": "Website हो या software... पैसा देने से पहले ये *चार *सवाल पूछो।",
+   "say": "वेबसाइट हो या सॉफ़्टवेयर... पैसा देने से पहले ये चार सवाल पूछो।"
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "look": "shopkeeper",
+    "rows": [
+     {
+      "q": "Domain kiske naam par?",
+      "s": "Aapke naam + email par ho",
+      "ic": "globe"
+     },
+     {
+      "q": "Admin login kab milega?",
+      "s": "Aapke paas, pehle din se",
+      "ic": "key"
+     },
+     {
+      "q": "Har saal ka kharcha?",
+      "s": "Domain, hosting, likhkar",
+      "ic": "cal"
+     },
+     {
+      "q": "Kaam chhoda to code?",
+      "s": "Code + data ka backup mile",
+      "ic": "folder"
+     }
+    ],
+    "n": 1
+   },
+   "head": "सवाल 1",
+   "headTone": "yel",
+   "move": "in",
+   "cap": "पहला... domain किसके *नाम पर होगा? मेरे, या आपके?",
+   "say": "पहला... डोमेन किसके नाम पर होगा? मेरे, या आपके?"
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "look": "shopkeeper",
+    "rows": [
+     {
+      "q": "Domain kiske naam par?",
+      "s": "Aapke naam + email par ho",
+      "ic": "globe"
+     },
+     {
+      "q": "Admin login kab milega?",
+      "s": "Aapke paas, pehle din se",
+      "ic": "key"
+     },
+     {
+      "q": "Har saal ka kharcha?",
+      "s": "Domain, hosting, likhkar",
+      "ic": "cal"
+     },
+     {
+      "q": "Kaam chhoda to code?",
+      "s": "Code + data ka backup mile",
+      "ic": "folder"
+     }
+    ],
+    "n": 2
+   },
+   "head": "सवाल 2",
+   "headTone": "yel",
+   "move": "out",
+   "cap": "दूसरा... admin *login मुझे *कब मिलेगा?",
+   "say": "दूसरा... एडमिन लॉगिन मुझे कब मिलेगा?"
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "look": "shopkeeper",
+    "rows": [
+     {
+      "q": "Domain kiske naam par?",
+      "s": "Aapke naam + email par ho",
+      "ic": "globe"
+     },
+     {
+      "q": "Admin login kab milega?",
+      "s": "Aapke paas, pehle din se",
+      "ic": "key"
+     },
+     {
+      "q": "Har saal ka kharcha?",
+      "s": "Domain, hosting, likhkar",
+      "ic": "cal"
+     },
+     {
+      "q": "Kaam chhoda to code?",
+      "s": "Code + data ka backup mile",
+      "ic": "folder"
+     }
+    ],
+    "n": 3
+   },
+   "head": "सवाल 3",
+   "headTone": "yel",
+   "move": "in",
+   "cap": "तीसरा... हर साल का *खर्चा कितना है? *लिखकर दो।",
+   "say": "तीसरा... हर साल का ख़र्चा कितना है? लिखकर दो।"
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "look": "shopkeeper",
+    "rows": [
+     {
+      "q": "Domain kiske naam par?",
+      "s": "Aapke naam + email par ho",
+      "ic": "globe"
+     },
+     {
+      "q": "Admin login kab milega?",
+      "s": "Aapke paas, pehle din se",
+      "ic": "key"
+     },
+     {
+      "q": "Har saal ka kharcha?",
+      "s": "Domain, hosting, likhkar",
+      "ic": "cal"
+     },
+     {
+      "q": "Kaam chhoda to code?",
+      "s": "Code + data ka backup mile",
+      "ic": "folder"
+     }
+    ],
+    "n": 4
+   },
+   "head": "सवाल 4",
+   "headTone": "yel",
+   "move": "out",
+   "cap": "चौथा... काम छोड़ा, तो *code और *data मुझे मिलेगा?",
+   "say": "चौथा... काम छोड़ा, तो कोड और डेटा मुझे मिलेगा?"
+  },
+  {
+   "art": "weblock",
+   "opt": {
+    "look": "shopkeeper",
+    "dir": "in"
+   },
+   "head": "चाबी आपके पास ✅",
+   "headTone": "green",
+   "move": "out",
+   "cap": "अच्छा developer ये चारों बातें *खुशी *से लिखकर देगा।",
+   "say": "अच्छा डेवलपर ये चारों बातें ख़ुशी से लिखकर देगा।"
+  },
+  {
+   "art": "checklist",
+   "opt": {
+    "rows": [],
+    "n": 0,
+    "dir": "in",
+    "sign": " "
+   },
+   "dark": true,
+   "move": "in",
+   "cta": {
+    "kw": "",
+    "contacts": [],
+    "send": "जो दोस्त website बनवा रहा है, उसे ये भेजो",
+    "q": "आपका domain किसके नाम पर है?",
+    "opts": [
+     "MERE",
+     "PATA NAHI"
+    ]
+   },
+   "cap": "उसे ये अभी भेजो... और follow करो।",
+   "say": "जो दोस्त वेबसाइट बनवा रहा है, उसे ये अभी भेजो। और बताओ, आपका डोमेन किसके नाम पर है? फ़ॉलो करो।"
+  }
+ ]
+}

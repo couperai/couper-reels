@@ -60,7 +60,7 @@ def toon(S, name, vd, pieces):
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
     props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes, 'theme': S.get('theme', 'yellow'), 'capStyle': S.get('capStyle', 'karaoke')}
     comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk', 'system3d': 'System3D'}.get(S.get('template'), 'Toon')
-    for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette'):
+    for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette', 'stages'):
         if k in S: props[k] = S[k]
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
     gl = '--gl=angle ' if comp == 'System3D' else ''

@@ -18,7 +18,7 @@ export const LOOKS: Record<string, Look> = {
   young: {skin: '#D9A07A', shirt: '#06D6A0', vest: '#073B4C', pants: '#1D3557', hair: '#1b1b1f'},
   hotel: {skin: '#E8A877', shirt: '#FFFFFF', vest: '#7B2CBF', pants: '#222222', hair: '#1b1b1f', moustache: true},
 };
-export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number; time?: string; chat?: {from: 'b' | 'c'; t: string}[]; bars?: {l: string; v: number; tone?: 'gain' | 'loss'}[]; dir?: 'in' | 'out'; left?: string; right?: string};
+export type ArtOpt = {look?: string; sign?: string; cal?: string; calSub?: string; stack?: 'files' | 'boxes'; queue?: number; time?: string; chat?: {from: 'b' | 'c'; t: string}[]; bars?: {l: string; v: number; tone?: 'gain' | 'loss'}[]; dir?: string; left?: string; right?: string; rows?: {q: string; s: string; ic: string}[]; n?: number};
 const looks = (o?: ArtOpt) => LOOKS[o?.look || 'sharma'] || SHARMA;
 
 // Character: origin at feet centre. mood: worry | happy | shock | neutral. arms: angles (deg) for left/right upper arm.
@@ -293,6 +293,64 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {[200, 420, 660, 860].map((x, i) => <g key={i}><ellipse cx={x} cy={1290} rx={80} ry={22} fill="#fff" stroke={OL} strokeWidth={5} /><ellipse cx={x} cy={1282} rx={50} ry={12} fill={['#FFB74D', '#FFF176', '#A1887F', '#FFB74D'][i]} />
         <path d={`M${x - 20},${1250 - (f % 40)} q10,-20 0,-40`} stroke="#fff" strokeWidth={5} fill="none" opacity={i === 2 ? 0 : 0.7} /></g>)}
       <g transform="translate(540,1180)"><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={44} fill="#1E88E5">❄ खाना ठंडा</text></g>
+    </svg>;
+  }
+  if (kind === 'weblock') {
+    // website the owner paid for, but it is not his. dir: out = developer walks off with the key, off = site down, in = owner holds the key
+    const d = opt?.dir as string; const off = d === 'off'; const good = d === 'in';
+    const lk = pop(6, 7); const run = interpolate(f, [0, 120], [0, 90], clamp);
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top={good ? '#1E8F6B' : '#2A1E5C'} bot={good ? '#BDF2D5' : '#F0708A'} />
+      {Array.from({length: 9}, (_, i) => <rect key={i} x={i * 130 - 20} y={1120 - ((i * 71) % 190)} width={122} height={900} fill={good ? '#187A5B' : '#231750'} />)}
+      {Array.from({length: 24}, (_, i) => <rect key={i} x={(i * 130) % 1080 + 16} y={1150 + Math.floor(i / 8) * 70} width={26} height={34} fill={(i * 7 + Math.floor(f / 25)) % 5 ? '#FFD166' : '#4A3B7C'} opacity={0.8} />)}
+      <rect y={1540} width={1080} height={380} fill="#5B4B8A" stroke={OL} strokeWidth={SW} />
+      <g transform="translate(0,20)">
+        <rect x={130} y={350} width={820} height={500} rx={30} fill="#20222B" stroke={OL} strokeWidth={10} />
+        <rect x={158} y={378} width={764} height={444} rx={10} fill={off ? '#E9E9EE' : '#fff'} />
+        <rect x={158} y={378} width={764} height={58} rx={10} fill="#D5D8E2" /><circle cx={190} cy={407} r={11} fill="#FF5F57" /><circle cx={224} cy={407} r={11} fill="#FEBC2E" /><circle cx={258} cy={407} r={11} fill="#28C840" />
+        <rect x={290} y={388} width={600} height={38} rx={19} fill="#fff" /><text x={312} y={416} fontFamily="Poppins" fontWeight={700} fontSize={27} fill="#444">{opt?.sign || 'www.meri-website'}</text>
+        {off ? <g><text x={540} y={600} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={118} fill="#8B0015">BAND</text>
+          <text x={540} y={690} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={48} fill="#444">Website nahi khul rahi</text>
+          <rect x={290} y={728} width={500} height={18} rx={9} fill="#ccc" /><rect x={290} y={728} width={(f * 9) % 500} height={18} rx={9} fill="#8B0015" /></g>
+          : <g><rect x={158} y={436} width={764} height={210} fill="#C97B4A" /><rect x={250} y={520} width={300} height={90} rx={26} fill="#2F6690" stroke={OL} strokeWidth={6} /><rect x={225} y={555} width={350} height={64} rx={20} fill="#3A7CA5" stroke={OL} strokeWidth={6} />
+            <text x={750} y={530} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={52} fill="#fff">SAMEER</text><text x={750} y={585} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={42} fill="#FFE08A">FURNITURE</text>
+            {[0, 1, 2].map(i => <g key={i}><rect x={190 + i * 240} y={670} width={216} height={130} rx={14} fill={['#FFD9A8', '#CDE7F0', '#E3D4F5'][i]} stroke={OL} strokeWidth={5} /><rect x={210 + i * 240} y={756} width={110} height={20} rx={10} fill="#0008" /></g>)}</g>}
+        <path d="M70,850 L1010,850 L1050,905 L30,905 Z" fill="#B8BCC8" stroke={OL} strokeWidth={8} />
+        {!off && <g transform={`translate(540,650) scale(${lk}) rotate(${Math.sin(f / 7) * 4})`}>
+          <path d={good ? 'M-62,-40 v-60 a62,62 0 0 1 120,-20' : 'M-62,-40 v-60 a62,62 0 0 1 124,0 v60'} fill="none" stroke={OL} strokeWidth={46} /><path d={good ? 'M-62,-40 v-60 a62,62 0 0 1 120,-20' : 'M-62,-40 v-60 a62,62 0 0 1 124,0 v60'} fill="none" stroke="#DDE1EA" strokeWidth={28} />
+          <rect x={-120} y={-50} width={240} height={180} rx={28} fill={good ? '#12B76A' : '#FFC300'} stroke={OL} strokeWidth={10} /><circle cy={28} r={24} fill={OL} /><rect x={-10} y={30} width={20} height={54} rx={8} fill={OL} /></g>}
+      </g>
+      <Person x={300} y={1690} s={0.92} look={H} mood={good ? 'happy' : off ? 'worry' : 'shock'} armL={good ? 120 : 30} armR={good ? -120 : off ? -20 : -70} hold={off ? 'phone' : null} />
+      {!off && !good && <g transform={`translate(${run},0)`}><Person x={690} y={1690} s={0.86} look={LOOKS.young} mood="happy" walk armR={-70} armL={20} hold={null} />
+        <g transform={`translate(835,1130) rotate(${-20 + Math.sin(f / 4) * 12})`}><circle r={44} fill="none" stroke={OL} strokeWidth={34} /><circle r={44} fill="none" stroke="#FFD600" strokeWidth={18} /><path d="M40,0 h110 v34 M112,0 v28" fill="none" stroke={OL} strokeWidth={32} /><path d="M40,0 h110 v34 M112,0 v28" fill="none" stroke="#FFD600" strokeWidth={16} /></g></g>}
+      {off && <g transform={`translate(760,1140) scale(${pop(14, 8)}) rotate(4)`}><rect x={-230} y={-110} width={460} height={210} rx={34} fill="#fff" stroke={OL} strokeWidth={8} /><text y={-30} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={50} fill={OL}>Developer</text><text y={46} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={54} fill="#8B0015">17 call, 0 jawab</text></g>}
+      {good && <g transform={`translate(560,1090) scale(${pop(8, 8)}) rotate(${-14 + Math.sin(f / 9) * 8})`}><circle r={60} fill="none" stroke={OL} strokeWidth={44} /><circle r={60} fill="none" stroke="#FFD600" strokeWidth={24} /><path d="M56,0 h190 v52 M190,0 v44" fill="none" stroke={OL} strokeWidth={42} /><path d="M56,0 h190 v52 M190,0 v44" fill="none" stroke="#FFD600" strokeWidth={22} /></g>}
+    </svg>;
+  }
+  if (kind === 'checklist') {
+    // one big paper that fills up row by row. opt.rows = all rows, opt.n = rows visible, last one is new (n 0 = empty list)
+    const rows = opt?.rows || []; const n = opt?.n ?? rows.length; const all = opt?.dir === 'in';
+    const ic = (k: string) => k === 'globe' ? <g fill="none" stroke={OL} strokeWidth={6}><circle r={36} fill="#8FD3FF" /><ellipse rx={16} ry={36} /><path d="M-36,0 h72 M-30,-18 h60 M-30,18 h60" /></g>
+      : k === 'key' ? <g><circle cx={-16} r={20} fill="none" stroke={OL} strokeWidth={18} /><circle cx={-16} r={20} fill="none" stroke="#FFD600" strokeWidth={8} /><path d="M6,0 h38 v16 M28,0 v14" fill="none" stroke={OL} strokeWidth={14} /></g>
+      : k === 'cal' ? <g><rect x={-34} y={-32} width={68} height={66} rx={8} fill="#fff" stroke={OL} strokeWidth={6} /><rect x={-34} y={-32} width={68} height={22} fill="#D7263D" stroke={OL} strokeWidth={6} /><text y={26} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={34} fill={OL}>₹</text></g>
+      : <g><path d="M-38,-26 h26 l10,12 h40 v46 h-76 Z" fill="#FFB703" stroke={OL} strokeWidth={6} strokeLinejoin="round" /><path d="M-14,10 l-10,8 l10,8 M14,10 l10,8 l-10,8" fill="none" stroke={OL} strokeWidth={5} /></g>;
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={all ? '#0F7B53' : '#1B2A6B'} />
+      {Array.from({length: 14}, (_, i) => <path key={i} d={`M${-200 + i * 120 + (f * 0.8) % 120},0 l-500,1920`} stroke={all ? '#13895D' : '#22347F'} strokeWidth={46} />)}
+      <g transform={`rotate(${Math.sin(f / 26) * 0.6},540,900)`}>
+        <rect x={104} y={376} width={900} height={930} rx={26} fill="#0006" /><rect x={90} y={356} width={900} height={930} rx={26} fill="#FFFDF3" stroke={OL} strokeWidth={9} />
+        <rect x={400} y={322} width={280} height={74} rx={20} fill="#9AA3B5" stroke={OL} strokeWidth={8} /><circle cx={540} cy={350} r={14} fill={OL} />
+        <text x={540} y={468} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={58} fill={OL}>{opt?.sign || 'PAISA DENE SE PEHLE'}</text>
+        <path d="M140,496 h800" stroke={OL} strokeWidth={6} strokeDasharray="18 12" />
+        {rows.map((r, i) => { const vis = i < n; const nw = !all && i === n - 1; const p = nw ? pop(5, 9) : 1; const y = 596 + i * 178; const c = ['#FF8FAB', '#80ED99', '#FFD166', '#90DBF4'][i % 4];
+          return <g key={i} transform={`translate(540,${y}) scale(${nw ? 0.7 + p * 0.3 + Math.sin(f / 8) * 0.008 : 1})`}>
+            <rect x={-415} y={-76} width={830} height={154} rx={26} fill={vis ? (nw || all ? c : '#EDEBE1') : '#F4F1E6'} stroke={vis ? OL : '#C9C4B3'} strokeWidth={vis ? 7 : 5} strokeDasharray={vis ? undefined : '16 14'} />
+            {vis ? <><g transform="translate(-350,0)">{ic(r.ic)}</g><text x={-280} y={0} fontFamily="Poppins" fontWeight={900} fontSize={46} fill={OL}>{r.q}</text><text x={-280} y={50} fontFamily="Poppins" fontWeight={700} fontSize={35} fill="#333">{r.s}</text>
+              {(all || !nw) && <g transform={`translate(384,-52) scale(${all ? pop(4 + i * 6, 8) : 1})`}><circle r={34} fill="#12B76A" stroke={OL} strokeWidth={6} /><path d="M-15,1 l11,12 l20,-24" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" /></g>}</>
+              : <text y={22} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={66} fill="#B9B3A0">{i + 1}. ???</text>}
+          </g>; })}
+      </g>
+      {rows.length > 0 && <Person x={540} y={2235} s={1} look={H} mood={all ? 'happy' : 'neutral'} talk armL={-150 + Math.sin(f / 9) * 8} armR={30} hold={null} />}
     </svg>;
   }
   if (kind === 'chatfull') {

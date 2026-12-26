@@ -458,6 +458,23 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {!full && <Person x={560} y={1900} s={0.8} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-120} hold="phone" />}
     </svg>;
   }
+  if (kind === 'station') {
+    const mv = Math.max(0, f - 40) * 0.9; const ma: Look = {skin: '#D9A07A', saree: '#C1121F', hair: OL};
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top="#1A2350" bot="#6C67AE" />
+      {Array.from({length: 26}, (_, i) => <circle key={i} cx={(i * 173) % 1080} cy={420 + ((i * 97) % 300)} r={3 + (i % 3)} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))} />)}
+      <g transform={`translate(${-mv},0)`}><rect x={-200} y={900} width={2400} height={420} rx={30} fill="#2F6DB5" stroke={OL} strokeWidth={SW + 2} /><rect x={-200} y={1160} width={2400} height={46} fill="#FFD166" stroke={OL} strokeWidth={5} /><rect x={-200} y={870} width={2400} height={44} rx={16} fill="#8FA3B8" stroke={OL} strokeWidth={6} />
+        {Array.from({length: 10}, (_, i) => <g key={i}><rect x={-140 + i * 230} y={965} width={i % 4 === 2 ? 110 : 160} height={i % 4 === 2 ? 340 : 140} rx={14} fill={i % 4 === 2 ? '#1D3F6E' : '#FFE9A8'} stroke={OL} strokeWidth={6} />{i % 4 !== 2 && <path d={`M${-140 + i * 230},1012 h160 M${-140 + i * 230},1058 h160`} stroke={OL} strokeWidth={5} />}</g>)}</g>
+      <path d="M-20,640 L1100,560 L1100,625 L-20,705 Z" fill="#7C8AA5" stroke={OL} strokeWidth={SW} />{[70, 1000].map((x) => <rect key={x} x={x} y={640} width={34} height={820} fill="#5C6784" stroke={OL} strokeWidth={6} />)}
+      <g transform={`translate(400,720) rotate(${Math.sin(f / 22) * 0.8})`}><path d="M40,-60 V0 M360,-90 V0" stroke={OL} strokeWidth={8} /><rect width={400} height={118} rx={10} fill="#FFD60A" stroke={OL} strokeWidth={SW} /><text x={200} y={78} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={opt?.sign && opt.sign.length > 9 ? 46 : 56} fill={OL}>{opt?.sign || 'STATION'}</text></g>
+      <g transform="translate(230,790)"><path d="M0,-100 V-80" stroke={OL} strokeWidth={8} /><circle r={78} fill="#fff" stroke={OL} strokeWidth={SW} /><text y={17} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={46} fill={OL}>{opt?.time || '11:05'}</text></g>
+      <rect y={1400} width={1080} height={520} fill="#B9AEB8" stroke={OL} strokeWidth={SW} /><rect y={1400} width={1080} height={34} fill="#FFD60A" stroke={OL} strokeWidth={5} />
+      {Array.from({length: 6}, (_, i) => <path key={i} d={`M${i * 216 + 40},1434 L${i * 300 - 180},1920`} stroke="#9A8F9C" strokeWidth={5} />)}
+      <Person x={730} y={1830} s={0.86} mood="worry" look={ma} armL={-150 + Math.sin(f / 6) * 14} armR={20} />
+      <Person x={360} y={1850} s={0.94} mood="worry" talk look={H} armL={16} armR={-130 + Math.sin(f / 7) * 10} />
+      <g transform="translate(180,1700)"><rect x={-70} y={-20} width={140} height={170} rx={16} fill="#C1440E" stroke={OL} strokeWidth={SW} /><path d="M-30,-20 V-52 H30 V-20 M-70,40 H70" stroke={OL} strokeWidth={9} fill="none" /></g>
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

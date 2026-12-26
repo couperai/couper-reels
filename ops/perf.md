@@ -154,3 +154,7 @@ Reel106 test: only 7 scenes (37 s), twist at ~9 s, hook = many message bubbles o
 | H13 | 10:00 | 144 | 40.5% | 10.0 s | CV counter |
 YT: 105 222, 104 127, 106 126. S1 long: 1 view in 12 h.
 LESSON: the 25 Dec "night slot is better" guess was WRONG (106 at 20:30 got 153). Winners 102/103/105 share the hook: one calm wide picture of empty things, exact night time, one customer lost by morning. Avoid cluttered moving text over the face on frame 0.
+
+## 26 Dec 17:22 (IG collected 14:21)
+107 Manali (07:30): 1,251 in 7 h, skip 29.2%, 12.2 s, YT 231 -> HOOK PATTERN CONFIRMED (also in a morning slot). 105: 1,248 / 29.8%. 106: 156 / 37.3%. Hire14: 148 / 42.3% (hiring stays ~150 even with the night hook). P08: no data yet.
+Next weak point: views come, but almost no comments/shares/saves. Test easier comment ask and stronger save list.

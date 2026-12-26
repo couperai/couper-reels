@@ -380,3 +380,6 @@ Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New 
 - "HTTP 402" after a build is usually NOT the voice: Gemini worked, the scene cut failed and the Sarvam fallback has no credits. voice.py now stops with CUT_FAILED; then list silences, write v_<Name>/cuts.json (n-1 times, always inside real silence) and rebuild. full.wav is reused, no new voice call.
 - LOOKS: teacher = woman. Check that the character fits the name (Rohit, Neha...). New art: desks (out = KHAALI, in = DEMO).
 - After a failed build delete /tmp preview files, old pictures can be shown by mistake.
+
+## 26 Dec 17:27
+- Hook pattern confirmed twice (105, 107: 1,250 views each). New art: lab (out = KHAALI tubes, in = filled; time). Vary the twist: 108 = 'kaam ho chuka tha, bas batana reh gaya'.

@@ -492,6 +492,23 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {on && <Person x={760} y={1880} s={0.92} mood="happy" look={{skin: '#C98B5E', shirt: '#fff', vest: '#264653', pants: '#222', hair: OL, glasses: true}} armL={92} armR={-140 + Math.sin(f / 5) * 12} />}
     </svg>;
   }
+  if (kind === 'lab') {
+    const on = opt?.dir === 'in'; const cols = ['#D7263D', '#F4A261', '#D7263D', '#E9C46A', '#D7263D', '#F4A261'];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={on ? '#D6F1F5' : '#2C3A64'} />
+      {Array.from({length: 8}, (_, r) => <path key={r} d={`M0,${430 + r * 125} H1080`} stroke={on ? '#B5DDE4' : '#36467A'} strokeWidth={5} />)}{Array.from({length: 9}, (_, c) => <path key={c} d={`M${c * 135},300 V1400`} stroke={on ? '#B5DDE4' : '#36467A'} strokeWidth={5} />)}
+      <rect x={60} y={500} width={280} height={250} rx={12} fill={on ? '#8FDBFA' : '#121A3E'} stroke={OL} strokeWidth={SW} /><path d="M200,500 V750 M60,625 H340" stroke={OL} strokeWidth={8} /><circle cx={275} cy={560} r={32} fill={on ? '#FFD93D' : '#FFF6D5'} stroke={OL} strokeWidth={5} />
+      <g transform="translate(885,600)"><circle r={92} fill="#fff" stroke={OL} strokeWidth={SW} /><text y={18} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={50} fill={OL}>{opt?.time || '10:17'}</text></g>
+      <rect x={90} y={870} width={900} height={64} rx={12} fill="#A46A3C" stroke={OL} strokeWidth={SW} /><rect x={90} y={1130} width={900} height={70} rx={12} fill="#A46A3C" stroke={OL} strokeWidth={SW} /><rect x={104} y={925} width={26} height={215} fill="#7A4A2A" stroke={OL} strokeWidth={5} /><rect x={950} y={925} width={26} height={215} fill="#7A4A2A" stroke={OL} strokeWidth={5} />
+      {cols.map((c, i) => { const x = 200 + i * 136; const h = on ? 170 * pop(4 + i * 3, 13) : 0; return <g key={i} transform={`translate(${x},0)`}>
+        <path d="M-32,800 V1080 Q-32,1120 0,1120 Q32,1120 32,1080 V800 Z" fill={on ? '#F3FCFF' : '#8FA0CC'} fillOpacity={0.75} stroke={OL} strokeWidth={7} />
+        {on && <path d={`M-28,${1112 - h} V1080 Q-28,1116 0,1116 Q28,1116 28,1080 V${1112 - h} Z`} fill={c} />}<rect x={-42} y={778} width={84} height={34} rx={8} fill={on ? '#12B76A' : '#B00020'} stroke={OL} strokeWidth={6} />
+        {!on && <g transform={`translate(0,985) rotate(${Math.sin(f / 13 + i) * 3})`}><rect x={-60} y={-24} width={120} height={50} rx={8} fill="#B00020" stroke={OL} strokeWidth={5} /><text y={13} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={30} fill="#fff">KHAALI</text></g>}</g>; })}
+      <rect y={1400} width={1080} height={520} fill={on ? '#BFD5DB' : '#4C5680'} stroke={OL} strokeWidth={SW} />
+      {on && <Person x={770} y={1880} s={0.88} mood="happy" look={{skin: '#C98B5E', saree: '#2A9D8F', hair: OL}} armL={-120 + Math.sin(f / 5) * 12} armR={24} />}
+      <Person x={on ? 340 : 540} y={1885} s={0.92} mood={on ? 'happy' : 'worry'} talk look={H} armL={on ? 20 : -140 + Math.sin(f / 7) * 8} armR={on ? -110 : -120} hold="phone" />
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

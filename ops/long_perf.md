@@ -71,3 +71,5 @@ rEKni 35, 1n 12 (+0), tgbs 6 (+1), p87 2 (+0), Nyj 1 (+0), h5k 2 (64 h), C0 1 (+
 
 ## Daily check 26 Dec 10:20
 Windsor quota empty until 13:30, vidIQ 6 credits: only S1 readable (1 view, 16 h; too new to swap). kF29 was 0 views at 40 h, never swapped -> v2 ready (wedding card vs ₹18,000), apply 14:50 after re-reading its views (skip if >= 10). h5k swapped 25 Dec 14:51, next look 27 Dec.
+- 26 Dec 14:52 kF29BJQfldM (Poster post 43): 0 views at 69 h -> thumb v2 + new title applied. Description + 15 tags were already set. Next look 28 Dec.
+- Views without Windsor/vidIQ: Poster post_stats works for long videos posted through Poster (43 = L8, 83 = S1). vidIQ has 1 credit left until 19 Jan: do not use it.

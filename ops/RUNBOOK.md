@@ -383,3 +383,7 @@ Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New 
 
 ## 26 Dec 17:27
 - Hook pattern confirmed twice (105, 107: 1,250 views each). New art: lab (out = KHAALI tubes, in = filled; time). Vary the twist: 108 = 'kaam ho chuka tha, bas batana reh gaya'.
+
+## 26 Dec 19:57
+- In new arts put the owner at y ~1660 (not 1880) so his face stays ABOVE the caption line (y ~1390). New look: mechanic. New art: garage (out = 3 KHAALI bays, in = 3 cars; sign).
+- 109 tests a one-word question (HAAN / NAHI).

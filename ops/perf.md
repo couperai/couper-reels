@@ -158,3 +158,7 @@ LESSON: the 25 Dec "night slot is better" guess was WRONG (106 at 20:30 got 153)
 ## 26 Dec 17:22 (IG collected 14:21)
 107 Manali (07:30): 1,251 in 7 h, skip 29.2%, 12.2 s, YT 231 -> HOOK PATTERN CONFIRMED (also in a morning slot). 105: 1,248 / 29.8%. 106: 156 / 37.3%. Hire14: 148 / 42.3% (hiring stays ~150 even with the night hook). P08: no data yet.
 Next weak point: views come, but almost no comments/shares/saves. Test easier comment ask and stronger save list.
+
+## 26 Dec 19:52 (IG collected 18:01)
+107: 1,251 (flat since 14:21), YT 322. P08: 225 in 4 h, 39.8% skip, 5 likes, 1 share = best partner reel so far (P07 152). 108: no data yet.
+The three hook-pattern reels all stop at ~1,250: next push needs saves/shares/comments. 109 test: one-word question HAAN/NAHI, owner's face above the caption line.

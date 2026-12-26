@@ -433,6 +433,31 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       {!good && Array.from({length: 11}, (_, i) => { const p = ((f * 1.6 + i * 34) % 374) / 374; const x = [40, 640, 330, 700, 60, 420, 690, 30, 560, 250, 650][i]; const hot = i === 5; return <g key={i} transform={`translate(${x},${1500 - p * 1180}) rotate(${Math.sin(f / 13 + i * 2) * 5})`}><rect width={hot ? 400 : 350} height={92} rx={24} fill={hot ? '#FF5D8F' : '#fff'} stroke={OL} strokeWidth={6} /><text x={hot ? 200 : 175} y={60} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={hot ? 42 : 40} fill={hot ? '#fff' : OL}>{hot ? 'Haar dikhao 💍' : 'Aaj ka rate? 🪙'}</text></g>; })}
     </svg>;
   }
+  if (kind === 'bus') {
+    const full = opt?.dir === 'in'; const rock = Math.sin(f / (full ? 3 : 14)) * (full ? 5 : 2); const road = full ? (f * 16) % 240 : 0;
+    const heads = ['#E8A877', '#C98B5E', '#E0AC85', '#D9A07A', '#C98B5E', '#E8A877']; const hair = [OL, '#5C4033', OL, '#7A7A7A', OL, '#5C4033'];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <Sky top={full ? '#7FD3F7' : '#1E2A56'} bot={full ? '#E3F6FF' : '#7A74B8'} />
+      {!full && Array.from({length: 30}, (_, i) => <circle key={i} cx={(i * 173) % 1080} cy={320 + ((i * 97) % 360)} r={3 + (i % 3)} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(f / 15 + i))} />)}
+      <circle cx={900} cy={440} r={66} fill={full ? '#FFD93D' : '#FFF6D5'} stroke={OL} strokeWidth={5} />
+      <path d="M-50,1010 L230,590 L420,840 L610,540 L860,850 L1130,640 L1130,1300 L-50,1300 Z" fill={full ? '#78909C' : '#3C4678'} stroke={OL} strokeWidth={SW} strokeLinejoin="round" />
+      <path d="M230,590 L292,690 L240,672 L190,712 L176,672 Z M610,540 L690,640 L630,622 L570,668 L546,620 Z" fill="#fff" stroke={OL} strokeWidth={5} />
+      {[60, 330, 700, 1010].map((x, i) => <path key={i} d={`M${x - 70},1230 L${x},1010 L${x + 70},1230 Z`} fill={full ? '#2E8B57' : '#26506B'} stroke={OL} strokeWidth={6} />)}
+      <rect y={1220} width={1080} height={120} fill={full ? '#8BC34A' : '#3F6A58'} stroke={OL} strokeWidth={SW} /><rect y={1330} width={1080} height={590} fill="#4B4F5C" stroke={OL} strokeWidth={SW} />
+      {Array.from({length: 7}, (_, i) => <rect key={i} x={i * 240 - road - 60} y={1590} width={130} height={20} rx={6} fill="#FFE066" />)}
+      <g transform={`translate(0,${rock})`}>
+        <rect x={50} y={930} width={980} height={440} rx={56} fill="#FF8C42" stroke={OL} strokeWidth={SW + 2} /><rect x={50} y={1180} width={980} height={70} fill="#fff" stroke={OL} strokeWidth={6} />
+        {full ? <g><rect x={150} y={840} width={190} height={92} rx={14} fill="#2A9D8F" stroke={OL} strokeWidth={6} /><rect x={370} y={860} width={150} height={72} rx={14} fill="#E63946" stroke={OL} strokeWidth={6} /><rect x={560} y={834} width={210} height={98} rx={14} fill="#457B9D" stroke={OL} strokeWidth={6} /></g> : null}
+        {heads.map((c, i) => { const x = 92 + i * 141; const p = full ? pop(4 + i * 3, 11) : 1; return <g key={i}><rect x={x} y={985} width={124} height={150} rx={18} fill={full ? '#CDEFFB' : '#1B2147'} stroke={OL} strokeWidth={6} />
+          {full ? <g transform={`translate(${x + 62},${1082 + Math.sin(f / 5 + i) * 4}) scale(${p})`}><ellipse rx={36} ry={42} fill={c} stroke={OL} strokeWidth={5} /><path d="M-37,-6 Q-40,-50 0,-50 Q40,-50 37,-6 Q20,-28 0,-28 Q-20,-28 -37,-6" fill={hair[i]} /><circle cx={-13} cy={0} r={4} fill={OL} /><circle cx={13} cy={0} r={4} fill={OL} /><path d="M-15,14 Q0,34 15,14 Z" fill="#fff" stroke={OL} strokeWidth={4} /></g>
+            : <g transform={`translate(${x + 62},1062) rotate(${Math.sin(f / 12 + i) * 3})`}><rect x={-58} y={-24} width={116} height={48} rx={8} fill="#B00020" stroke={OL} strokeWidth={4} /><text y={13} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={29} fill="#fff">KHAALI</text></g>}</g>; })}
+        <rect x={948} y={985} width={70} height={200} rx={14} fill={full ? '#CDEFFB' : '#1B2147'} stroke={OL} strokeWidth={6} /><circle cx={1004} cy={1300} r={20} fill="#FFF59D" stroke={OL} strokeWidth={5} />
+        <text x={470} y={1232} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={48} fill={OL}>{opt?.sign || 'MANALI TOUR'}</text>
+        {[230, 800].map((x, i) => <g key={i} transform={`translate(${x},1370) rotate(${full ? f * 22 : 0})`}><circle r={74} fill="#22252E" stroke={OL} strokeWidth={6} /><circle r={36} fill="#CBD5E1" stroke={OL} strokeWidth={5} /><path d="M-30,0 H30 M0,-30 V30" stroke={OL} strokeWidth={7} /></g>)}
+      </g>
+      {!full && <Person x={560} y={1900} s={0.8} mood="worry" talk look={H} armL={-140 + Math.sin(f / 7) * 8} armR={-120} hold="phone" />}
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

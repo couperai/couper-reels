@@ -22,11 +22,13 @@ def sfx(outd):
     sh(f'ffmpeg -y -f lavfi -i "anoisesrc=d=0.45:c=pink:a=0.5" -af "highpass=f=600,lowpass=f=5000,afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.25,volume=0.35" -ar 24000 {outd}/whoosh.wav')
     sh(f'ffmpeg -y -f lavfi -i "sine=f=110:d=90" -f lavfi -i "sine=f=164.8:d=90" -f lavfi -i "sine=f=220:d=90" -filter_complex "[0][1][2]amix=inputs=3,volume=0.6,tremolo=f=2:d=0.3,lowpass=f=900" -ar 24000 {outd}/bed.wav')
 
+def s0(S, i): return not S['scenes'][i].get('end')
+
 def toon(S, name, vd, pieces):
     # FREE Toon template (default since 19 Dec): code-drawn cartoon scenes, upbeat bed, whoosh+pop per cut
     T = '/home/claude/toon'
     d = [round(LEAD + p['dur'] + 0.25, 2) for p in pieces]
-    if S['scenes'][-1].get('cta') or S['scenes'][-1].get('kind') == 'end': d[-1] = max(d[-1] + 1.2, 4.2)
+    if S['scenes'][-1].get('cta') or S['scenes'][-1].get('kind') == 'end' or S['scenes'][-1].get('end'): d[-1] = max(d[-1] + 1.2, 4.2)
     scenes = []
     import wave, numpy as np
     for i, (s, du) in enumerate(zip(S['scenes'], d)):
@@ -40,13 +42,16 @@ def toon(S, name, vd, pieces):
         except Exception as e:
             pass
         scenes.append(s2)
-    tot = sum(d); ins = [f'-i {T}/drums.wav', f'-i {T}/bass.wav']; flt = [f'[0]atrim=0:{tot:.2f},volume=0.22[d]', f'[1]atrim=0:{tot:.2f},volume=0.18[b]']; mix = ['[d]', '[b]']; k = 2; at = 0
+    tot = sum(d); bd = {'kathputli': ('folk.wav', 0.30), 'doodle': ('uke.wav', 0.30)}.get(S.get('template')); ins = [f'-i {T}/' + (bd[0] if bd else 'drums.wav'), f'-i {T}/bass.wav']; flt = [f'[0]atrim=0:{tot:.2f},volume={bd[1] if bd else 0.22}[d]', f'[1]atrim=0:{tot:.2f},volume={0 if bd else 0.18}[b]']; mix = ['[d]', '[b]']; k = 2; at = 0
     for i, du in enumerate(d):
         ins.append(f'-i {vd}/p{i}.wav'); flt.append(f'[{k}]adelay={int((at + 0.1) * 1000)}:all=1,volume=1.7[v{i}]'); mix.append(f'[v{i}]'); k += 1
         if i: ins.append(f'-i {T}/whoosh.wav'); flt.append(f'[{k}]adelay={int(max(0, at - 0.25) * 1000)}:all=1,volume=0.6[w{i}]'); mix.append(f'[w{i}]'); k += 1
         ins.append(f'-i {T}/pop.wav'); flt.append(f'[{k}]adelay={int((at + 0.15) * 1000)}:all=1[p{i}]'); mix.append(f'[p{i}]'); k += 1
         for j, tt in enumerate((0.7, 1.3)):  # 23 Dec: extra pops as graphics build
             ins.append(f'-i {T}/pop.wav'); flt.append(f'[{k}]adelay={int((at + tt) * 1000)}:all=1,volume=0.45[q{i}_{j}]'); mix.append(f'[q{i}_{j}]'); k += 1
+        if S.get('template') == 'doodle' and s0(S, i):  # pen scratch while drawing
+            for tt in (0.35, 1.0, 1.7):
+                ins.append(f'-i {T}/scratch.wav'); flt.append(f'[{k}]adelay={int((at + tt) * 1000)}:all=1,volume=0.16[sc{i}_{int(tt*100)}]'); mix.append(f'[sc{i}_{int(tt*100)}]'); k += 1
         if i == 0:  # 23 Dec: impact on frame 0 for the hook
             for nm in ('kick', 'clap'):
                 ins.append(f'-i {T}/{nm}.wav'); flt.append(f'[{k}]volume=1.1[h{nm}]'); mix.append(f'[h{nm}]'); k += 1
@@ -59,8 +64,8 @@ def toon(S, name, vd, pieces):
     open(f'{vd}/mix.txt', 'w').write(';'.join(flt) + ';' + ''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,afade=t=out:st={tot - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[o]')
     sh(f'ffmpeg -y {" ".join(ins)} -filter_complex_script {vd}/mix.txt -map "[o]" -t {tot:.2f} -c:a aac -b:a 192k {vd}/mix.m4a')
     props = {'brand': S.get('brand', 'COUPER AI'), 'scenes': scenes, 'theme': S.get('theme', 'yellow'), 'capStyle': S.get('capStyle', 'karaoke')}
-    comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk', 'system3d': 'System3D'}.get(S.get('template'), 'Toon')
-    for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette', 'stages'):
+    comp = {'explain': 'Explain', 'kinetic': 'Kinetic', 'desk': 'Desk', 'system3d': 'System3D', 'doodle': 'Doodle', 'kathputli': 'Kathputli'}.get(S.get('template'), 'Toon')
+    for k in ('handle', 'chip', 'look', 'accent', 'presenter', 'palette', 'stages', 'show'):
         if k in S: props[k] = S[k]
     json.dump(props, open(f'{vd}/props.json', 'w'), ensure_ascii=False)
     gl = '--gl=angle ' if comp == 'System3D' else ''
@@ -87,7 +92,7 @@ def main(spec_path, name):
     os.makedirs(vd, exist_ok=True); open(f'{vd}/say.md5', 'w').write(hv)
     pieces = voice.main(spec_path, vd) or json.load(open(f'{vd}/pieces.json'))
     pieces = json.load(open(f'{vd}/pieces.json'))
-    if S.get('template') in ('toon', 'explain', 'kinetic', 'desk', 'system3d'):
+    if S.get('template') in ('toon', 'explain', 'kinetic', 'desk', 'system3d', 'doodle', 'kathputli'):
         return toon(S, name, vd, pieces)
     sfx(vd)
     t = 0.0; inputs = []; filt = []; scenes = []

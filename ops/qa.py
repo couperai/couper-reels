@@ -51,6 +51,10 @@ def main(spec, name):
     if tags < 8: bad.append(f'caption needs 8+ hashtags ({tags})')
     if 'Comment' not in cap and 'comment' not in cap and 'DM karo' not in cap: bad.append('caption missing Comment KEYWORD CTA')
     if '₹' in blob is False: pass
+    lg = '/home/claude/auto/style_log.json'  # 26 Dec: never the same animation style twice in a row
+    if os.path.exists(lg):
+        L = [x for x in json.load(open(lg)) if x['name'] != name]; st = S.get('style') or S.get('template')
+        if L and L[-1]['style'] == st: bad.append(f'same animation style as the previous reel ({st}): pick another')
     print('PASS' if not bad else 'PROBLEMS:\n- ' + '\n- '.join(bad))
     sys.exit(1 if bad else 0)
 

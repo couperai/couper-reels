@@ -9,6 +9,9 @@ import {Desk, DThumb, dFrames} from './auto/Desk';
 import {System3D, s3Frames} from './auto/System3D';
 import {Kinetic, kFrames, KProps, KThumb} from './auto/Kinetic';
 
+import {Doodle, doodleFrames} from './auto/Doodle';
+import {Kathputli, kathFrames} from './auto/Kathputli';
+
 const demo: ReelProps = {accent: '#F26B1D', handle: 'Couper Ai', scenes: [
   {type: 'coins', dur: 75, chap: 'DENTAL CLINIC · USA', tag: 'DENTAL CLINIC · USA', icon: '🦷', big: '$4,800', sub: 'har mahine gayab', cap: 'हर महीने चार हज़ार आठ सौ डॉलर गायब... क्यों?'},
   {type: 'call', dur: 75, chap: 'PROBLEM', name: 'Mrs. Patel', status: 'Missed call ×3', cap: 'मिसेज़ पटेल ने तीन बार फ़ोन किया... किसी ने नहीं उठाया।'},
@@ -24,6 +27,8 @@ const ldemo: LongProps = {title: 'Demo', scenes: [{...(demo.scenes[0] as any), h
 
 export const RemotionRoot: React.FC = () => (
   <>
+  <Composition id="Doodle" component={Doodle as any} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{scenes: []} as any} calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, doodleFrames(props))})} />
+  <Composition id="Kathputli" component={Kathputli as any} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{scenes: []} as any} calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, kathFrames(props))})} />
   <Composition id="System3D" component={System3D as any} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{scenes: []} as any} calculateMetadata={({props}: any) => ({durationInFrames: s3Frames(props)})} />
   <Composition id="LongAuto" component={LongAuto as any} width={1920} height={1080} fps={30}
     durationInFrames={longFrames(ldemo)} defaultProps={ldemo}

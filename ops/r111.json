@@ -1,0 +1,181 @@
+{
+ "template": "kathputli",
+ "style": "kathputli",
+ "cover_t": 4.2,
+ "show": "कल से पक्का",
+ "caption": "Har dukaan mein ek \"kal se pakka\" wale seth ji hote hain 😂 (Aap to nahi?)\n\n🎭 Online dukaan? Kal se pakka.\n📞 Customer ko callback? Kal se pakka.\n📒 Udhaar ka message? Kal se pakka.\nAur dekhte dekhte… December aa gaya! 🗓️\n\n😅 Sach batao, aapka kaunsa kaam \"kal se pakka\" par atka hai? Comment mein likh do 👇\n💡 Chhota tareeka: aaj sirf EK kaam chuno, 10 minute ka timer lagao, aur abhi shuru karo.\n\n📤 Us dost ko bhejo jo roz yahi bolta hai\n❤️ Hansi aayi to like | ➕ Follow @couper_ai_in\n🌐 couperai.in\n\n#KalSePakka #DukaandarLife #BusinessComedy #SmallBusinessIndia #BusinessOwnerLife #HindiComedy #DesiComedy #NewYear2027 #Kathputli #OfficeHumour #CouperAi",
+ "yt_title": "Kal se pakka! 😂 Har dukaandar ki kahani #shorts",
+ "scenes": [
+  {
+   "bd": "din",
+   "pups": [
+    {
+     "who": "seth",
+     "x": 540,
+     "mood": "happy",
+     "talk": true,
+     "pose": "cheer",
+     "s": 0.86
+    }
+   ],
+   "card": {
+    "t": "ये आप तो नहीं? 😂"
+   },
+   "cap": "मिलिए, भारत के सबसे busy सेठ जी से... नाम है, *कल *से *पक्का!",
+   "say": "मिलिए, भारत के सबसे बिज़ी सेठ जी से... नाम है, कल से पक्का!"
+  },
+  {
+   "bd": "din",
+   "curtain": true,
+   "pups": [
+    {
+     "who": "chhotu",
+     "x": 290,
+     "talk": true,
+     "pose": "wave",
+     "enter": "left",
+     "s": 0.78
+    },
+    {
+     "who": "seth",
+     "x": 775,
+     "mood": "happy",
+     "enter": "right",
+     "flip": true,
+     "s": 0.8
+    }
+   ],
+   "card": {
+    "t": "Online दुकान डालें?",
+    "ic": "shop",
+    "stamp": "कल से पक्का!",
+    "n": 1
+   },
+   "cap": "सेठ जी, online दुकान डाल दें? हाँ हाँ... कल से पक्का!",
+   "say": "सेठ जी, ऑनलाइन दुकान डाल दें? हाँ हाँ... कल से पक्का!"
+  },
+  {
+   "bd": "din",
+   "pups": [
+    {
+     "who": "didi",
+     "x": 290,
+     "talk": true,
+     "pose": "point",
+     "enter": "left",
+     "s": 0.8
+    },
+    {
+     "who": "seth",
+     "x": 775,
+     "mood": "happy",
+     "pose": "shrug",
+     "flip": true,
+     "s": 0.8
+    }
+   ],
+   "card": {
+    "t": "Customer को callback?",
+    "ic": "phone",
+    "stamp": "कल से पक्का!",
+    "n": 2
+   },
+   "cap": "Customer को वापस phone कर दो... कल से पक्का!",
+   "say": "कस्टमर को वापस फ़ोन कर दो... कल से पक्का!"
+  },
+  {
+   "bd": "raat",
+   "pups": [
+    {
+     "who": "grahak",
+     "x": 290,
+     "talk": true,
+     "pose": "wave",
+     "enter": "left",
+     "s": 0.78
+    },
+    {
+     "who": "seth",
+     "x": 775,
+     "pose": "sleep",
+     "flip": true,
+     "s": 0.8
+    }
+   ],
+   "card": {
+    "t": "उधार वालों को message?",
+    "ic": "khata",
+    "stamp": "कल से पक्का!",
+    "n": 3
+   },
+   "cap": "उधार वालों को message भेज दो... अरे बोला ना, कल से पक्का!",
+   "say": "उधार वालों को मैसेज भेज दो... अरे बोला ना, कल से पक्का!"
+  },
+  {
+   "bd": "din",
+   "curtain": true,
+   "cal": true,
+   "pups": [
+    {
+     "who": "seth",
+     "x": 540,
+     "mood": "shock",
+     "pose": "shrug",
+     "s": 0.7
+    }
+   ],
+   "cap": "और कल, कल करते करते... ~December आ गया!",
+   "say": "और कल, कल करते करते... दिसंबर आ गया!"
+  },
+  {
+   "bd": "ny",
+   "pups": [
+    {
+     "who": "chhotu",
+     "x": 225,
+     "mood": "shock",
+     "s": 0.78
+    },
+    {
+     "who": "seth",
+     "x": 545,
+     "mood": "happy",
+     "talk": true,
+     "pose": "cheer",
+     "s": 0.98
+    },
+    {
+     "who": "didi",
+     "x": 865,
+     "mood": "worry",
+     "s": 0.78
+    }
+   ],
+   "cap": "सेठ जी बोले... इस बार New Year से *एकदम *पक्का!",
+   "say": "सेठ जी बोले... इस बार न्यू ईयर से, एकदम पक्का!"
+  },
+  {
+   "bd": "ny",
+   "pups": [
+    {
+     "who": "seth",
+     "x": 540,
+     "mood": "happy",
+     "talk": true,
+     "pose": "wave",
+     "s": 0.86
+    }
+   ],
+   "card": {
+    "t": "सच बताओ... 👀"
+   },
+   "end": {
+    "q": "आपका कौन सा काम ‘कल से पक्का’ पर अटका है?",
+    "big": "💬 Comment में लिखो",
+    "foot": "📤 उस दोस्त को भेजो · ➕ Follow @couper_ai_in"
+   },
+   "cap": "",
+   "say": "सच बताओ, आपका कौन सा काम, कल से पक्का पर अटका है? कमेंट में लिखो। उस दोस्त को भेजो, जो रोज़ यही बोलता है। और फ़ॉलो करो।"
+  }
+ ]
+}

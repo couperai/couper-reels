@@ -1,0 +1,413 @@
+{
+ "template": "doodle",
+ "style": "doodle",
+ "cover_t": 3.6,
+ "caption": "Client ne AI maanga, aur agency ki team mein AI wala koi nahi 😰 Ab kya? 3 raaste (sirf agency walon ke liye)\n\n1️⃣ Developer rakho 👨‍💻 Salary har mahine, project aaye ya na aaye\n2️⃣ Mana kar do 🙅 Client kisi aur ke paas chala jaata hai\n3️⃣ White-label partner 🤝 Kaam partner ka, naam aur price aapki\n\n📌 SAVE karo. Kisi bhi white-label partner se pehle ye 3 baatein likhwa lo:\n✅ Mere client se seedhe deal nahi karoge\n✅ Support kaun dega aur kitne time mein\n✅ Client ka data kiske paas rahega\n\n🤝 Couper Ai agencies ke saath 2 tarah se kaam karta hai:\n🏷️ WHITE-LABEL: aapka brand, aapki price\n💰 COMMISSION: aap client laao, closed deal par commission\n🛠️ WhatsApp AI, AI calling, CRM follow-up. Template nahi, har client ki zaroorat samajh kar custom-coded.\n\n💬 Aap hote to kaunsa raasta chunte? Sirf 1, 2 ya 3 likho 👇\n📤 Agency wale dost ko bhejo | ➕ Follow @couper_ai_in\n📞 Partner banna hai? Comment karo PARTNER ya WhatsApp: 96755 47948 | 🗣️ Ankita AI: 94294 91139\n🌐 couperai.in\n\n#DigitalAgency #AgencyOwner #MarketingAgency #WhiteLabel #AgencyPartner #WebDesignAgency #AIAgency #WhatsAppAutomation #FreelancerIndia #DigitalMarketingIndia #CouperAi",
+ "scenes": [
+  {
+   "head": "Client को AI चाहिए!",
+   "tone": "red",
+   "els": [
+    {
+     "k": "man",
+     "x": 300,
+     "y": 1190,
+     "s": 1.5,
+     "d": 0.9,
+     "mood": "shock",
+     "c": "#F4A259"
+    },
+    {
+     "k": "bubble",
+     "x": 700,
+     "y": 570,
+     "s": 1.05,
+     "d": 0.5,
+     "c": "#FFF1C9"
+    },
+    {
+     "k": "txt",
+     "x": 700,
+     "y": 545,
+     "t": "AI चाहिए,|कल तक!",
+     "size": 78,
+     "d": 0.5
+    },
+    {
+     "k": "office",
+     "x": 800,
+     "y": 1060,
+     "s": 1.15,
+     "at": 1.1,
+     "d": 1.0
+    },
+    {
+     "k": "txt",
+     "x": 800,
+     "y": 1330,
+     "t": "Agency",
+     "size": 60,
+     "at": 2.0,
+     "d": 0.3
+    }
+   ],
+   "cap": "Client बोला, मुझे AI चाहिए... और agency वाले भाई को ~पसीना ~आ ~गया!",
+   "say": "क्लाइंट बोला, मुझे एआई चाहिए... और एजेंसी वाले भाई को पसीना आ गया!"
+  },
+  {
+   "head": "3 रास्ते",
+   "els": [
+    {
+     "k": "sign3",
+     "x": 620,
+     "y": 790,
+     "s": 1.2,
+     "at": 0.1,
+     "d": 1.1
+    },
+    {
+     "k": "txt",
+     "x": 750,
+     "y": 486,
+     "t": "1",
+     "size": 110,
+     "at": 1.1,
+     "d": 0.2
+    },
+    {
+     "k": "txt",
+     "x": 500,
+     "y": 680,
+     "t": "2",
+     "size": 110,
+     "at": 1.25,
+     "d": 0.2
+    },
+    {
+     "k": "txt",
+     "x": 750,
+     "y": 870,
+     "t": "3",
+     "size": 110,
+     "at": 1.4,
+     "d": 0.2
+    },
+    {
+     "k": "man",
+     "x": 190,
+     "y": 1190,
+     "s": 1.15,
+     "at": 0.6,
+     "d": 0.7,
+     "mood": "worry"
+    }
+   ],
+   "cap": "अब उसके पास तीन रास्ते थे।",
+   "say": "अब उसके पास तीन रास्ते थे।"
+  },
+  {
+   "head": "1. Developer रखो",
+   "els": [
+    {
+     "k": "man",
+     "x": 270,
+     "y": 1000,
+     "s": 1.35,
+     "at": 0,
+     "d": 0.7,
+     "c": "#8FD3FF"
+    },
+    {
+     "k": "cal",
+     "x": 760,
+     "y": 640,
+     "s": 1.2,
+     "at": 0.6,
+     "d": 0.5
+    },
+    {
+     "k": "txt",
+     "x": 760,
+     "y": 705,
+     "t": "हर महीने",
+     "size": 62,
+     "at": 0.95,
+     "d": 0.3
+    },
+    {
+     "k": "bag",
+     "x": 760,
+     "y": 1060,
+     "s": 1.15,
+     "at": 1.3,
+     "d": 0.7,
+     "c": "#FF9C9C"
+    },
+    {
+     "k": "txt",
+     "x": 760,
+     "y": 1100,
+     "t": "₹",
+     "size": 170,
+     "c": "#8B0015",
+     "at": 1.9,
+     "d": 0.2
+    },
+    {
+     "k": "arrow",
+     "x": 510,
+     "y": 1180,
+     "s": 0.9,
+     "at": 2.1,
+     "d": 0.4,
+     "c": "#8B0015"
+    }
+   ],
+   "cap": "पहला, developer रखो... ~salary ~हर ~महीने, project आए या ना आए।",
+   "say": "पहला, डेवलपर रखो... सैलरी हर महीने, प्रोजेक्ट आए या ना आए।"
+  },
+  {
+   "head": "2. मना कर दो",
+   "els": [
+    {
+     "k": "door",
+     "x": 790,
+     "y": 830,
+     "s": 1.5,
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "k": "man",
+     "x": 530,
+     "y": 1140,
+     "s": 1.2,
+     "at": 0.5,
+     "d": 0.7,
+     "c": "#C8F2D8",
+     "mood": "worry"
+    },
+    {
+     "k": "arrow",
+     "x": 560,
+     "y": 540,
+     "s": 1.0,
+     "at": 1.1,
+     "d": 0.4,
+     "c": "#8B0015"
+    },
+    {
+     "k": "txt",
+     "x": 250,
+     "y": 590,
+     "t": "Client|गया",
+     "size": 100,
+     "c": "#8B0015",
+     "at": 1.3,
+     "d": 0.4
+    },
+    {
+     "k": "cross",
+     "x": 200,
+     "y": 960,
+     "s": 0.9,
+     "at": 1.7,
+     "d": 0.4
+    }
+   ],
+   "cap": "दूसरा, मना कर दो... client ~किसी ~और के पास चला जाएगा।",
+   "say": "दूसरा, मना कर दो... क्लाइंट किसी और के पास चला जाएगा।"
+  },
+  {
+   "head": "3. White-label",
+   "tone": "green",
+   "els": [
+    {
+     "k": "robot",
+     "x": 260,
+     "y": 1010,
+     "s": 1.4,
+     "at": 0,
+     "d": 0.8
+    },
+    {
+     "k": "arrow",
+     "x": 545,
+     "y": 800,
+     "s": 0.8,
+     "at": 0.7,
+     "d": 0.4,
+     "c": "#0A8F4F"
+    },
+    {
+     "k": "tag",
+     "x": 770,
+     "y": 620,
+     "s": 1.3,
+     "at": 1.0,
+     "d": 0.5
+    },
+    {
+     "k": "txt",
+     "x": 730,
+     "y": 645,
+     "t": "आपका नाम",
+     "size": 74,
+     "at": 1.4,
+     "d": 0.3
+    },
+    {
+     "k": "tag",
+     "x": 770,
+     "y": 960,
+     "s": 1.3,
+     "at": 1.6,
+     "d": 0.5,
+     "c": "#C8F2D8"
+    },
+    {
+     "k": "txt",
+     "x": 730,
+     "y": 985,
+     "t": "आपकी क़ीमत",
+     "size": 70,
+     "at": 2.0,
+     "d": 0.3
+    },
+    {
+     "k": "tick",
+     "x": 560,
+     "y": 1180,
+     "s": 1.1,
+     "at": 2.4,
+     "d": 0.3
+    }
+   ],
+   "cap": "तीसरा, white-label... काम partner का, *नाम *और *क़ीमत *आपकी।",
+   "say": "तीसरा, व्हाइट लेबल... काम पार्टनर का, नाम और क़ीमत आपकी।"
+  },
+  {
+   "head": "पर ये लिखवा लो!",
+   "els": [
+    {
+     "k": "sheet",
+     "x": 540,
+     "y": 830,
+     "s": 2.0,
+     "at": 0,
+     "d": 1.0
+    },
+    {
+     "k": "txt",
+     "x": 540,
+     "y": 640,
+     "t": "मेरे client से|सीधे deal",
+     "size": 78,
+     "at": 1.0,
+     "d": 0.6
+    },
+    {
+     "k": "txt",
+     "x": 540,
+     "y": 860,
+     "t": "नहीं करोगे!",
+     "size": 88,
+     "c": "#8B0015",
+     "at": 1.6,
+     "d": 0.4
+    },
+    {
+     "k": "ring",
+     "x": 540,
+     "y": 835,
+     "s": 1.2,
+     "at": 2.1,
+     "d": 0.5
+    }
+   ],
+   "cap": "पर पहले लिखवा लो, मेरे client से *सीधे *deal *नहीं करोगे।",
+   "say": "पर पहले लिखवा लो, मेरे क्लाइंट से सीधे डील नहीं करोगे।"
+  },
+  {
+   "head": "Couper Ai",
+   "tone": "green",
+   "els": [
+    {
+     "k": "office",
+     "x": 250,
+     "y": 900,
+     "s": 1.1,
+     "at": 0,
+     "d": 0.7
+    },
+    {
+     "k": "robot",
+     "x": 830,
+     "y": 990,
+     "s": 1.15,
+     "at": 0.4,
+     "d": 0.7
+    },
+    {
+     "k": "arrow",
+     "x": 545,
+     "y": 830,
+     "s": 0.85,
+     "at": 1.0,
+     "d": 0.3,
+     "c": "#0A8F4F"
+    },
+    {
+     "k": "tag",
+     "x": 540,
+     "y": 470,
+     "s": 1.35,
+     "at": 1.2,
+     "d": 0.4
+    },
+    {
+     "k": "txt",
+     "x": 505,
+     "y": 495,
+     "t": "White-label",
+     "size": 74,
+     "at": 1.5,
+     "d": 0.3
+    },
+    {
+     "k": "tag",
+     "x": 540,
+     "y": 1230,
+     "s": 1.35,
+     "at": 1.8,
+     "d": 0.4,
+     "c": "#C8F2D8"
+    },
+    {
+     "k": "txt",
+     "x": 505,
+     "y": 1255,
+     "t": "Commission",
+     "size": 74,
+     "at": 2.1,
+     "d": 0.3
+    }
+   ],
+   "cap": "Couper Ai agencies के लिए यही करता है... *white-label, या हर deal पर *commission।",
+   "say": "कूपर एआई एजेंसियों के लिए यही करता है... व्हाइट लेबल, या हर डील पर कमीशन।"
+  },
+  {
+   "end": {
+    "q": "आप कौन सा रास्ता चुनते?",
+    "opts": [
+     "1",
+     "2",
+     "3"
+    ],
+    "foot": "📤 Agency वाले दोस्त को भेजो · ➕ Follow · WhatsApp: 96755 47948"
+   },
+   "cap": "",
+   "say": "आप होते, तो कौन सा रास्ता चुनते? एक, दो, या तीन? कमेंट करो। एजेंसी वाले दोस्त को भेजो, और फ़ॉलो करो।"
+  }
+ ]
+}

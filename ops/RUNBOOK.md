@@ -398,3 +398,11 @@ Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New 
 - Built: r110 (format A). New art: weblock (dir out/off/in), checklist (rows, n, dir in). cta.send + cta.opts = share card. spec "stages" = top chips. First headline now fits on frame 0. Never show a real-looking domain on screen.
 - edges.py prints false hits on dark navy checklist frames: look at the frame, ignore if no strip.
 - Next topics: B 111 "Owner jo khud kehta hai 'kal se pakka'..."; C 112 "Udhaar dena chahiye? HAAN / NAHI"; A 113 "Software lene se pehle 5 chhupe kharche"; A 114 "Social media agency ko paisa dene se pehle"; A 115 "Fake payment screenshot pehchano".
+
+## 26 Dec 21:10 – 3 REELS A DAY + STYLE ROTATION (Ankit 20:45: "kam se kam 3 karo, 1 partner, other jo tumne bataye, animation skills add karo jisse story sahi se samjha sako, baar baar ek hi animation code nahi"). Overrides "1 a day" of 21:00; the rest of that section stays.
+- Slots IST: 14:00 partner (IG+FB), 18:00 and 20:30 = two of the formats A checklist / B funny skit / C sawaal-debate (IG+FB+YT). Run at 14:30 builds the NEXT day's three.
+- Never the same animation style twice in a row. Log every reel in /home/claude/auto/style_log.json in posting order; qa.py fails on a repeat. Spec field "style".
+- Styles: "doodle" (Doodle.tsx, rough.js: one sheet, one pencil, camera travels station to station, last scene zooms out to the whole map; uke.wav + scratch) for choices, steps, comparisons, how-it-works. "kathputli" (Kathputli.tsx: puppet stage, curtain, hanging cards, stamp ×n, calendar; folk.wav) for funny skits. "checklist" (Toon + weblock/checklist art) for paisa-bachao lists. "toon-story" old look, at most twice a week. 3D (law-3d / object-story) only with script -> stills -> "ab edit karo".
+- Pick the style by the story, not by turn only. Add ONE new style or a big new set/prop every few days (ideas: akhbaar/newspaper cut-out, phone-screen drama, board-game path, paper-craft city, split-screen race). New puppets, backdrops and doodle icons for every reel.
+- Partner reels: useful first (choices, what to get in writing), Couper Ai one line near the end, easy 1/2/3 question. Agencies only.
+- Doodle: els are drawn one after another automatically in the first 68% of a scene; keep 4-8 els, put main person first. Kathputli: puppet s<=0.86 when a card hangs, calendar s 0.7.

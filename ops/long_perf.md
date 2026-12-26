@@ -68,3 +68,6 @@ rEKni 35, 1n 12 (+0), tgbs 6 (+1), p87 2 (+0), Nyj 1 (+0), h5k 2 (64 h), C0 1 (+
 - Two Dukaan long videos are on this channel (gXNgU6V9ui4 23 Dec, eog_zGZusGM 24 Dec), not made here: told Ankit, do NOT touch.
 - L7 script says happy customers get the review link and unhappy ones go to the owner: that is review gating, against Google policy. Told Ankit; never repeat it. Ask ALL customers.
 - 25 Dec 14:51 h5kIvcM0Jls: thumb h5k_v2 + new title applied (Windsor). Waiting for Ankit: private + corrected version (review gating line)? Next look 27 Dec.
+
+## Daily check 26 Dec 10:20
+Windsor quota empty until 13:30, vidIQ 6 credits: only S1 readable (1 view, 16 h; too new to swap). kF29 was 0 views at 40 h, never swapped -> v2 ready (wedding card vs ₹18,000), apply 14:50 after re-reading its views (skip if >= 10). h5k swapped 25 Dec 14:51, next look 27 Dec.

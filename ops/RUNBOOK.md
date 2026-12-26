@@ -367,3 +367,7 @@ His words: videos like instagram.com/reel/Dg7OyeqBHG7 (datacircles.lab: custom O
 ## 25 Dec 20:00
 - clock art: opt.time makes the hands stop on that time. New art: jewel (dir out = message storm, in = bride happy).
 - S1 long video is live: cSn6B-Be15E (post 83).
+
+## 26 Dec 07:00 – HOOK PATTERN (wins: 102, 103, 105; 27–32% skip)
+Frame 0 = one calm wide picture of EMPTY things (rooms, flats, seats) at night, owner small and clear. Line 1 = exact night time + one customer asks + "subah tak doosre ke paas". Then rupee loss, twist = "use bas X chahiye tha". No clutter moving over the face. Use it for topic, partner and hiring reels where it fits, but change the setting and the X each time.
+Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New art: bus (dir out/in, sign).

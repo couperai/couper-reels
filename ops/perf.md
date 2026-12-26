@@ -143,3 +143,14 @@ Reel104 07:30: 160 views in 4 h, skip 38.7%, 9.6 s, YT 75. Hire13: 11 views afte
 Reel104 07:30: 199 views in 10 h, skip 38.6%, 9.7 s, YT 94. Partner07: 145 in 3.6 h, skip 44.4%, 1 share + 1 save (first share). Hire13: 26 in 7.6 h, skip 47.4%. Reel105 posted 18:00, no data yet.
 Early sign: 07:30 and 10:00 are weak slots; 20:30/22:00 gave 1,100-1,400 on 24 Dec. Decide after 106 (20:30) at 24 h; include in the 27 Dec evaluation.
 Reel106 test: only 7 scenes (37 s), twist at ~9 s, hook = many message bubbles over the owner.
+
+## 26 Dec 06:52 (IG)
+| reel | slot | views | skip | watch | hook type |
+|---|---|---|---|---|---|
+| 105 flat | 18:00 | 1,234 (12 h) | 29.7% | 12.4 s | exact night time + ONE customer + big ₹ + "subah tak doosra..." |
+| 104 salon | 07:30 | 319 (23 h) | 33.0% | 9.9 s | 3 empty chairs |
+| 106 jewel | 20:30 | 153 (10 h) | 37.4% | 6.7 s | 100 floating messages, face covered |
+| P07 | 14:00 | 152 | 44.7% | 7.5 s | money |
+| H13 | 10:00 | 144 | 40.5% | 10.0 s | CV counter |
+YT: 105 222, 104 127, 106 126. S1 long: 1 view in 12 h.
+LESSON: the 25 Dec "night slot is better" guess was WRONG (106 at 20:30 got 153). Winners 102/103/105 share the hook: one calm wide picture of empty things, exact night time, one customer lost by morning. Avoid cluttered moving text over the face on frame 0.

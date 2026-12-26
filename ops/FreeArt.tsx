@@ -475,6 +475,23 @@ export const FreeScene: React.FC<{kind: string; opt?: ArtOpt}> = ({kind, opt}) =
       <g transform="translate(180,1700)"><rect x={-70} y={-20} width={140} height={170} rx={16} fill="#C1440E" stroke={OL} strokeWidth={SW} /><path d="M-30,-20 V-52 H30 V-20 M-70,40 H70" stroke={OL} strokeWidth={9} fill="none" /></g>
     </svg>;
   }
+  if (kind === 'desks') {
+    const on = opt?.dir === 'in'; const D = [[210, 1010], [540, 1010], [870, 1010], [210, 1290], [540, 1290], [870, 1290]];
+    return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <rect width={1080} height={1920} fill={on ? '#D8F3E6' : '#343B66'} />
+      <rect x={90} y={500} width={900} height={330} rx={14} fill={on ? '#8FDBFA' : '#141A3A'} stroke={OL} strokeWidth={SW} />
+      {Array.from({length: 9}, (_, i) => { const h = 90 + ((i * 67) % 150); return <g key={i}><rect x={102 + i * 98} y={822 - h} width={90} height={h} fill={on ? '#5B8DB8' : '#262D5C'} stroke={OL} strokeWidth={4} />{!on && [0, 1, 2].map((k) => <rect key={k} x={118 + i * 98 + (k % 2) * 34} y={840 - h + k * 28} width={18} height={14} fill={(Math.floor(f / 24) + i + k) % 4 ? '#FFE066' : '#3A4274'} />)}</g>; })}
+      <circle cx={890} cy={575} r={40} fill={on ? '#FFD93D' : '#FFF6D5'} stroke={OL} strokeWidth={5} /><path d="M390,500 V830 M690,500 V830" stroke={OL} strokeWidth={9} />
+      <rect y={1420} width={1080} height={500} fill={on ? '#C9B79C' : '#4A4468'} stroke={OL} strokeWidth={SW} />
+      {D.map(([x, y], i) => { const p = on ? pop(4 + i * 3, 11) : 1; return <g key={i} transform={`translate(${x},${y})`}>
+        <rect x={-92} y={-96} width={184} height={122} rx={12} fill="#1F2430" stroke={OL} strokeWidth={6} /><rect x={-80} y={-84} width={160} height={96} rx={6} fill={on ? '#12B76A' : '#0E1226'} />
+        <g transform={`scale(${p})`}><text y={-20} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={34} fill={on ? '#fff' : '#FF5C6C'}>{on ? 'DEMO ✓' : 'KHAALI'}</text></g>
+        <rect x={-14} y={26} width={28} height={26} fill="#5C6784" stroke={OL} strokeWidth={5} /><rect x={-140} y={50} width={280} height={24} rx={6} fill="#A46A3C" stroke={OL} strokeWidth={6} /><path d="M-118,74 V124 M118,74 V124" stroke={OL} strokeWidth={10} />
+        {!on && <g transform={`translate(0,92) rotate(${Math.sin(f / 18 + i) * 3})`}><rect x={-44} y={-22} width={88} height={62} rx={16} fill="#D7263D" stroke={OL} strokeWidth={5} /></g>}</g>; })}
+      <Person x={on ? 330 : 540} y={1880} s={0.92} mood={on ? 'happy' : 'worry'} talk look={H} armL={on ? 20 : -140 + Math.sin(f / 7) * 8} armR={on ? -92 : -120} hold={on ? undefined : 'phone'} />
+      {on && <Person x={760} y={1880} s={0.92} mood="happy" look={{skin: '#C98B5E', shirt: '#fff', vest: '#264653', pants: '#222', hair: OL, glasses: true}} armL={92} armR={-140 + Math.sin(f / 5) * 12} />}
+    </svg>;
+  }
   if (kind === 'split') {
     return <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <rect width={540} height={1920} fill="#FFCDD2" /><rect x={540} width={540} height={1920} fill="#C8E6C9" />

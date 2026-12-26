@@ -134,6 +134,7 @@ def main(spec, outd):
                 cut = min(cand, key=lambda m: abs(m - guess)) if cand else guess
             cuts.append(cut)
         if cutsA: cuts = cutsA
+        if os.path.exists(f'{outd}/cuts.json'): cuts = json.load(open(f'{outd}/cuts.json'))  # manual cut times win
         bounds = [0.0] + cuts + [total]
         ok = all(bounds[i + 1] - bounds[i] > 0.9 for i in range(len(bounds) - 1))
         if ok:
@@ -141,6 +142,8 @@ def main(spec, outd):
                 a, b = bounds[i], bounds[i + 1]
                 sh(f'ffmpeg -y -i {outd}/full.wav -ss {a:.3f} -to {b:.3f} -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse" {outd}/p{i}.wav')
                 pieces.append({'i': i, 'dur': dur(f'{outd}/p{i}.wav'), 'src': 'gemini'})
+    if not pieces and pcm:
+        raise SystemExit(f'CUT_FAILED: voice is fine but cuts are wrong {[round(b, 2) for b in bounds]}; write {outd}/cuts.json by hand')
     if not pieces:  # fallback: Sarvam per scene
         for i, t in enumerate(texts):
             sarvam(t, f'{outd}/p{i}.wav')

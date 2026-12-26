@@ -56,8 +56,9 @@ def upgrade(wet=False):
         elif k.startswith('aw'): _bump(m,60,.2,.006)
         if wet and k in('road','walk','curb','zebra','joint'): _wet(m,.40 if k!='zebra' else .72,.55 if k!='road' else .8)
         elif k in('road','walk'): _bump(m,22,.35,.02);_rough(m,.6,.95,2)
-def grade(im,warm=1.0):   # bloom + colour grade, uint8 BGR in/out
+def grade(im,warm=1.0,bloom=1.0,gain=1.0):   # bloom + colour grade, uint8 BGR in/out
     import cv2,numpy as np
-    h,w=im.shape[:2];sm=cv2.resize(im,(w//4,h//4),interpolation=cv2.INTER_AREA);hi=cv2.subtract(sm,(150,150,150,0));g=cv2.addWeighted(cv2.GaussianBlur(hi,(0,0),6),.75,cv2.GaussianBlur(hi,(0,0),22),.65,0);im=cv2.add(im,cv2.resize(g,(w,h)))
+    if gain!=1: im=cv2.convertScaleAbs(im,alpha=gain)
+    h,w=im.shape[:2];sm=cv2.resize(im,(w//4,h//4),interpolation=cv2.INTER_AREA);hi=cv2.subtract(sm,(150,150,150,0));g=cv2.addWeighted(cv2.GaussianBlur(hi,(0,0),6),.75*bloom,cv2.GaussianBlur(hi,(0,0),22),.65*bloom,0);im=cv2.add(im,cv2.resize(g,(w,h)))
     x=np.arange(256)/255.;c=x+.055*np.sin((x-.5)*2*np.pi)*(1);S=lambda lo,hi_:np.clip((c+lo*(1-x)**2+hi_*x**2)*255,0,255).astype(np.uint8)
     return cv2.LUT(im,np.dstack([S(.022,-.020*warm),S(.004,.0),S(-.010,.022*warm)]).reshape(256,1,3).transpose(0,1,2))

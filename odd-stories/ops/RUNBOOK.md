@@ -29,4 +29,9 @@ Publish: copy to /home/claude/couper-reels/odd-stories/{reels,00N-name}, commit,
 ## Log
 - 001 long "The Button That Does Nothing" YT FI-4Q_RcQTI, IG DhYNb92gK3Q, FB 3132220757114925 (25 Dec)
 - r001 elevator 26 Dec 02:30 ; r002 thermostat 26 Dec 06:30
-Used topics: crosswalk button, elevator button, fake thermostat, illusion of control
+- 26 Dec run: r003 pizza table 26 Dec 23:30 ; r004 sidewalk lines 27 Dec 05:30
+  refs: wricy KCTuw9etyuw (2.47k subs, 3,391,671 views, 2 Dec) ; Why Though? sVUMDhk4Ims (2.34k, 4,661,811, 1 Dec) + WonkWise f8idmiin5x4 (291 subs, 774,687, 19 Dec)
+- Other valid refs seen 26 Dec (re-check before use): Solo Economy 0I8iepyWgnA battery since 1840 (1.63k, 302k); The Hidden Workbench aOZ0tHn4seM blue honey (2.21k, 214k); Old World Lives VYuiB0seuag Arab met Vikings 922 (2k, 917k, long); Oddly Brutal noxyVE2zlqM knights (1.6k, 271k, long); Historically Amused iTp8XdqZv4w royal hygiene (1.5k, 221k, long)
+- Research method that worked: vidIQ daily claim (20 credits = 4 searches) -> vidiq_outliers thisMonth, maxSubscribers 20000, short + long; then watch-page fetch in the built-in browser to confirm.
+- Reel pipeline v2 (reuse): full/d26.py (sets kitchen(), counter(), pizza(), dio(), crack(), hardhat(); `still` / `go`), full/daud.py (audio+captions), full/dcomp.py (vertical compositor: rain2d, steam, grade), full/dcov.py. Night/indoor grade .8; daylight grade(im,.8,.30,.86).
+Used topics: pizza saver, concrete control joints, crosswalk button, elevator button, fake thermostat, illusion of control

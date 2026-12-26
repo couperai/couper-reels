@@ -375,3 +375,8 @@ Do NOT move slots on the "night is better" idea: 106 at 20:30 got only 153. New 
 ## 26 Dec 09:35 – voice backup status
 - Checked today: SARVAM and OPENAI accounts have NO credits, GEMINI_PAID empty (25 Dec). So the ONLY voice is the free Gemini Puck (3.1 ~10/day, then 2.5 with its own limit). If both are out: do not post a silent or mixed-voice reel; keep the slot for later the same day (limit resets 13:30 IST) and tell Ankit.
 - STT rounds "साढ़े तीन हज़ार" to 3,000 on long audio; check such numbers on the slowed last 2 s of the piece. New art: station (sign, time). Hire15: city idx 13.
+
+## 26 Dec 13:50
+- "HTTP 402" after a build is usually NOT the voice: Gemini worked, the scene cut failed and the Sarvam fallback has no credits. voice.py now stops with CUT_FAILED; then list silences, write v_<Name>/cuts.json (n-1 times, always inside real silence) and rebuild. full.wav is reused, no new voice call.
+- LOOKS: teacher = woman. Check that the character fits the name (Rohit, Neha...). New art: desks (out = KHAALI, in = DEMO).
+- After a failed build delete /tmp preview files, old pictures can be shown by mistake.

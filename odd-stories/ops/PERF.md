@@ -5,3 +5,7 @@
 | 26 Dec 14:10 | 001 button long | YT 1 / FB 87 / IG 0 | FB avg 14.7 s, -45% by 11 s | 0 | long gets no push yet; too little data | - |
 | 26 Dec 14:10 | r001 elevator | YT 209 / FB 184 / IG 18 | FB 7.1 s, IG 3.3 s, IG skip 61% | 0 | frame 1 = panel only, no face; biggest drop at 4 s when story restarts after hook | face + problem in frame 1, no restart after hook |
 | 26 Dec 14:10 | r002 thermostat | YT 27 / FB 76 / IG 132 | IG 14.8 s, skip 34%, 3 likes; FB 6.6 s, drop at 3-6 s | 3 likes | raccoon face + broken wire + "your" in frame 1 held better | keep; shorter (<=30 s), quicker second beat |
+| 27 Dec 11:45 | r003 pizza table | YT 1,032 / IG 174 / FB 79 | IG 12.7 s, skip 36%; FB 3.0 s, drop at 4 s | YT 9 likes 2 comments | viral-sourced topic = far more YT views than r001/r002 | keep topic gate; second line must raise a new question at 3-5 s |
+| 27 Dec 11:45 | r004 sidewalk | YT 761 / IG 117 / FB 144 | IG 8.9 s, skip 47%; FB 7.9 s, drop at 5 s | YT 8, IG 3 likes | drop comes right after the hook | same |
+| 27 Dec 11:45 | r001 / r002 | YT 220 / 74, IG 22 / 134, FB 186 / 83 | r002 IG 14.9 s, skip 34.5% | - | face + problem in frame 1 holds best | keep |
+| 27 Dec 11:45 | 001 long | YT 3 / FB 87 / IG 0 | FB 14.7 s | 0 | long gets almost no push yet, sample too small | compare with 002 (story gate 93) |

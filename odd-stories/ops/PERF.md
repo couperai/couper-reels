@@ -9,3 +9,5 @@
 | 27 Dec 11:45 | r004 sidewalk | YT 761 / IG 117 / FB 144 | IG 8.9 s, skip 47%; FB 7.9 s, drop at 5 s | YT 8, IG 3 likes | drop comes right after the hook | same |
 | 27 Dec 11:45 | r001 / r002 | YT 220 / 74, IG 22 / 134, FB 186 / 83 | r002 IG 14.9 s, skip 34.5% | - | face + problem in frame 1 holds best | keep |
 | 27 Dec 11:45 | 001 long | YT 3 / FB 87 / IG 0 | FB 14.7 s | 0 | long gets almost no push yet, sample too small | compare with 002 (story gate 93) |
+| 28 Dec 12:40 | r006 bell (7 h) | YT 59 / IG 5 / FB 32 | YT stayed 3.7%, swiped 96.3% (about 81 shown, 3 engaged); FB 6.0 s; IG skip 20% of 5 | 0 | unfamiliar object + riddle line + still picture = swiped at once | HOOK GATE |
+| 28 Dec 12:40 | r005 honey (13 h) | YT 120 / IG 27 / FB 104 | IG 14.4 s, skip 21%; FB 5.9 s, drop at 3-4 s | IG 1 like, FB 1 follow | picture stops at 3-4 s, same place people leave | HOOK GATE 5 |

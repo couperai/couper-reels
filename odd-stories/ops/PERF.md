@@ -11,3 +11,9 @@
 | 27 Dec 11:45 | 001 long | YT 3 / FB 87 / IG 0 | FB 14.7 s | 0 | long gets almost no push yet, sample too small | compare with 002 (story gate 93) |
 | 28 Dec 12:40 | r006 bell (7 h) | YT 59 / IG 5 / FB 32 | YT stayed 3.7%, swiped 96.3% (about 81 shown, 3 engaged); FB 6.0 s; IG skip 20% of 5 | 0 | unfamiliar object + riddle line + still picture = swiped at once | HOOK GATE |
 | 28 Dec 12:40 | r005 honey (13 h) | YT 120 / IG 27 / FB 104 | IG 14.4 s, skip 21%; FB 5.9 s, drop at 3-4 s | IG 1 like, FB 1 follow | picture stops at 3-4 s, same place people leave | HOOK GATE 5 |
+
+## 28 Dec ~14:20 (Studio, checked by me): stayed% / engaged views / avg viewed
+pizza 60.1 / 731 / 97% (1.2K views, 10 likes) ; sidewalk 56.1 / 702 / 76% (1.1K, 8 likes) ; elevator 24.4 / 75 / 77% ; thermostat 21.4 / 24 / 41% ; honey 12.9 / 17 ; bell 3.7 / 3 (65 views)
+Audience on pizza: US 45, UK 14.7, DE 11.2, CA 3.1 ; watch time TV 49.6, phone 31, tablet 17.8.
+Longs: 001 21 impressions CTR 9.5% avg 2:13 ; 002 2 impressions. Channel 5 subs, 2.5K views, 14.6 h.
+LESSON: an everyday thing that is visibly wrong in frame 1 keeps people (pizza, sidewalk). Unknown object or riddle line is swiped (bell). Frame 1 = action already happening, hookcheck.py must pass.

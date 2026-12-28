@@ -40,6 +40,7 @@ What was wrong in r006: first spoken line was a riddle ("Put the screwdriver dow
 5. New shot or new event by 1.5 s and again by 3 s. hookcheck.py must show no dead half second in the first 4 s.
 6. Bright, high contrast, one big subject filling the middle; nothing in front of the face.
 7. Write 5 hooks, mock the first frame of the best 2 as stills, view at phone size, pick one. Topic itself: prefer things Americans use daily.
+EVERY RUN, FIRST STEP: open YouTube Studio yourself in the laptop's built-in browser (channel UCe0rDpRSTKuctiRLExl6B2w, each Short -> Analytics -> Engagement -> How viewers engaged) and log stayed/swiped for all Shorts in PERF.md BEFORE choosing topics and hooks (Ankit, 28 Dec 12:43: "khud check kar lo"). Laptop offline at 12:43. Only if it is still offline, say so in one line.
 Measure on YouTube: stayed-to-watch. r006 = 3.7%. Log it for every reel (ask Ankit for the Studio screenshot if Studio is unreachable) and compare hooks.
 ## THUMBNAIL GATE (28 Dec 00:05, Ankit asked to study thumbnail tutorials + comments and apply)
 Studied: Aprilynne Alter KE4zqD0ONDI, vidIQ Yv6RLQv889M, Isaac mI7cq4uHCZ4, Dill Toma F86G7_SEiHA; comments also of HimanshuG 9_7q6vUaRsM, Dan the creator xHWDOxcNKEs, YouTube Insider HP-rqigfw2s.

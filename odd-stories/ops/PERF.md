@@ -22,3 +22,11 @@ LESSON: an everyday thing that is visibly wrong in frame 1 keeps people (pizza, 
 r007 candy 62.6 / 613 / 0:21 of 35 s (916 views, 5 likes) ; r008 tree 61.4 / 685 / 0:25 of 38 s, 66% (1,150 views in 9 h, 8 likes). First two reels made with HOOK GATE: best stay rates so far (bell was 3.7). FB: tree 9.7 s avg (223), candy 2.2 s (198). IG: candy 112 views, skip 43.9; tree 5 views.
 Long 003: YT 1 view, FB 17, IG 1. Longs get no push yet. Channel 6 subs, 3.0K views, 16.8 h. No new comments.
 LESSON: hook gate works, keep it. For longs: topic with proven demand (viral reference), stronger cold open, better thumbnail; first FB drop at 4 s.
+
+## 30 Dec 01:15 (Studio + own YouTube search data)
+Channel 4 days: YT 5.1K views, 6 subs, monthly audience 2.6K, 99.8% new viewers. Shorts stayed 55.0%, 97.5% from Shorts feed. Pizza 1.2K, sidewalk 1.2K, tree 1.17K, candy 1.0K: every "good" short stops at 1.0-1.2K. Longs 5 / 0 / 2 views. IG 0 followers, FB 1. Plane short: 88 views in 1.5 h.
+FINDING: small channels growing now get their views from LONG videos; their Shorts sit at 1-3K as well (Proof by Bounce, Odd Body, ChronoBody, INW). So 1.2K on a short is normal; our dead longs are the real problem.
+FINDING: our topics are random curiosities. Proof by Bounce: random curiosities = 130-520 views each; then "how did they MAKE this impossible thing" = 653K, 682K, 367K, 117K in one week (1.55K subs).
+Format A "How did they make it?" : Proof by Bounce, Shop Floor Logic (Allen screws 106K, 2nd video 486).
+Format B "How X works" but the machine is a living animal (3-min nature documentary, low-poly 3D): Kungi 6 videos in 4 days: 81K, 230K, 220K, 23K, 25K, 37K (846 subs). INW 12 videos, 9 over 4.6K, best 78K.
+Others: body "every day" (Timebound 588K then 1-20K: fading), crash reconstructions of famous people (Contrail 450K/384K, others 480-740: needs a famous name), medieval castle nights (Building Atlas 345K, 145K; 15-min).

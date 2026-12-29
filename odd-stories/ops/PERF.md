@@ -30,3 +30,9 @@ FINDING: our topics are random curiosities. Proof by Bounce: random curiosities 
 Format A "How did they make it?" : Proof by Bounce, Shop Floor Logic (Allen screws 106K, 2nd video 486).
 Format B "How X works" but the machine is a living animal (3-min nature documentary, low-poly 3D): Kungi 6 videos in 4 days: 81K, 230K, 220K, 23K, 25K, 37K (846 subs). INW 12 videos, 9 over 4.6K, best 78K.
 Others: body "every day" (Timebound 588K then 1-20K: fading), crash reconstructions of famous people (Contrail 450K/384K, others 480-740: needs a famous name), medieval castle nights (Building Atlas 345K, 145K; 15-min).
+TREND THIS WEEK (checked on YouTube 30 Dec 01:30): paradox title "X is impossible. So how did they make it?", long 8-14 min, one object, cutaway drawing.
+Sepia Engeneering 3 videos in 3 days = 9.42K subs (needle 2.2M in 2 days, piston ring 580K, bulb wire 22K in 6 h). Style = simple 2D cutaways on paper + a few sketch pictures + one human story; first line "Look into the end of this needle."
+Atelier Fig. 1 steel bar 4.82M in 5 days. Inked Engineering 24 videos 10.1K subs (1.1M, 916K, 818K, 357K, recent 18-20K). One Strange Part 3 videos 3.59K subs (361K, 146K, 1.2K in 5 h). Encajando Piezas 5 videos 1.46K subs (867K, 55K, 47K).
+FAILS in same format: The Making Problem (foil 307, marble 41, 2 subs), The Impossible Step 520 and 4.1K, Tool Before (straight line) 6.5K. So title form alone is not enough.
+Already used up: needle, square hole, steel bar, clamp a ball, first flat surface, long hole, accurate screw/gear.
+PROPOSED to Ankit 30 Dec (waiting for his yes): same channel, one lane "How did they make it?". Topics: pencil lead, chain links, foil, marble swirl, straight line.

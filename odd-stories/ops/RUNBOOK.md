@@ -100,3 +100,4 @@ Used topics: cochineal/carmine candy, Thiery de Menonville heist, white-painted 
 - Used topics add: land a plane 2022, missing A battery / 9V cells, 747 autopilot 1985 / coffin corner. Next run (30 Dec 14:10): 2 reels for 30 Dec 23:30 and 31 Dec 05:30; the Wed long is DONE. Next long Fri 1 Jan 22:30.
 - Posts: 220 long YT+FB, 221 IG frame (both 30 Dec 22:30). Vertex Rs 34 (voice + 2 thumbnail images).
 - 29 Dec 18:10-19:00: 004 rebuilt before release: new first 21 s, countdown, new title/thumbnail (C2 "IT FLEW LIKE THIS?", reserve thumb_v2_alt "DON'T"), ending removed from texts. Files 004-jet/*_v2. Vertex total for 004 Rs 72.
+- 220 = YouTube only now; 221 cancelled (old caption could not be replaced: update_post does not change per-platform captions, so cancel and schedule again). New FB + IG posts scheduled 30 Dec 22:30 (see list_posts).

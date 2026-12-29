@@ -101,3 +101,20 @@ Used topics: cochineal/carmine candy, Thiery de Menonville heist, white-painted 
 - Posts: 220 long YT+FB, 221 IG frame (both 30 Dec 22:30). Vertex Rs 34 (voice + 2 thumbnail images).
 - 29 Dec 18:10-19:00: 004 rebuilt before release: new first 21 s, countdown, new title/thumbnail (C2 "IT FLEW LIKE THIS?", reserve thumb_v2_alt "DON'T"), ending removed from texts. Files 004-jet/*_v2. Vertex total for 004 Rs 72.
 - 220 = YouTube only now; 221 cancelled (old caption could not be replaced: update_post does not change per-platform captions, so cancel and schedule again). New FB + IG posts scheduled 30 Dec 22:30 (see list_posts).
+
+## HOLD CHECK (user reference 29 Dec 2026, @afrozcreate reel Dhh-MmYRVOg; captions read, audio not heard)
+Write these lines, with second marks, BEFORE any scene is built. One FAIL = rewrite the script, not the visuals.
+- **H, hook with curiosity (0-3 s):** line 1 must put a QUESTION in the viewer's head. A bare fact ("this is six batteries") is a FAIL unless it makes them ask why/where/how.
+- **O, open a loop (short: by 5 s, long: by 20 s):** say or show one exact thing they get only at the end. Never give the ending away.
+- **L, layer relatability (whole middle), three parts:**
+  1. real-life moment of the viewer ("you", their remote, their seat): short by 8 s, long by 40 s, then once per chapter.
+  2. RE-HOOK after every key point: a new question before the old answer gets cold (short: every 6-8 s, long: every 25-40 s).
+  3. WOW moment: one line that breaks what they believed (belief -> "actually..." -> why). At about 60-75% of the film.
+- **D, deliver the payoff:** answer the exact H/O promise, in the last 15-20%, clearly, before the CTA. Curiosity with no answer loses trust.
+Table to fill in script.py as a comment: letter | line | start sec | PASS/FAIL.
+
+Audit of films already made (own judgement, not data):
+- plane r009: H pass, O pass ("how do you land?" 9.9 s, late), L pass (viewer is in the seat), wow pass (teacher never flew it), D pass.
+- battery r010: H WEAK (fact), O LATE ("where is A?" 9.3 s), L LATE (own remote only at 27.9 s), D pass. Better line 1: "You've used double A. You've used triple A. So where is single A?"
+- long 004: H/O pass, L WEAK (viewer's own moment is thin until the seatbelt line), re-hooks ok, wow pass, D pass.
+Compare: r009/r010 = before HOLD. Reels from 30 Dec 23:30 = after HOLD. Judge on stayed %, avg view duration, retention at 4-8 s.

@@ -17,3 +17,8 @@ pizza 60.1 / 731 / 97% (1.2K views, 10 likes) ; sidewalk 56.1 / 702 / 76% (1.1K,
 Audience on pizza: US 45, UK 14.7, DE 11.2, CA 3.1 ; watch time TV 49.6, phone 31, tablet 17.8.
 Longs: 001 21 impressions CTR 9.5% avg 2:13 ; 002 2 impressions. Channel 5 subs, 2.5K views, 14.6 h.
 LESSON: an everyday thing that is visibly wrong in frame 1 keeps people (pizza, sidewalk). Unknown object or riddle line is swiped (bell). Frame 1 = action already happening, hookcheck.py must pass.
+
+## 29 Dec 14:15 (Studio): stayed% / engaged / avg view
+r007 candy 62.6 / 613 / 0:21 of 35 s (916 views, 5 likes) ; r008 tree 61.4 / 685 / 0:25 of 38 s, 66% (1,150 views in 9 h, 8 likes). First two reels made with HOOK GATE: best stay rates so far (bell was 3.7). FB: tree 9.7 s avg (223), candy 2.2 s (198). IG: candy 112 views, skip 43.9; tree 5 views.
+Long 003: YT 1 view, FB 17, IG 1. Longs get no push yet. Channel 6 subs, 3.0K views, 16.8 h. No new comments.
+LESSON: hook gate works, keep it. For longs: topic with proven demand (viral reference), stronger cold open, better thumbnail; first FB drop at 4 s.

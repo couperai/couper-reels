@@ -15,7 +15,7 @@ _m='''
     # music: cold open pulse / warm cruise / sneaky / closing dread / drop (no beat, sub + heart) / bloom / relief / strange / reveal / closing
     m0=[(38,57,62,65),(38,56,62,65),(34,58,62,65),(33,57,61,64)]
     arp(0,l0('a2')-.05,116,m0,.16);frame_drum(0,l0('a2')-.05,116,.42);drone(0,l0('a2'),[38,50],.03)
-    drone(l0('a2')+.2,l0('b1')-.25,[37,44,49],.055);heart(w('a2','and'),l0('b1')-.3,.72,.5);arp(l0('a3'),w('a3','and',1)-.1,116,m0,.12)
+    drone(l0('a2')+.2,l0('b1')-.25,[37,44,49],.055);heart(w('a2','and'),w('a3','see')-.1,.72,.5);arp(l0('a3'),w('a3','see')-.1,116,m0,.12);[A2(w('a3','see')+.4*q,tick(900+60*q),.22) for q in range(4)]
     A=[(50,57,62,66),(47,54,59,62),(43,50,55,59),(45,52,57,61)];arp(l0('b1'),l0('b4')-.05,104,A,.15);frame_drum(l0('b1'),l0('b3')-.1,104,.34)
     arp(l0('b4'),l0('b5')-.05,120,[(50,57,62,65),(48,55,60,64)],.14);frame_drum(l0('b4'),l0('b5')-.05,120,.30)
     arp(l0('b5'),w('b6','remember')-.1,96,[(53,57,60,65),(50,57,62,65),(46,53,58,62),(48,55,60,64)],.14);drone(l0('b5'),l0('c1')-.2,[50,57],.03);frame_drum(l0('b5'),w('b6','remember')-.1,96,.28)
@@ -35,6 +35,7 @@ _m='''
     arp(l0('g1'),l0('g3')-.05,96,[(50,57,62,65),(46,53,58,62),(53,57,60,65),(48,55,60,64)],.14);drone(l0('g1'),l0('g3'),[38,50],.03);frame_drum(w('g2','it',1) if 0 else l0('g2'),l0('g3')-.05,96,.30)
     P=[(53,57,60,65),(50,57,62,65),(46,53,58,62),(48,55,60,64)];arp(l0('g3'),l0('g5')-.15,110,P,.16);frame_drum(l0('g3'),l0('g5')-.15,110,.38)
     for _,a in CT[1:-1]: A2(a-.09,whoosh(.26,300,2400),.11)
+    tc=w('d1','click');[A2(tc-n_,tick(1500 if n_>10 else 1900),.05 if n_>10 else .13) for n_ in range(1,int(tc-l0('b1'))) if n_>10 and n_%10<3 or n_<=10]
     # beds
     for (n,a),(_,b) in zip(CT,CT[1:]):
         k=n[0]
@@ -44,9 +45,9 @@ _m='''
         if k=='B' and not l0('d2')<=a<l0('e4'): A2(a,fade(lp(nz(b-a),600),b-a,.08),.07)
         if n=='S3' or n=='S4' or n=='S5': jet(a,b,.10)
         if n in('X2','X3','X4','X5','X6'): wind(a,b,.05)
-    A2(0,boom(.9,150,40),.8);jet(0,CT[1][1],.26,170,80);A2(.02,screech(.8),.35);A2(w('a1','ten')-.05,tear(.6),.22);A2(w('a1','gone')-.03,boom(.5,120,45),.4);A2(w('a1','alive')-.05,chime([72,76,79,84],.05),.16)
-    for l in('a2','d1'): A2(w(l,'click')-.02,click(.5),1.1);A2(w(l,'click')-.02,snap(.18),.35);A2(w(l,'click')+.14,ding(330),.14)
-    A2(w('a2','and'),boom(1.2,110,30),.8);wind(w('a2','and'),l0('a3'),.20);A2(w('a3','wasn')-.02,ding(988),.12);A2(w('a3','hiding'),boom(.7,100,36),.4);A2(w('a3','and',1),creak(1.2),.04)
+    A2(0,boom(.9,150,40),.8);jet(CT[1][1],CT[2][1],.26,170,80);A2(CT[1][1],screech(.8),.30);A2(.02,tear(.5),.30);A2(w('a1','ten')-.05,tear(.6),.22);A2(w('a1','ripped')-.45,tear(.42),.45);A2(w('a1','flew')-.25,creak(.9),.07);[A2(w('a2','no',q)-.12,thud(),.55) for q in(0,1)];A2(w('a2','button')-.05,pop(),.4)
+    for t_ in(w('a2','pressed'),w('d1','click')): A2(t_-.02,click(.5),1.1);A2(t_-.02,snap(.18),.35);A2(t_+.14,ding(330),.14)
+    A2(w('a2','and'),boom(1.2,110,30),.8);wind(w('a2','and'),l0('a3'),.20);A2(w('a3','hiding'),boom(.7,100,36),.4);A2(w('a3','hiding'),creak(2.2),.05);A2(w('a3','spot')-.04,ding(988),.16)
     A2(l0('b1'),chime([74,78,81,86],.06),.14);A2(w('b2','pudding')-.05,pop(),.5);A2(w('b2','pudding'),chime([76,81,84,88],.05),.18);A2(w('b2','finally'),spring(),.07)
     A2(l0('b4')+.4,np.sin(2*np.pi*np.cumsum(420-250*T(1.2)/1.2)/SR)*np.minimum(1,(1.2-T(1.2))/.3),.07);A2(w('b4','too',1),fade(lp(np.sign(np.sin(2*np.pi*19*T(2.2))),300)*lp(nz(2.2),900),2.2,.2),.8)
     A2(l0('b5')+.2,chime([69,74,78],.08),.12);A2(w('b5','narrower') if any(x[0].startswith('narrower') for x in L['b5']) else w('b5','gets'),creak(.7),.07);A2(w('b6','remember')-.04,ding(784),.2)

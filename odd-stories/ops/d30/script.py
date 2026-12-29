@@ -1,8 +1,8 @@
 # 004 long: China Airlines 006, 19 Feb 1985 (NTSB/AAR-86/03). Ref: Mach Mechanics 6xiEMcAeVzQ (18.6k subs, 3.24M views, 26 Dec). Airline and people not named on screen.
 L=[[
-('a1',"This jumbo jet just landed. Ten feet of its tail is gone. And everybody on board is alive."),
-('a2',"It started with one click. One button. And two hundred seventy-four people fell six miles."),
-('a3',"Here's the scary part. That button was the autopilot. And it wasn't broken. It was hiding something. And nobody on that flight deck noticed."),
+('a1',"This jumbo jet flew like this. Ten feet of its tail... ripped off."),
+('a2',"No bomb. No crash. Just one button. The captain pressed it to help. And it dropped them six miles."),
+('a3',"Because the autopilot was hiding something. Right in front of his face. See if you can spot it, before he does."),
 ('b1',"February nineteenth, nineteen eighty-five. Taipei to Los Angeles."),
 ('b2',"Almost ten hours over the Pacific. And this guy finally got his pudding."),
 ('b3',"They're at forty-one thousand feet. Up here the air is so thin, a wing needs a lot of speed just to hold you up."),

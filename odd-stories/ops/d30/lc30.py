@@ -29,8 +29,8 @@ def spd(p,d,x):
 T0=105
 def P_():
     o=[];a=lambda s,t0,t1,bg=Yl,fg=DK,z=92,y=T0,xx=W/2:o.append((s,t0,t1,bg,fg,z,y,xx))
-    a('10 FEET OF TAIL: GONE',w('a1','ten'),w('a1','and')-.05,RDD,CR);a('274 ALIVE',w('a1','everybody'),e0('a1')+.3,GR);a('1 CLICK',w('a2','one'),w('a2','and')-.05,Yl,DK,120,840)
-    a('6 MILES DOWN',w('a2','fell'),e0('a2')+.3,RDD,CR,110);a('NOT BROKEN',w('a3','wasn'),w('a3','it',0) if 0 else w('a3','hiding')-.4,GR);a('HIDING SOMETHING',w('a3','hiding'),w('a3','nobody')-.1,Yl);a('NOBODY NOTICED',w('a3','nobody'),e0('a3')+.2,RDD,CR)
+    a('10 FEET: RIPPED OFF',w('a1','ten'),e0('a1')+.25,RDD,CR);a('NO BOMB',w('a2','no'),w('a2','no',1)-.05,CR,DK,110);a('NO CRASH',w('a2','no',1),w('a2','just')-.05,CR,DK,110);a('1 BUTTON',w('a2','one'),w('a2','pressed')-1.24,Yl,DK,120)
+    a('6 MILES DOWN',w('a2','six'),e0('a2')+.3,RDD,CR,110);a('HIDING SOMETHING',w('a3','hiding'),w('a3','right')-.05,Yl);a('CAN YOU SPOT IT?',w('a3','spot'),e0('a3')+.25,Yl,DK,110)
     a('FEB 19, 1985',l0('b1'),w('b1','taipei')-.05,Yl,DK,110);a('TAIPEI  >  LOS ANGELES',w('b1','taipei'),e0('b1')+.2,CR,DK,84);a('HOUR 10',l0('b2'),w('b2','and')-.1,CR);a('PUDDING!',w('b2','pudding')-.05,e0('b2')+.4,Yl,DK,120)
     a('41,000 FT: THIN AIR',w('b3','forty-one'),w('b3','wing')-.3,CR,DK,84);a('NEEDS SPEED',w('b3','speed'),e0('b3')+.2,Yl);a('TOO SLOW: IT DROPS',l0('b4'),w('b4','too',1)-.05,(20,100,200),CR,84);a('TOO FAST: IT SHAKES',w('b4','too',1),e0('b4')+.25,RDD,CR,84)
     a('HIGHER = NARROWER',w('b5','higher'),e0('b5')+.2,Yl);a('REMEMBER THE HALLWAY',w('b6','remember'),e0('b6')+.3,Yl,DK,84)
@@ -50,8 +50,8 @@ def P_():
 PL=P_()
 ZC=dict(K1=(.5,.45),K1b=(.5,.45),K9=(.5,.45),K6=(.35,.45),B5=(.42,.45),B2=(.42,.45),B7=(.45,.55),B8=(.5,.45),B9=(.45,.45),K7=(.62,.45),K12=(.5,.45),X2=(.55,.5),E1=(.4,.4))
 def kk(l,q,n=0,o=-.03): return w(l,q,n)+o
-PUN=[(kk('a1','is'),1.18,.62,.35),(kk('b2','finally'),1.22,.45,.42),(kk('b5','higher'),1.12,.5,.45),(kk('b6','remember'),1.15,.5,.5),(kk('c3','it'),1.2,.5,.5),(kk('c5','so'),1.0,.5,.5),(kk('c6','rudder'),1.25,.35,.55),(kk('c7','a',0) if 0 else kk('c7','all'),1.25,.45,.5),(kk('c8','but'),1.22,.5,.45),(kk('d1','he',0),1.15,.62,.42),(kk('d2','lets'),1.12,.45,.5),(kk('d4','you'),1.2,.45,.45),(kk('d6','if'),1.18,.45,.42),(kk('d6','right'),1.35,.42,.42),(kk('e3','so'),1.18,.6,.42),(kk('f1','condition'),1.2,.40,.45),(kk('f3','the'),1.25,.55,.7),(kk('g1','investigators'),1.0,.5,.5),(kk('g2','it',1),1.1,.5,.5),(kk('g3','keep'),1.25,.45,.6),(kk('g4','follow'),1.15,.45,.42),(kk('g4','and'),1.0,.5,.5)]
-SHK=[(w('a2','click'),14),(w('d1','click'),16),(w('d6','five'),22),(w('d8','ripping'),24),(w('d8','pieces')+.3,16),(l0('e1'),14),(w('f5','lands')+.55,12),(w('g5','found')-.02,12)]
+PUN=[(kk('a2','just'),1.0,.5,.5),(kk('b2','finally'),1.22,.45,.42),(kk('b5','higher'),1.12,.5,.45),(kk('b6','remember'),1.15,.5,.5),(kk('c3','it'),1.2,.5,.5),(kk('c5','so'),1.0,.5,.5),(kk('c6','rudder'),1.25,.35,.55),(kk('c7','a',0) if 0 else kk('c7','all'),1.25,.45,.5),(kk('c8','but'),1.22,.5,.45),(kk('d1','he',0),1.15,.62,.42),(kk('d2','lets'),1.12,.45,.5),(kk('d4','you'),1.2,.45,.45),(kk('d6','if'),1.18,.45,.42),(kk('d6','right'),1.35,.42,.42),(kk('e3','so'),1.18,.6,.42),(kk('f1','condition'),1.2,.40,.45),(kk('f3','the'),1.25,.55,.7),(kk('g1','investigators'),1.0,.5,.5),(kk('g2','it',1),1.1,.5,.5),(kk('g3','keep'),1.25,.45,.6),(kk('g4','follow'),1.15,.45,.42),(kk('g4','and'),1.0,.5,.5)]
+SHK=[(w('a2','pressed'),16),(w('a1','ripped'),16),(w('a2','dropped'),10),(w('d1','click'),16),(w('d6','five'),22),(w('d8','ripping'),24),(w('d8','pieces')+.3,16),(l0('e1'),14),(w('f5','lands')+.55,12),(w('g5','found')-.02,12)]
 LU=np.array([255*((v/255)**1.38*.80+.20*(v/255)) for v in range(256)]).clip(0,255).astype(np.uint8)
 CN={};LAST=None
 def base(x):
@@ -69,7 +69,7 @@ def cap(d,t):
             return
 def frame(N):
     x=N/30;i,n,a,u,im=base(x);z=1+.012*u*.6;cx,cy=ZC.get(n,(.5,.45));z*=1+.045*max(0,1-u/.16)**2
-    if i==0: z=1.0+.10*max(0,1-u/.35)**2
+    if i==0: z=1.0+.42*SM(min(1,u/1.6));cx,cy=.62,.10
     b=CUTS[i+1][1]
     for t0,q,qx,qy in PUN:
         if a<=t0<=x<b: z,cx,cy=q*(1+.010*(x-t0)+.04*max(0,1-(x-t0)/.14)**2),qx,qy
@@ -92,6 +92,9 @@ def frame(N):
     if n in('K14','K3') and l0('c7')<x<e0('c8'):
         v=SM(R(x,l0('c7'),w('c7','limit')));bx=560;glass(p,(W/2-bx/2-20,170,W/2+bx/2+20,250));d=ImageDraw.Draw(p);d.rounded_rectangle((W/2-bx/2,192,W/2+bx/2,228),12,fill=(40,54,60));d.rounded_rectangle((W/2-bx/2,192,W/2-bx/2+max(20,bx*v),228),12,fill=GR if v<.55 else Yl if v<.9 else RDD);txt(d,(W/2,150),'WHEEL LEFT',44,CR,6)
     act=None
+    tc=w('d1','click')
+    if l0('b1')+.1<=x<tc:
+        r_=tc-x;k_=min(1,(x-l0('b1')-.1)/.25);glass(p,(W-470,140,W-34,228),20,170);d=ImageDraw.Draw(p);d.text((W-452,160),'BUTTON IN',font=F(40),fill=CR);d.text((W-54,152),f'{int(r_//60)}:{int(r_%60):02d}',font=F(58),fill=RDD if r_<10 and int(x*4)%2 else Yl,anchor='ra')
     for s,t0,t1,bg,fg,zz,y,xx in PL:
         if t0-.05<=x<t1: pill(d,xx,y if not(n in('K14','K3') and l0('c7')<x<e0('c7')) or y!=T0 else 78,s,zz if not(n in('K14','K3') and l0('c7')<x<e0('c7')) else min(zz,76),fg,bg,back(R(x,t0-.05,t0+.2)))
     if l0('g1')<=x<e0('g1') or l0('f7')<=x<e0('f7') or l0('c6')<=x<e0('c6'): txt(d,(36,1056) if 0 else (36,30 if x>l0('f4') else 230),'Source: NTSB/AAR-86/03',28,CR,3,'lm',600)

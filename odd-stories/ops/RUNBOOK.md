@@ -1,6 +1,19 @@
 # ODD STORIES EXPLAINED - daily runbook (Ankit's instructions, 25 Dec 2026)
 Channel: @OddStoriesExplained (YT UCe0rDpRSTKuctiRLExl6B2w), IG odd_stories_explained, FB page 1532243019981040.
 POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f22__* (ws:7). Never touch other workspaces.
+## NEWEST PLAN (30 Dec 2026 23:07, Ankit; starts 31 Dec). REPLACES "2 reels a day + 4 longs a week" everywhere below
+CADENCE: 1 short a day, 1 long a week (16:9, 20-25 min). One true story per week.
+FLOW: 7 daily shorts tell about the first HALF of the story > Friday 22:30 IST the full story goes up on YouTube (also FB long) > new story starts.
+WEEK 1: 31 Dec 05:30 = foil (single short, already queued). Story 1: Part 1 = Fri 1 Jan 05:30 ... Part 7 = Thu 7 Jan 05:30. Long = Fri 8 Jan 22:30. Story 2 Part 1 = Fri 8 Jan 05:30. No long on Fri 1 Jan.
+SLOT: 05:30 IST (= 7 pm US East). After a week compare with another slot.
+ORDER OF WORK: a) topic gate + research from 5+ good sources, fact sheet with links b) STORY.md five lines + does it fit? needs a real person, a loss, a clock, a midpoint reveal, enough for 20-25 min. If not, drop it c) beat sheet of the WHOLE long first d) cut points for 7 shorts up to the midpoint reveal e) then scenes. No short is written before c.
+EACH SHORT: 25-35 s; understandable to someone who missed all other parts; has its OWN small payoff, then one bigger question left open. Never a bare teaser: that kills watch time and trust. Part number small on the picture ("Part 2 of 7") and on the cover with the story name; the hook stays bigger than the part number.
+REDIRECT (true wording only): before the long is up "Full story this Friday on our YouTube channel, Odd Stories Explained"; when it is up "Full story is on our YouTube channel". YT: channel name + description link, after Friday add the long's link to all 7 descriptions and as related video. IG: caption links are not clickable, so name the channel @OddStoriesExplained and keep the link in bio. FB: link in caption or first comment.
+VERSIONS: V1 = YouTube + Instagram (same file). V2 = Facebook: own opening line, own first 8 s (FB loses half between 3 and 8 s), larger captions, own cover text. Judge both by the drop-off curve weekly.
+TEST 4-5 TIMES per short, write the result of each round in the log: 1 script (story_check + 5 hooks) 2 stills of every scene 3 rough cut on mute: is it clear? 4 hookcheck + 3-8 s 5 final ear.py + frame sheet + phone size. A failed round = fix and repeat. Not ready in time = say so, never post half-made.
+LONG: 3,200-3,900 words at ~155/min; built in stages through the week (script by day 2, voice day 3, scenes days 3-7, checks day 8), sets shared with the shorts but NEW cameras and scenes, second half of the story exists only here. Peak every 2-3 min. Vertex cap Rs 150 for the long.
+SIMPLE COMMENTS: reply without asking; complaints/business: ask.
+
 ## START HERE (30 Dec 2026 22:40, Ankit): formulas, ears, no slop
 Before writing ANY script read STORY.md and follow A-G. Checks: `story_check.py` on the script, `ear/ear.py FINAL --script script.txt` on the finished file (offline: CED-small sounds, Parakeet words, FFmpeg loudness; setup: pip sherpa-onnx + the 2 models from k2-fsa releases asr-models / audio-tagging-models into ear/).
 ear.py found masked words on 30 Dec ("eight tiny grooves" heard as "18 glues"): music/effects too loud. Fix = `full/vfwd.py` (duck mix under speech 8 dB, lay clean voice on top); use it for every final mix. Loudness range was only ~2.3 LU: plan real quiet before reveals.
@@ -75,7 +88,7 @@ Studied: Aprilynne Alter KE4zqD0ONDI, vidIQ Yv6RLQv889M, Isaac mI7cq4uHCZ4, Dill
 1. Start from what the viewer should WONDER and FEEL, not from what to show. 2. Text must not repeat the title: thumb asks, title gives context. 3. Max 3 words (4 rarely), 3 or fewer focal points, plain background (teal behind the orange coat), no busy patterns. 4. Moment BEFORE the outcome + visible stakes. 5. Odd camera or odd situation (pattern interrupt), not a shocked face for its own sake (many commenters dislike that). 6. TV 50% test: cover the bottom half, must still make sense; faces and text in the top part. 7. Shrink to 168x94 and 100x56 and view in grey; emotion must still read. 8. Nothing important bottom right (duration stamp); text never over a face or ears. 9. Look at a few references, preferably from outside the niche; do not copy one. 10. Render 2-3 different concepts, compare on a dark feed, keep the runner-up for a swap or A/B test (A/B needs enough views).
 Tools: full/th28.py (bagview, secret, grip, shout, circlet, tunnel), full/thx28.py (grade + text). 002: B "DON'T TELL HIM" live, A inside-the-bag "4,000 COINS?" in reserve. Decide a swap on CTR only after enough impressions.
 ## Slots (IST = US afternoon/evening)
-Reels 23:30 and 05:30 (first day 02:30, 06:30). Long: Sun, Mon, Wed, Fri 22:30. YT/FB `long`, IG `reel` with ig frame (full/frame.py).
+OLD, see NEWEST PLAN at the top. Reels 23:30 and 05:30 (first day 02:30, 06:30). Long: Sun, Mon, Wed, Fri 22:30. YT/FB `long`, IG `reel` with ig frame (full/frame.py).
 ## Pipeline (/home/claude/odd; backup couperai/couper-reels odd-stories/ops)
 full/: lib.py sets.py sh.py (3D, bpy venv full/bv) - rall.py 16:9 region render - rv.py vertical render (sensor_fit HORIZONTAL, CAM dict) - rcomp.py vertical compositor - raud.py audio/captions - final.py 16:9 compositor - aud.py sound - fa.py align - gfx.py 2D - cov.py cover text - th.py/thv.py thumbnail 3D.
 tts.py: Gemini voice (keys read from his attached file, never print). Quota ~10 calls/day shared with other chats, resets 13:30 IST: put several scripts in one call with clear pauses.

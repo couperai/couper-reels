@@ -36,3 +36,6 @@ Atelier Fig. 1 steel bar 4.82M in 5 days. Inked Engineering 24 videos 10.1K subs
 FAILS in same format: The Making Problem (foil 307, marble 41, 2 subs), The Impossible Step 520 and 4.1K, Tool Before (straight line) 6.5K. So title form alone is not enough.
 Already used up: needle, square hole, steel bar, clamp a ball, first flat surface, long hole, accurate screw/gear.
 PROPOSED to Ankit 30 Dec (waiting for his yes): same channel, one lane "How did they make it?". Topics: pencil lead, chain links, foil, marble swirl, straight line.
+
+### 30 Dec drop-off (see RUNBOOK rule 1 for numbers)
+Pencil v2 / foil v2 are the first shorts with no raccoon before the last ~9 s, object-only covers, and a new event at 4-8 s.

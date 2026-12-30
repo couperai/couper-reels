@@ -127,3 +127,14 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - r011 pencil (post 251, 30 Dec 23:30), r012 foil (31 Dec 05:30). Topic format from Sepia Engeneering / Encajando Piezas "how did they make it" trend.
 - PREDICTION: stayed 65%+ and avg view over 70% (tree: 61.4%, 66%). Compare on 31 Dec / 1 Jan.
 - Shared YouTube API quota ran out on 30 Dec before 13:30 IST; it came back after 13:30. Reply/check after 13:30 when 403 quota appears.
+
+## 30 Dec 2026 (15:03) USER RULES: DROP-OFF CHECK + RACCOON PLACE (overrides older "raccoon in every shot" rules)
+1. DAILY, before writing new shorts: for the last 2 shorts read WHERE people leave.
+   - Facebook: per-second curve from post_stats. Instagram: 3 s skip % and avg watch. YouTube: Studio > video > Analytics > Engagement (stayed %, curve; curve needs up to 2 days). Switch the laptop browser back to Hidden Ledger afterwards.
+   - Write the seconds in PERF.md, name what was on screen there, and fix exactly that beat in the next 2 shorts.
+   - Baseline 30 Dec: FB 100% till 3 s, half gone by 8 s (pizza 81>44, sidewalk 88>55, candy 65>30, tree 87>53, plane 89>67, battery 87>54), flat after, second fall at the closing request. IG skip 39-47%. YT stayed: tree 61.5, pizza 59.9, plane 21.4 (worst).
+   - So: 4-8 s must hold a NEW event or a new question, never a talking face. Closing request short.
+2. RACCOON: only at the END to ask the question, or as DETECTIVE (hat + magnifier) in a mystery / thinking moment that explains the story. Never in the first 10 s, never on the cover or first frame. Everything else = objects acting out the script, close, filling the frame.
+3. This is a TEST: whether he causes the skips is not proven (tree and pizza had him and did best). Compare pencil/foil with tree 61.5% / pizza 59.9% after 24 h and report honestly.
+4. Ordinary friendly comments: reply without asking. Ask only for complaints, controversy, business.
+5. Look: post:{ao,R,z0,z1} contact shadow + depth of field focused on the prop, light shafts, warm bokeh.

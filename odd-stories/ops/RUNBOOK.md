@@ -1,6 +1,11 @@
 # ODD STORIES EXPLAINED - daily runbook (Ankit's instructions, 25 Dec 2026)
 Channel: @OddStoriesExplained (YT UCe0rDpRSTKuctiRLExl6B2w), IG odd_stories_explained, FB page 1532243019981040.
 POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f22__* (ws:7). Never touch other workspaces.
+## START HERE (30 Dec 2026 22:40, Ankit): formulas, ears, no slop
+Before writing ANY script read STORY.md and follow A-G. Checks: `story_check.py` on the script, `ear/ear.py FINAL --script script.txt` on the finished file (offline: CED-small sounds, Parakeet words, FFmpeg loudness; setup: pip sherpa-onnx + the 2 models from k2-fsa releases asr-models / audio-tagging-models into ear/).
+ear.py found masked words on 30 Dec ("eight tiny grooves" heard as "18 glues"): music/effects too loud. Fix = `full/vfwd.py` (duck mix under speech 8 dB, lay clean voice on top); use it for every final mix. Loudness range was only ~2.3 LU: plan real quiet before reveals.
+ear.py hears files we have; it cannot pull audio out of YouTube links. For links: transcript panel in the browser + frame sheet.
+
 ## What Ankit asked
 - 2 reels EVERY day on IG+FB+YT Shorts, each with cover + caption with emojis. 4+ long videos a week (16:9) on YT+FB, vertical framed version on IG.
 - No pre-made topics. Each day look at 2-5 NEW videos from new / low-subscriber channels reaching lakhs/millions fast; study script, dialogue, storytelling, scene animation, motion graphics, editing. Take only the FORMAT; own topic angle, script, 3D. Never reuse clips, wording, characters.

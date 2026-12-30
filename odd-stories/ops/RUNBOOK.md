@@ -118,3 +118,12 @@ Audit of films already made (own judgement, not data):
 - battery r010: H WEAK (fact), O LATE ("where is A?" 9.3 s), L LATE (own remote only at 27.9 s), D pass. Better line 1: "You've used double A. You've used triple A. So where is single A?"
 - long 004: H/O pass, L WEAK (viewer's own moment is thin until the seatbelt line), re-hooks ok, wow pass, D pass.
 Compare: r009/r010 = before HOLD. Reels from 30 Dec 23:30 = after HOLD. Judge on stayed %, avg view duration, retention at 4-8 s.
+
+## 30 Dec 2026: ACTING LAYER + HOLD reels (template for next reels)
+Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on story, hook, CHARACTER and ANIMATION because people skip; use the render keywords.
+- film/act.js = keyed poses with overshoot, squash on hits, ear drag, breathing, eye darts, auto blink. Use it for EVERY raccoon scene. Raccoon close to camera, face fully visible, props BELOW the face, table free for captions.
+- Sets film/pencil.js (workshop) and film/foil.js (kitchen, rolling mill, twin raccoon coat teal). Compositor full/rc30r.py, sound full/d30raud.py, covers cv30r.py + cvt30r.py. Text strip only in the top 200 px; captions capL/capB.
+- Hook picture must show the ODD THING itself readable without labels (foil v1 had two equal greys: rebuilt).
+- r011 pencil (post 251, 30 Dec 23:30), r012 foil (31 Dec 05:30). Topic format from Sepia Engeneering / Encajando Piezas "how did they make it" trend.
+- PREDICTION: stayed 65%+ and avg view over 70% (tree: 61.4%, 66%). Compare on 31 Dec / 1 Jan.
+- Shared YouTube API quota ran out on 30 Dec before 13:30 IST; it came back after 13:30. Reply/check after 13:30 when 403 quota appears.

@@ -163,3 +163,9 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - Fixed in tests: splash clump, smiling pilot (frown now default), FUEL under caption, "WAIT..." overlay removed.
 - Long: beat sheet in w1/BIBLE.md, Act 1 draft in w1/long_act1.md. 1 Jan: Act 2 + 3 and the fact checks listed at its end.
 - NEXT part 2 "88 strangers" for 2 Jan 05:30 IST. Put the long's link into all 7 descriptions once live.
+
+## 31 Dec 21:03 USER REQUEST: 15 MIN BANK FILM (w2/, "THE BANK ROBBERS WHO NEVER TOUCHED THE MONEY")
+- He asked for it himself, incl. link to the current bank hacks (21:08). Script + facts + 7 shorts plan + opening 0:43 done and sent: w2/BIBLE.md, script.py, shorts.md, Bank_Film_Opening.mp4 (gk/film/vlt.js, clips O1v-O8v, frames gk/lf).
+- Render speed measured: ~1,315 frames of 1080p in ~26 min = ~0.85 frames/s. 14.8 min film = ~26,600 frames = ~9 h of render. Do it chapter by chapter in the daily runs.
+- WAITING FOR HIS ANSWER: which long goes 8 Jan. If he picks the bank film for 8 Jan, change "January eighth" in every Needle part (voice line s, end card, captions of posts 290/291) to the 15th. No answer = Needle 8 Jan, bank film 15 Jan.
+- Re-check the December news lines on publish day.

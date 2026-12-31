@@ -7,7 +7,7 @@ R={'p1':[
 ('e',"So he tries other islands... and that's when he gets it. The needle is broken."),
 ('g',"Now he's two hours late, he's burning the last of his gas, and nobody on Earth knows where he is. Not even him."),
 ('r',"So how do you find a man who can't tell you where he is?"),
-('s',"You ask him to look at the sun. Part two's tomorrow. Full story, January fifteenth, on our YouTube."),
+('s',"You ask him to look at the sun. Part two's tomorrow. Full story, January fifteenth, on our YouTube. Happy New Year!"),
 ]}
 V={'yt':'hbcdegrs','fb':'xhbcegrs'}
 if __name__=='__main__':

@@ -175,3 +175,7 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - He asked how 2 longs a week would be. Advice given: one until the first big film is out, then try 2 (one big + one 6-8 min). Follow his answer.
 - Jet long (post 220, HKce6TNTeTw): Studio 31 Dec 22:02: 3.0K impressions, CTR 10.4%, 429 views, avg 0:50 of 4:10, 91% Suggested (Airbus Beluga Level Up 25.9%). New thumbnail thumb_v3 "DON'T" (button + ocean in the windshield, no raccoon) set 31 Dec ~22:03. COMPARE CTR before/after on 2 Jan: if clearly below 10.4%, put thumb_v2 back and tell him. Thumbnail images cost Rs 21.
 - LESSON: longs lose people, not clicks. First 60 s of the bank film matter most.
+
+## 31 Dec 23:51 HE ASKED: New Year element in the 1 Jan reel. DONE.
+- Part 1 now = posts 313 (IG+YT) and 314 (FB), files w1p1-needle-*-ny (commit c63084d): last 2 s raccoon cheers, "Happy New Year!", confetti + fireworks, "HELLO 2027!". 309/310 cancelled.
+- ONLY for Part 1. For Part 2 start from w1/old/rc_before_ny.py, aud_before_ny.py (no New Year code); ndl.js shot S has a cheer key at 5.19 s.

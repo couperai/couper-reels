@@ -45,6 +45,24 @@ def tag(d,s,z,fg,bg,k,y=175,mx=800,x=W/2-25):
     if k<.06: return
     while F(z).getlength(s)>mx-70: z-=2
     pill(d,x,y,s,z,fg,bg,k)
+_r=np.random.default_rng(2027);CF=[(_r.uniform(0,1080),_r.uniform(-500,-20),_r.uniform(420,900),_r.uniform(0,6.3),_r.uniform(4,11),int(_r.integers(0,6)),_r.uniform(13,24)) for _ in range(150)]
+CC=[(255,214,40),(235,48,40),(40,170,160),(255,250,240),(245,140,40),(90,200,120)]
+BU=[(0.0,190,640,CC[0]),(.22,905,560,CC[4]),(.5,330,300,CC[3]),(.75,860,860,CC[1]),(.95,150,900,CC[2])]
+def newyear(p,u):
+    if u<0: return
+    G=np.zeros((H//2,W//2,3),np.uint8)
+    for t0,cx,cy,c in BU:
+        k=u-t0
+        if 0<=k<.95:
+            r1=250*(1-math.exp(-5*k));r0=max(0,r1-90*(1-k));b=1-(k/.95)**2
+            for i in range(20):
+                a=i/20*6.283+t0*9;l=1 if i%2 else .72;P=lambda r:(int((cx+math.cos(a)*r*l)/2),int((cy+math.sin(a)*r*l+150*k*k)/2))
+                cv2.line(G,P(r0),P(r1),tuple(int(q*b) for q in c),4,cv2.LINE_AA);cv2.circle(G,P(r1),5,tuple(int(q*b) for q in c),-1,cv2.LINE_AA)
+    G=cv2.addWeighted(G,1,cv2.GaussianBlur(G,(0,0),7),1.1,0);G=cv2.resize(G,(W,H));A=np.asarray(p).astype(np.int16);p.paste(Image.fromarray(np.clip(A+G,0,255).astype(np.uint8)));d=ImageDraw.Draw(p)
+    for x0,y0,v,a,sp,c,z in CF:
+        y=y0+v*u*1.9;x=x0+40*math.sin(a+u*4)
+        if -30<y<H+30:
+            q=a+sp*u;f=abs(math.cos(sp*u+a))*.8+.2;ca,sa=math.cos(q),math.sin(q);d.polygon([(x+dx*z*ca-dy*z*f*.6*sa,y+dx*z*sa+dy*z*f*.6*ca) for dx,dy in((-1,-1),(1,-1),(1,1),(-1,1))],fill=CC[c])
 class Film:
     def __init__(s,v):
         s.v=v;s.o,s.D=tl(v);s.C=chunks(v,s.o);s.cut=[(l,s.o[l][0]-(.0 if i==0 else .06)) for i,l in enumerate(V[v])]
@@ -89,6 +107,7 @@ class Film:
             else: top(d,'NOT EVEN HIM.',165,CR,K(z_))
         if n=='r': top(d,'WHERE IS HE?',165,Y,K(w('r','where')-.05)) if x>=w('r','where')-.05 else tag(d,'HOW DO YOU FIND HIM?',94,DK,CR,K(a+.1))
         if n=='s':
+            newyear(p,x-(w('s','happy')-.06));d=ImageDraw.Draw(p)
             t1,t2=w('s','part')-.05,w('s','full')-.05
             if x<t1: tag(d,'LOOK AT THE SUN...',98,DK,Y,K(a+.1))
             elif x<t2: tag(d,'PART 2: TOMORROW',104,CR,TL,K(t1))
@@ -96,6 +115,7 @@ class Film:
                 k=K(t2);top(d,'FULL STORY: JANUARY 15',120,Y,k,y=165);k2=K(t2+.35);k2>.06 and pill(d,W/2-25,290,'YouTube: @OddStoriesExplained',46,CR,(205,20,20),k2)
         if n not in('s',) or x<s.w('s','full')-.05: d.text((40,1800),'THE NEEDLE LIED  |  PART 1 OF 7',font=F(32,600),fill=CR,stroke_width=4,stroke_fill=DK,anchor='ls')
         else: d.text((40,1800),'True story. Sources in the description',font=F(32,600),fill=CR,stroke_width=4,stroke_fill=DK,anchor='ls')
+        if n=='s': K2=K(w('s','happy')-.06);K2>.06 and txt(d,(W/2,420),'HELLO 2027!',122*K2,Y,18,ext=9)
         capn(d,x,s.C,[c[1] for c in s.cut],s.v=='fb',1650 if n=='g' and s.w('g','burning')-.05<=x<s.w('g','nobody')-.05 else 1470);p.paste(logo,(W-120,40),lm);return p
 def covers():
     for v,L,ys in(('yt',[('THE NEEDLE LIED',CR),('NO ISLAND.',Y)],(250,420)),('fb',[('THIS NEEDLE',CR),('IS LYING',(255,120,40))],(235,415))):

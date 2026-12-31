@@ -44,7 +44,8 @@ def build(v):
     BP=60/104;ms=(57,64,60,64,56,64,59,64)
     i=0
     while r+.1+i*BP/2<D-.3: A(r+.1+i*BP/2,note(ms[i%8],.7),.05,(-1)**i*.3);i%2==0 and A(r+.1+i*BP/2,lp(nz(.09),500)*np.exp(-np.arange(int(.09*SR))/SR*45),.6);i+=1
-    A(r-.05,whoosh(.3,350,2600),.16);A(w('r','where')-.03,pop(),.35);A(w('s','look')-.05,chime([76,81,84,88],.05),.20);A(w('s','sun')-.02,ding(1760),.10);A(w('s','part')-.03,pop(),.4);A(w('s','full')-.03,whoosh(.25,400,3200),.2);A(w('s','january')-.02,chime([81,85,88],.05),.16);A(D-.42,squeak(1300,1),.05)
+    A(r-.05,whoosh(.3,350,2600),.16);A(w('r','where')-.03,pop(),.35);A(w('s','look')-.05,chime([76,81,84,88],.05),.20);A(w('s','sun')-.02,ding(1760),.10);A(w('s','part')-.03,pop(),.4);A(w('s','full')-.03,whoosh(.25,400,3200),.2);A(w('s','january')-.02,chime([81,85,88],.05),.16)
+    y0=w('s','happy');A(y0-.12,whoosh(.3,600,4000),.22);[A(y0+t,lp(nz(.5),1400)*np.exp(-np.arange(int(.5*SR))/SR*9),.55,p_) for t,p_ in((-.04,-.5),(.18,.5),(.46,-.3),(.71,.4),(.91,-.5))];[A(y0+.05+t,bp(nz(.6),3000,9000)*np.exp(-np.arange(int(.6*SR))/SR*5),.10,p_) for t,p_ in((0,-.5),(.22,.5),(.5,0))];A(y0,chime([76,81,85,88,93],.06),.22)
     X*=.62;y=np.frombuffer(subprocess.run(f'ffmpeg -v error -i {W1}v_p1.wav -ar 48000 -ac 1 -f f32le -',shell=True,capture_output=True).stdout,np.float32)
     vv=np.zeros(n,np.float32)
     for l in V[v]:

@@ -93,7 +93,7 @@ class Film:
             if x<t1: tag(d,'LOOK AT THE SUN...',98,DK,Y,K(a+.1))
             elif x<t2: tag(d,'PART 2: TOMORROW',104,CR,TL,K(t1))
             else:
-                k=K(t2);top(d,'FULL STORY: JANUARY 8',120,Y,k,y=165);k2=K(t2+.35);k2>.06 and pill(d,W/2-25,290,'YouTube: @OddStoriesExplained',46,CR,(205,20,20),k2)
+                k=K(t2);top(d,'FULL STORY: JANUARY 15',120,Y,k,y=165);k2=K(t2+.35);k2>.06 and pill(d,W/2-25,290,'YouTube: @OddStoriesExplained',46,CR,(205,20,20),k2)
         if n not in('s',) or x<s.w('s','full')-.05: d.text((40,1800),'THE NEEDLE LIED  |  PART 1 OF 7',font=F(32,600),fill=CR,stroke_width=4,stroke_fill=DK,anchor='ls')
         else: d.text((40,1800),'True story. Sources in the description',font=F(32,600),fill=CR,stroke_width=4,stroke_fill=DK,anchor='ls')
         capn(d,x,s.C,[c[1] for c in s.cut],s.v=='fb',1650 if n=='g' and s.w('g','burning')-.05<=x<s.w('g','nobody')-.05 else 1470);p.paste(logo,(W-120,40),lm);return p

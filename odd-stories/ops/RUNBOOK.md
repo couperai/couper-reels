@@ -169,3 +169,9 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - Render speed measured: ~1,315 frames of 1080p in ~26 min = ~0.85 frames/s. 14.8 min film = ~26,600 frames = ~9 h of render. Do it chapter by chapter in the daily runs.
 - WAITING FOR HIS ANSWER: which long goes 8 Jan. If he picks the bank film for 8 Jan, change "January eighth" in every Needle part (voice line s, end card, captions of posts 290/291) to the 15th. No answer = Needle 8 Jan, bank film 15 Jan.
 - Re-check the December news lines on publish day.
+
+## 31 Dec 21:59 HE SAID YES: BANK FILM = FRI 8 JAN 22:30 IST. THE NEEDLE LIED LONG = FRI 15 JAN 22:30 IST.
+- Part 1 re-voiced to "January fifteenth": posts 309 (IG+YT) and 310 (FB); 290/291 cancelled. ALL Needle parts 2-7 must say January 15.
+- He asked how 2 longs a week would be. Advice given: one until the first big film is out, then try 2 (one big + one 6-8 min). Follow his answer.
+- Jet long (post 220, HKce6TNTeTw): Studio 31 Dec 22:02: 3.0K impressions, CTR 10.4%, 429 views, avg 0:50 of 4:10, 91% Suggested (Airbus Beluga Level Up 25.9%). New thumbnail thumb_v3 "DON'T" (button + ocean in the windshield, no raccoon) set 31 Dec ~22:03. COMPARE CTR before/after on 2 Jan: if clearly below 10.4%, put thumb_v2 back and tell him. Thumbnail images cost Rs 21.
+- LESSON: longs lose people, not clicks. First 60 s of the bank film matter most.

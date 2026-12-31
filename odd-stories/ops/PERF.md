@@ -48,3 +48,4 @@ Pencil v2 / foil v2 are the first shorts with no raccoon before the last ~9 s, o
 - Jet long YT 228 views, 1.6K impressions, CTR 10.6%, 95% Suggested, avg 0:46 of 4:10. FB long 114 views, 41% gone in 6 s.
 - Channel 7.0K views, 7 subs. IG 0, FB 1 followers.
 - Raccoon-free body did better on YT + IG (small sample).
+- 31 Dec 22:02 jet long: 3.0K impressions, CTR 10.4%, 429 views, avg 0:50 of 4:10 (20%). Thumbnail changed after this reading.

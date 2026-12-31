@@ -39,3 +39,12 @@ PROPOSED to Ankit 30 Dec (waiting for his yes): same channel, one lane "How did 
 
 ### 30 Dec drop-off (see RUNBOOK rule 1 for numbers)
 Pencil v2 / foil v2 are the first shorts with no raccoon before the last ~9 s, object-only covers, and a new event at 4-8 s.
+
+## 31 Dec 14:12 IST reading
+- Foil IG 1,261 views, reach 1,117, skip 22.6%, 27.7 of 32 s (86.7%), 18 likes = best so far. Pencil IG 266, skip 32.3%.
+- Foil FB 199 views, 5.9 s; 90>46% between 3.6 and 5.4 s, exactly on the inserted "...Wait for it" line. LESSON: never insert a wait line; odd fact = cold open.
+- Pencil FB 92 views, 8.1 s, 60% at 7.5 s. Second fall at the closing request.
+- Pencil YT ~1.4K views, stayed 63.3% (best; tree 61.5, pizza 59.9). Foil YT only 38 min old (quota moved it 05:30 > 13:33).
+- Jet long YT 228 views, 1.6K impressions, CTR 10.6%, 95% Suggested, avg 0:46 of 4:10. FB long 114 views, 41% gone in 6 s.
+- Channel 7.0K views, 7 subs. IG 0, FB 1 followers.
+- Raccoon-free body did better on YT + IG (small sample).

@@ -156,3 +156,10 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 3. This is a TEST: whether he causes the skips is not proven (tree and pizza had him and did best). Compare pencil/foil with tree 61.5% / pizza 59.9% after 24 h and report honestly.
 4. Ordinary friendly comments: reply without asking. Ask only for complaints, controversy, business.
 5. Look: post:{ao,R,z0,z1} contact shadow + depth of field focused on the prop, light shafts, warm bokeh.
+
+## LOG 31 Dec: WEEK 1 "THE NEEDLE LIED" (used topic: Cessna 188 Pacific rescue)
+- Part 1 scheduled 1 Jan 05:30 IST: post 290 (IG+YT, w1p1-needle-yt), post 291 (FB, w1p1-needle-fb). Commit 06f557b in couper-reels.
+- Pipeline: w1/script.py > voice.py > alb.py (al.json) > gk/film/ndl.js + clips.json L1* > rv.sh > w1/aud.py (sound+voice mix) > w1/rc.py covers | yt go | fb go > ffmpeg 8M (GitHub cap 100 MB) > push > schedule.
+- Fixed in tests: splash clump, smiling pilot (frown now default), FUEL under caption, "WAIT..." overlay removed.
+- Long: beat sheet in w1/BIBLE.md, Act 1 draft in w1/long_act1.md. 1 Jan: Act 2 + 3 and the fact checks listed at its end.
+- NEXT part 2 "88 strangers" for 2 Jan 05:30 IST. Put the long's link into all 7 descriptions once live.

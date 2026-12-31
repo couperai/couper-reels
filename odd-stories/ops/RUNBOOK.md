@@ -4,7 +4,7 @@ POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f2
 ## NEWEST PLAN (30 Dec 2026 23:07, Ankit; starts 31 Dec). REPLACES "2 reels a day + 4 longs a week" everywhere below
 CADENCE: 1 short a day, 1 long a week (16:9, 20-25 min). One true story per week.
 FLOW: 7 daily shorts tell about the first HALF of the story > Friday 22:30 IST the full story goes up on YouTube (also FB long) > new story starts.
-WEEK 1: 31 Dec 05:30 = foil (single short, already queued). Story 1: Part 1 = Fri 1 Jan 05:30 ... Part 7 = Thu 7 Jan 05:30. Long = Fri 8 Jan 22:30. Story 2 Part 1 = Fri 8 Jan 05:30. No long on Fri 1 Jan.
+WEEK 1: 31 Dec 05:30 = foil (single short, already queued). Story 1: Part 1 = Fri 1 Jan 05:30 ... Part 7 = Thu 7 Jan 05:30. LONG SLOTS (his yes, 31 Dec 21:59, wins over the 8 Jan date in the run message): Fri 8 Jan 22:30 = BANK FILM (w2/); Fri 15 Jan 22:30 = The Needle Lied. Needle Parts 1-7 all say January 15. Bank story shorts Part 1 = Fri 8 Jan 05:30 ... Part 7 = Thu 14 Jan. No long on Fri 1 Jan.
 SLOT: 05:30 IST (= 7 pm US East). After a week compare with another slot.
 ORDER OF WORK: a) topic gate + research from 5+ good sources, fact sheet with links b) STORY.md five lines + does it fit? needs a real person, a loss, a clock, a midpoint reveal, enough for 20-25 min. If not, drop it c) beat sheet of the WHOLE long first d) cut points for 7 shorts up to the midpoint reveal e) then scenes. No short is written before c.
 EACH SHORT: 25-35 s; understandable to someone who missed all other parts; has its OWN small payoff, then one bigger question left open. Never a bare teaser: that kills watch time and trust. Part number small on the picture ("Part 2 of 7") and on the cover with the story name; the hook stays bigger than the part number.
@@ -167,7 +167,7 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 ## 31 Dec 21:03 USER REQUEST: 15 MIN BANK FILM (w2/, "THE BANK ROBBERS WHO NEVER TOUCHED THE MONEY")
 - He asked for it himself, incl. link to the current bank hacks (21:08). Script + facts + 7 shorts plan + opening 0:43 done and sent: w2/BIBLE.md, script.py, shorts.md, Bank_Film_Opening.mp4 (gk/film/vlt.js, clips O1v-O8v, frames gk/lf).
 - Render speed measured: ~1,315 frames of 1080p in ~26 min = ~0.85 frames/s. 14.8 min film = ~26,600 frames = ~9 h of render. Do it chapter by chapter in the daily runs.
-- WAITING FOR HIS ANSWER: which long goes 8 Jan. If he picks the bank film for 8 Jan, change "January eighth" in every Needle part (voice line s, end card, captions of posts 290/291) to the 15th. No answer = Needle 8 Jan, bank film 15 Jan.
+- ANSWERED (yes, see below). Was: which long goes 8 Jan. If he picks the bank film for 8 Jan, change "January eighth" in every Needle part (voice line s, end card, captions of posts 290/291) to the 15th. No answer = Needle 8 Jan, bank film 15 Jan.
 - Re-check the December news lines on publish day.
 
 ## 31 Dec 21:59 HE SAID YES: BANK FILM = FRI 8 JAN 22:30 IST. THE NEEDLE LIED LONG = FRI 15 JAN 22:30 IST.

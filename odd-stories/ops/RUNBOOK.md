@@ -198,3 +198,7 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - NEW ORDER of the film: 0 opening > idx 3 COOKIE JAR > 4 ZEROS > 5 > 6 > 7 > 8 > 9 > 10 > 11 LOANS > 1 THIS DECEMBER (moved late; n1 and n6 need a new line) > 12 YOUR LINE > 13. idx 2 THE OLD WAY is DROPPED (no lesson before the story). Length about 14:10. LEFT TO BUILD: 4,5,6,7,8,9,10,1,12,13 = about 12 min, 2 a day from 2 Jan (4+5, 6+7, 8+9, 10+1, 12+13), 7 Jan join + thumbnail.
 - THUMBNAIL of the bank film must be the first picture of the film: masked thief, hands on the keyboard, red ENTER key, $81,000,000 on the screen.
 - Render speed with the new people: about 0.5 frame/s for both workers together.
+
+### 1 Jan 2027, 21:00 IST: bank film state
+- DONE with game cast: ch0 (new opening), ch3, ch11 -> w2/ch0.mp4, ch3.mp4, ch11.mp4; preview w2/Bank_Film_New_Look_Preview.mp4 sent to user. Wait for his feedback on the look.
+- NEXT: 2 Jan 14:10 run = Needle Part 3 (new cast, post 3 Jan 20:30 IST) + bank ch 4+5; then 6+7, 8+9, 10+1, 12+13; 7 Jan join + thumbnail.

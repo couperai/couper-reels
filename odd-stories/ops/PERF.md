@@ -49,3 +49,16 @@ Pencil v2 / foil v2 are the first shorts with no raccoon before the last ~9 s, o
 - Channel 7.0K views, 7 subs. IG 0, FB 1 followers.
 - Raccoon-free body did better on YT + IG (small sample).
 - 31 Dec 22:02 jet long: 3.0K impressions, CTR 10.4%, 429 views, avg 0:50 of 4:10 (20%). Thumbnail changed after this reading.
+
+## 1 Jan 2027, 14:15 IST: Needle Part 1 (9 h live) and the rest
+| video | place | numbers |
+|---|---|---|
+| Needle P1 | IG | 125 views, reach 117, skip 38.5 %, avg 10.1 s of 31.3 |
+| Needle P1 | FB | 194 views, avg 7.6 s; 100 % at 3 s, 80 % 4.0, 63 % 5.9, 52 % 7.9, 46 % 9.9, flat to 30 % at 26.7; second fall on the closing announcement |
+| Needle P1 | YT | 435 views, stayed 49.9 %, avg 21 s (65 %) |
+| Foil | IG | 1,273 views, avg 28.9 s, skip 22.6 % |
+| Foil | YT | almost no distribution (40 % stayed on very few) |
+| Jet long | YT | 4.2K impressions, CTR 10.2 % (10.4 % before new thumbnail of 31 Dec 22:03), 561 views, 92 % suggested |
+| Channel | YT | 9.1K views / 28 d, 8 subs. Stayed: pencil 63.3, tree 61.5, pizza 59.9 |
+READING: P1 loses people between 3 and 8 s, after that it holds. A pin in the sea does not touch the viewer's own life; pencil, tree, pizza do.
+CHANGE in P2: opening line is about YOU ("Your flight just turned off course"), first new picture at 1.1 s, a turn every ~29 words, closing announcement cut shorter.

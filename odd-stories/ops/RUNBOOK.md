@@ -179,3 +179,11 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 ## 31 Dec 23:51 HE ASKED: New Year element in the 1 Jan reel. DONE.
 - Part 1 now = posts 313 (IG+YT) and 314 (FB), files w1p1-needle-*-ny (commit c63084d): last 2 s raccoon cheers, "Happy New Year!", confetti + fireworks, "HELLO 2027!". 309/310 cancelled.
 - ONLY for Part 1. For Part 2 start from w1/old/rc_before_ny.py, aud_before_ny.py (no New Year code); ndl.js shot S has a cheer key at 5.19 s.
+
+## LOG 1 Jan 2027, 14:10-16:30 IST (daily run)
+- Posts 313/314 (Needle Part 1) went out 05:30; YT thumbnail set by hand 14:12 (quota 403 at 05:30; expect the same daily, set after 13:30). Comment id 43529 fails with YouTube 400 twice (text "@OddStoriesExplainedoh"): leave it, do not retry.
+- Needle Part 2: queued 342 (IG+YT) and 343 (FB) for 2 Jan 05:30. Folder w1/p2 (script, voice, aud, rc, cv). New set gk/film/dcx.js (trijet, cabin, flight deck, radio, map, window row), ndl shots U, J, S2. Test rounds: 1 script ok 2 stills: seat backs hid faces, map under wood, sea stripes (AO over far sea -> PT.ao=0), cover wing touched the sea -> redone 3 rough: pilot tag wrong, brows on cap, map crop 4 hookcheck: FB dead at 3.0 s -> two punches, now none 5 ear 97.0 / 95.7 % (only "he's" heard as "it's", numbers), static moved off the word.
+- FOR PARTS 3-7 copy w1/p2 rc.py + aud.py + cv.py as the template. Dolls for any set: gk/film/dol.js (doll(i,{cap,kid,santa,stache,apron,mask}), face()).
+- BANK FILM: voice for all 13 chapters done (w2/v/cN.wav, cleaned fN.wav, al.json keys cN; index 12 "YOUR LINE" still needs alignment, count mismatch 160/162), total about 15:36. Chapter tools: ca.py N (sound), ch.py N still|go (picture). Index 3 COOKIE JAR = set ckj.js clips KA-KI; index 11 WHY NOT THE LOANS = set lon.js clips NA-NF.
+- BANK SCHEDULE to make 8 Jan 22:30: open + idx 3 + idx 11 = 2:40 of 15:36. Left idx 1,2,4,5,6,7,8,9,10,12,13 = about 13 min. 2 Jan: 1+2. 3 Jan: 4+5. 4 Jan: 6+7. 5 Jan: 8+9. 6 Jan: 10+12. 7 Jan: 13 + join + thumbnail + checks. About 50-70 min render per 2 chapters. Behind by more than 1 chapter on 5 Jan = tell Ankit that day.
+- Known rbox() trap: it bevels OUTWARD by about r*.45, so planes laid on a box need +.02 or they vanish.

@@ -1,0 +1,9 @@
+{
+ "cur": "₹",
+ "loc": "en-IN",
+ "good": "#4fe37c",
+ "bad": "#e8262a",
+ "accent": "#ffc21a",
+ "font": "film/anton.ttf",
+ "map": true
+}

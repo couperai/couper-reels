@@ -1,6 +1,17 @@
 # ODD STORIES EXPLAINED - daily runbook (Ankit's instructions, 25 Dec 2026)
 Channel: @OddStoriesExplained (YT UCe0rDpRSTKuctiRLExl6B2w), IG odd_stories_explained, FB page 1532243019981040.
 POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f22__* (ws:7). Never touch other workspaces.
+## LOCKED TEMPLATE (1 Jan 2027 22:20, Ankit: "lock kar do template and video aur aise hi sare videos me chahiye"). Every short, FB short and long. Overrides any older look/character rule below
+Reference = w2/Bank_Film_New_Look_Preview.mp4 (ch0 opening, ch3 Cookie Jar, ch11 Loans). These three chapters are FINAL: do not redo them.
+1 CHARACTERS: only the game cast (gk/film/man.js + crew.js + cast.js, models gk/hum2, builder mh/mkman.py). Real proportions, five-finger hands that really hold things, blinking, face acting. New person = new entry in PPL in mkman.py. NEVER capsule/doll people (dol.js, old dcx passengers, old ndl pilot).
+2 LOOK: same warm teal/orange/cream sets, soft window light, real materials, shallow focus, bloom, logo top right, yellow-word captions in the lower shade, big word labels only for the key idea.
+3 OPENING: frame 1 is the event, hands doing something. Long films follow STORY.md "FIRST 60 SECONDS"; shorts have the thing in motion at 0.0 s.
+4 PICTURE = WORDS: each line shows exactly what is said; new shot every 1-3 s in hooks, 2-5 s later. Simple words, everyday objects (cookie jar = bank).
+5 VOICE/SOUND: Gemini Puck, US accent, effects never over a word, ear.py check.
+6 Raccoon only at the end for the question, or as detective.
+7 The STORY, sets, props and camera angles are new every time; only the template stays. Improve it a little each time, never below this level.
+8 If gk/hum2/*.bin are missing: rebuild with mkman.py (ops/hum2/README.txt).
+
 ## NEWEST PLAN (30 Dec 2026 23:07, Ankit; starts 31 Dec). REPLACES "2 reels a day + 4 longs a week" everywhere below
 - **POST TIME (Ankit, 1 Jan 2027 19:21): shorts go out in the evening, 20:30 IST (10:00 New York, 07:00 Los Angeles), NOT 05:30.** 22:00 is his second choice. Longs stay at 22:30 IST. Everywhere below and in the daily prompt, '05:30' now means 20:30 of the same date.
 - **CHARACTERS (Ankit, 1 Jan 19:21): no capsule people with floating ball hands. All people = the rigged game cast** (gk/film/man.js + crew.js + cast.js, data gk/hum2, builder mh/mkman.py, MakeHuman CC0): bill, thief, mia, leo, ava, sam, zoe, ben. put(man,t,{x,z,fl,ry,lean,head,look,m:{smile,open,browUp,browIn,browDn,sad,oo,wide},L/R:{to,dir(fingers),palm(where the palm faces),curl:open|flat|fist|point|pen|grip|cup|[5],hold:palm|pinch|index,pole},legs,knees}); targets are world coordinates. New person = a line in PPL (mkman.py) + colours in cast.js. Never use dol.js for people again; dcx.js passengers and the ndl pilot of the Needle story get the new cast from Part 3 on.

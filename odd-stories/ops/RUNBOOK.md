@@ -2,6 +2,8 @@
 Channel: @OddStoriesExplained (YT UCe0rDpRSTKuctiRLExl6B2w), IG odd_stories_explained, FB page 1532243019981040.
 POST ONLY through connector mcp__Couper_Poster_by_Couper_Ai_Technologies-59c14f22__* (ws:7). Never touch other workspaces.
 ## NEWEST PLAN (30 Dec 2026 23:07, Ankit; starts 31 Dec). REPLACES "2 reels a day + 4 longs a week" everywhere below
+- **POST TIME (Ankit, 1 Jan 2027 19:21): shorts go out in the evening, 20:30 IST (10:00 New York, 07:00 Los Angeles), NOT 05:30.** 22:00 is his second choice. Longs stay at 22:30 IST. Everywhere below and in the daily prompt, '05:30' now means 20:30 of the same date.
+- **CHARACTERS (Ankit, 1 Jan 19:21): no capsule people with floating ball hands. All people = the rigged game cast** (gk/film/man.js + crew.js + cast.js, data gk/hum2, builder mh/mkman.py, MakeHuman CC0): bill, thief, mia, leo, ava, sam, zoe, ben. put(man,t,{x,z,fl,ry,lean,head,look,m:{smile,open,browUp,browIn,browDn,sad,oo,wide},L/R:{to,dir(fingers),palm(where the palm faces),curl:open|flat|fist|point|pen|grip|cup|[5],hold:palm|pinch|index,pole},legs,knees}); targets are world coordinates. New person = a line in PPL (mkman.py) + colours in cast.js. Never use dol.js for people again; dcx.js passengers and the ndl pilot of the Needle story get the new cast from Part 3 on.
 CADENCE: 1 short a day, 1 long a week (16:9, 20-25 min). One true story per week.
 FLOW: 7 daily shorts tell about the first HALF of the story > Friday 22:30 IST the full story goes up on YouTube (also FB long) > new story starts.
 WEEK 1: 31 Dec 05:30 = foil (single short, already queued). Story 1: Part 1 = Fri 1 Jan 05:30 ... Part 7 = Thu 7 Jan 05:30. LONG SLOTS (his yes, 31 Dec 21:59, wins over the 8 Jan date in the run message): Fri 8 Jan 22:30 = BANK FILM (w2/); Fri 15 Jan 22:30 = The Needle Lied. Needle Parts 1-7 all say January 15. Bank story shorts Part 1 = Fri 8 Jan 05:30 ... Part 7 = Thu 14 Jan. No long on Fri 1 Jan.
@@ -188,3 +190,11 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - BANK SCHEDULE to make 8 Jan 22:30: open + idx 3 + idx 11 = 2:40 of 15:36. Left idx 1,2,4,5,6,7,8,9,10,12,13 = about 13 min. 2 Jan: 1+2. 3 Jan: 4+5. 4 Jan: 6+7. 5 Jan: 8+9. 6 Jan: 10+12. 7 Jan: 13 + join + thumbnail + checks. About 50-70 min render per 2 chapters. Behind by more than 1 chapter on 5 Jan = tell Ankit that day.
 - Known rbox() trap: it bevels OUTWARD by about r*.45, so planes laid on a box need +.02 or they vanish.
 - 15:50: w2/ch3.mp4 (1:03) and w2/ch11.mp4 (0:53) finished and checked (ear 98.5 / 100 %). Index 12 aligned too (al.json c12). At the final join: lighten the caption shade in ch.py (GR .62 -> .45) and re-run both. Spend so far: w1 Rs 43.7, w2 Rs 47.5.
+
+## LOG 1 Jan, 19:21-21:30 IST (Ankit: real characters, evening posting; 19:38: jet AVD 0:51)
+- 342 / 343 moved to 2 Jan 20:30 IST. Parts 3-7: 20:30 on their own dates. Part 1 captions said "Part 2 tomorrow": still true.
+- Bank film people rebuilt (ckj.js, lon.js use crew.js). Capsule versions kept in gk/old and gk/old/lf_caps.
+- NEW OPENING (w2/openv.py, al.json c0, set gk/film/hck.js clips PA PB PC PD + ckj shot O = PF; `ca.py 0`, `ch.py 0 go` -> ch0.mp4, 26.4 s). Old opening Bank_Film_Opening.mp4 is retired.
+- NEW ORDER of the film: 0 opening > idx 3 COOKIE JAR > 4 ZEROS > 5 > 6 > 7 > 8 > 9 > 10 > 11 LOANS > 1 THIS DECEMBER (moved late; n1 and n6 need a new line) > 12 YOUR LINE > 13. idx 2 THE OLD WAY is DROPPED (no lesson before the story). Length about 14:10. LEFT TO BUILD: 4,5,6,7,8,9,10,1,12,13 = about 12 min, 2 a day from 2 Jan (4+5, 6+7, 8+9, 10+1, 12+13), 7 Jan join + thumbnail.
+- THUMBNAIL of the bank film must be the first picture of the film: masked thief, hands on the keyboard, red ENTER key, $81,000,000 on the screen.
+- Render speed with the new people: about 0.5 frame/s for both workers together.

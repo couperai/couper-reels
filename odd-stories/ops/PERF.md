@@ -62,3 +62,12 @@ Pencil v2 / foil v2 are the first shorts with no raccoon before the last ~9 s, o
 | Channel | YT | 9.1K views / 28 d, 8 subs. Stayed: pencil 63.3, tree 61.5, pizza 59.9 |
 READING: P1 loses people between 3 and 8 s, after that it holds. A pin in the sea does not touch the viewer's own life; pencil, tree, pizza do.
 CHANGE in P2: opening line is about YOU ("Your flight just turned off course"), first new picture at 1.1 s, a turn every ~29 words, closing announcement cut shorter.
+
+## 1 Jan 2027, 19:38 IST: JET LONG retention (Ankit's Studio screenshot): AVD 0:51 of 4:11 = 20.4 %, 33 % left at 0:30
+Curve: 4 s 94 | 8 s 79 | 10 s 73 | 12 s 69 | 15 s 62 | 18 s 55 | 20 s 51 | 22 s 46 | 25 s 39 | 30 s 34 | 40 s 23 | 60 s 17 | 90 s 12 | 180 s 10 (flat after 1:30).
+WHY, second by second:
+- 0-10 s (-27): thumbnail shows a human hand over a red button; the film opens on a broken plane on a runway + raccoon with helmet. The button comes at 10.5 s. PROMISE NOT KEPT AT SECOND 1.
+- 12-22 s (-23): "hiding something, see if you can spot it": two tails/backs of raccoon pilots, nothing moves, no stakes for the viewer.
+- 22-26 s (-9): date + route card. 26-30 s (-5): raccoon pudding joke.
+- 30-60 s (-17, half of who was left): physics lesson "hallway" BEFORE anything happens.
+RULES FOR EVERY LONG FROM NOW: (1) frame 1 = the thumbnail's picture in motion. (2) no date, place, joke or lesson before 1:00. (3) first event of the story starts by 0:25. (4) explain a thing only in the moment it is needed, max 8 s. (5) a person doing something in every shot of the first 30 s. (6) nobody from the thumbnail may be a different species in the film.

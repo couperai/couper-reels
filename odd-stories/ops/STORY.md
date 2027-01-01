@@ -48,3 +48,6 @@ Own weak points today: detective ending, caption style and Puck voice are the sa
 ## G. CHECK BEFORE PUBLISH
 python3 story_check.py script.txt  (joints, rhythm, questions)
 python3 ear/ear.py FINAL.mp4 --script script.txt  (words heard >= 98%, no masked word, peak < -1 dB, no silence)
+
+## LONG FILMS: FIRST 60 SECONDS (from the jet retention curve, 1 Jan 2027)
+1 Frame 1 = the thumbnail in motion. 2 A person does something in every shot of the first 30 s. 3 The event starts at once, the story proper by 0:25. 4 No date, place card, joke or lesson before 1:00. 5 Explain only at the moment it is needed, max 8 s, by showing. 6 No "look closely / see if you can spot it" unless something is moving on screen. 7 Same kind of characters in thumbnail and film.

@@ -2,8 +2,12 @@
 import sys,orc;from orc import *
 from PIL import Image
 I=int(sys.argv[1]);J=json.load(open(W2+'al.json'))[f'c{I}'];L=J['L'];D=J['D']+.45
-SHOT={3:dict(zip(['c1','c2','c3','c4','c5','c6','c7','c8','c9'],'KA KB KC KD KE KF KG KH KI'.split())),11:dict(zip(['k1','k2','k3','k4','k5','k6'],'NA NB NC ND NE NF'.split()))}[I]
-CUT=[(SHOT[l],q[0][1]-(.06 if k else 0)) for k,(l,q) in enumerate(L.items())];CUT[0]=(CUT[0][0],0)
+if I==0: D=26.45
+SHOT={0:{},3:dict(zip(['c1','c2','c3','c4','c5','c6','c7','c8','c9'],'KA KB KC KD KE KF KG KH KI'.split())),11:dict(zip(['k1','k2','k3','k4','k5','k6'],'NA NB NC ND NE NF'.split()))}[I]
+CUT=[(SHOT.get(l),q[0][1]-(.06 if k else 0)) for k,(l,q) in enumerate(L.items())];CUT[0]=(CUT[0][0],0)
+OFF={}
+if I==0:
+    L={k:v for k,v in L.items() if k!='o7'};CUT=[('PA',0),('PB',5.97),('O1',8.09),('PC',10.86),('PD',13.94),('O4',17.70),('O5',19.92),('PF',21.84)];OFF={'O1':(.3,1),'O4':(3.0,1.15),'O5':(0,1)}
 st=lambda l,s,q=0:[x for x in L[l] if x[0].lower().startswith(s)][q][1]
 C=[]
 for l,q in L.items():
@@ -17,12 +21,12 @@ def big(d,x,s,t0,t1,xy,z,c):
     if t0<=x<t1:
         k=bk((x-t0)/.2);k>.06 and d.text(xy,s,font=F(max(8,int(z*k))),fill=c,stroke_width=max(3,int(z*.09)),stroke_fill=DK,anchor='mm')
 # overlays per chapter: (text, from, to, (x,y), size, colour)
-OV={3:lambda:[('THE COOKIE JAR',st('c1','think')-.05,st('c2','there')-.1,(960,170),150,Yl),("A PROMISE,",st('c7','promise')-.1,D if 0 else st('c8','and')-.1,(520,250),120,Yl),("WRITTEN DOWN",st('c7','written')-.05,st('c8','and')-.1,(520,390),120,CR),('CASH: 4%',st('c8','four')-.05,st('c8','the')-.1,(960,130),120,Yl),('JUST LINES: 96%',st('c8','just')-.05,st('c9','so')-.1,(960,130),120,(110,245,165)),('THE JAR?',st('c9','jar')-.15,st('c9','pencil')-.35,(480,170),130,CR),('THE PENCIL?',st('c9','pencil')-.05,D,(1330,170),130,Yl)],11:lambda:[('WHY NOT ERASE THE LOANS?',st('k1','why')-.05,st('k1','why',1)-.1 if 0 else st('k1','just')-.1,(960,150),110,Yl),('1. NOTHING TO CARRY',st('k3','and')-.1,st('k3','there')-.1,(960,140),110,CR),('CRUMBS.',st('k3','there')-.05,st('k4','and')-.1,(960,140),140,(255,120,90)),('2. THERE ARE COPIES',st('k4','copy')-.1,st('k5','erase')-1.9,(960,140),110,CR),('MOVE IT. FAST.',st('k6','move')-.05,st('k6','before')-.1,(960,140),130,Yl),('BEFORE BILL WAKES UP',st('k6','before')-.05,st('k6','always')-.3,(960,140),110,CR)]}[I]()
-GR=np.ones((H,1,1),np.float32);GR[870:,0,0]=1-.62*np.minimum(1,(np.arange(H-870)/90));SRC=(960,1040);CN={}
+OV={0:lambda:[('NO GUN',st('o2','no')-.05,st('o2','no',1)-.06,(960,150),130,CR),('NO GETAWAY CAR',st('o2','no',1)-.05,st('o2','the')-.1,(960,150),130,CR),('LOCKED',st('o2','locked')-.05,st('o3','he')-.1,(960,140),150,(255,120,90)),('ALL STILL HERE',st('o5','still')-.05,st('o5','and')-.1,(960,140),130,(110,245,165)),('GONE',st('o5','gone')-.05,st('o6','it')-.1,(960,150),170,(255,90,70))],3:lambda:[('THE COOKIE JAR',st('c1','think')-.05,st('c2','there')-.1,(960,170),150,Yl),("A PROMISE,",st('c7','promise')-.1,D if 0 else st('c8','and')-.1,(520,250),120,Yl),("WRITTEN DOWN",st('c7','written')-.05,st('c8','and')-.1,(520,390),120,CR),('CASH: 4%',st('c8','four')-.05,st('c8','the')-.1,(960,130),120,Yl),('JUST LINES: 96%',st('c8','just')-.05,st('c9','so')-.1,(960,130),120,(110,245,165)),('THE JAR?',st('c9','jar')-.15,st('c9','pencil')-.35,(480,170),130,CR),('THE PENCIL?',st('c9','pencil')-.05,D,(1330,170),130,Yl)],11:lambda:[('WHY NOT ERASE THE LOANS?',st('k1','why')-.05,st('k1','why',1)-.1 if 0 else st('k1','just')-.1,(960,150),110,Yl),('1. NOTHING TO CARRY',st('k3','and')-.1,st('k3','there')-.1,(960,140),110,CR),('CRUMBS.',st('k3','there')-.05,st('k4','and')-.1,(960,140),140,(255,120,90)),('2. THERE ARE COPIES',st('k4','copy')-.1,st('k5','erase')-1.9,(960,140),110,CR),('MOVE IT. FAST.',st('k6','move')-.05,st('k6','before')-.1,(960,140),130,Yl),('BEFORE BILL WAKES UP',st('k6','before')-.05,st('k6','always')-.3,(960,140),110,CR)]}[I]()
+GR=np.ones((H,1,1),np.float32);GR[870:,0,0]=1-.45*np.minimum(1,(np.arange(H-870)/90));SRC=(960,1040);CN={}
 def frame(N):
     x=N/30;n,a=[c for c in CUT if c[1]<=x+1e-6][-1];u=x-a
     if n not in CN: CN[n]=len(os.listdir(VF+n+'v'))
-    im=cv2.imread(f'{VF}{n}v/f_{min(int(u*30+.5),CN[n]-1):05d}.jpg');z=1+.03*max(0,1-u/.16)**2
+    im=cv2.imread(f'{VF}{n}v/f_{min(int((OFF.get(n,(0,1))[0]+u*OFF.get(n,(0,1))[1])*30+.5),CN[n]-1):05d}.jpg');z=1+.03*max(0,1-u/.16)**2
     if z>1.001: im=cv2.warpAffine(im,np.array([[z,0,W*.5*(1-z)],[0,z,H*.5*(1-z)]],np.float32),(W,H))
     im=cv2.addWeighted(im,1.18,cv2.GaussianBlur(im,(0,0),1.6),-.18,2);im=(im*GR).astype(np.uint8);p=Image.fromarray(im[...,::-1].copy());d=ImageDraw.Draw(p)
     for s,t0,t1,xy,sz,c in OV: big(d,x,s,t0,t1,xy,sz,c)

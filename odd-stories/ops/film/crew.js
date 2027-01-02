@@ -1,7 +1,7 @@
 // the bank-film cast on stage. put(man,{x,z,fl,ry,S,lean,head,look,m,L,R,...}) : hand targets, directions and poles are WORLD coordinates
 import * as THREE from 'three'; import { loadMan, alive } from './man.js'; import { CAST } from './cast.js'; import { sat } from './kit.js';
 const dim=c=>{const o={skin:0xf0bd9c,top:0xf1ece0,...c},k=(h,f)=>{const q=new THREE.Color(h);q.multiplyScalar(f);return '#'+q.getHexString();};o.skin=k(o.skin,c.buttons&&c.stache?.57:.64);o.top=k(o.top,.74);if(o.stripe)o.stripe=k(o.stripe,.72);return o;};
-export async function crew(S,names){const C={};for(const n of names){C[n]=await loadMan(n,dim(CAST[n]));C[n].seed=names.indexOf(n)*1.37;S.add(C[n].g);}
+export async function crew(S,names){const C={};for(const n of names){C[n]=await loadMan(CAST[n].src??n,dim(CAST[n]));C[n].seed=names.indexOf(n)*1.37;S.add(C[n].g);}
  const put=(m,t,o)=>{const s=o.S??3.5,fl=o.fl??-3.62,ry=o.ry??0,c=Math.cos(ry),n=Math.sin(ry),al=alive(t,m.seed);const un=(x,y,z)=>[c*x-n*z,y,n*x+c*z];const arm=a=>{if(!a)return undefined;const q={...a};const w=un(a.to[0]-o.x,a.to[1]-fl,a.to[2]-o.z);q.to=w.map(v=>v/s);for(const k of['dir','palm','pole'])if(a[k])q[k]=un(...a[k]);return q;};m.g.visible=true;const ln=o.lean??[0,0,0],hd=o.head??[0,0,0];m.pose({...o,p:[o.x,fl,o.z],ry,lean:[ln[0]+al.br,ln[1]+al.sw*.4,ln[2]+al.sw*.5],head:[hd[0]-al.br*.6,hd[1]+al.sw,hd[2]+al.sw*.6],m:{wide:.3,...o.m},blink:Math.max(o.blink??0,o.noblink?0:al.blink),L:arm(o.L),R:arm(o.R)});m.g.scale.setScalar(s);return m;};
  /** world point of a palm */const palm=(m,h)=>m.handPos[h].clone().applyAxisAngle(new THREE.Vector3(0,1,0),m.g.rotation.y).multiplyScalar(m.g.scale.x).add(m.g.position);
  return{C,put,palm,talk:(t,k=1)=>k*Math.max(0,.30+.34*Math.sin(t*15)+.22*Math.sin(t*9.3+1))};}

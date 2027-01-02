@@ -210,5 +210,8 @@ PPL.update({
 'sam':dict(targets=mix('male','young','caucasian',.6),head=1.26,eye=1.30,hand=1.12,hair='short',sleeve=.97,fit=.015,browoff=.0055,browh=.0075),
 'zoe':dict(targets=[(MA+'african-female-old',.6),(MA+'african-female-young',.4),(MA+'universal-female-old-averagemuscle-averageweight',.6),(MA+'universal-female-old-averagemuscle-maxweight',.4)],head=1.26,eye=1.32,hand=1.1,hair='bun',sleeve=.97,fit=.014,browoff=.0055),
 'ben':dict(targets=mix('male','child','asian',.5),head=1.20,eye=1.30,hand=1.1,hair='short',sleeve=.45,fit=.014,browoff=.0055)})
+PPL.update({
+'jay':dict(targets=mix('male','young','caucasian',.15),head=1.24,eye=1.28,hand=1.14,hair='short',sleeve=.97,fit=.018,browoff=.0055,browh=.0075),
+'capt':dict(targets=[(MA+'caucasian-male-old',.5),(MA+'caucasian-male-young',.5),(MA+'universal-male-old-averagemuscle-averageweight',.5),(MA+'universal-male-young-averagemuscle-averageweight',.5)],head=1.24,eye=1.28,hand=1.14,hair='short',sleeve=.62,fit=.015,browoff=.0065,browh=.0085)})
 if __name__=='__main__':
     for n in sys.argv[1:] or PPL: build(n,PPL[n])

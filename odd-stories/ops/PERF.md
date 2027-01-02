@@ -71,3 +71,14 @@ WHY, second by second:
 - 22-26 s (-9): date + route card. 26-30 s (-5): raccoon pudding joke.
 - 30-60 s (-17, half of who was left): physics lesson "hallway" BEFORE anything happens.
 RULES FOR EVERY LONG FROM NOW: (1) frame 1 = the thumbnail's picture in motion. (2) no date, place, joke or lesson before 1:00. (3) first event of the story starts by 0:25. (4) explain a thing only in the moment it is needed, max 8 s. (5) a person doing something in every shot of the first 30 s. (6) nobody from the thumbnail may be a different species in the film.
+
+## 2 Jan 2027, 14:12 IST: Needle Part 1 (about 33 h live)
+| place | numbers |
+|---|---|
+| FB | 1,321 views (194 yesterday), 1 follow, avg 6.6 s. Curve: 100 % to 3 s, 78 % 4.0, 62 % 4.9, 55 % 5.9, 49 % 6.9, 43 % 7.9, then slow to 22 % at 27.6; 13 % 28.6, 8 % 29.6, 4 % end |
+| YT | 1,321 views, 3 likes (435 yesterday) |
+| IG | 151 views, reach 139, skip 42 %, avg 10.0 s |
+| Jet long | 599 views, 3 likes (561 the day before) |
+Studio not read today: laptop browser tools were not in the session. So stayed %, jet CTR before/after the thumbnail: NOT compared. Thumbnail left as it is. Do it in the next run when the laptop browser is there.
+READING: 1 half of FB leaves between 3 and 8 s, exactly where P1 explains the man; 2 the closing announcement loses another 18 points in 3 s.
+CHANGE in P3: second 3-8 = a pilot searching + the plane shrinking in empty water (no explaining); viewer can DO something (hand to the sun); question of the raccoon comes before the announcement, announcement 3.6 s.

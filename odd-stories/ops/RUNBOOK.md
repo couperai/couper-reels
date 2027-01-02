@@ -213,3 +213,11 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 ### 1 Jan 2027, 21:00 IST: bank film state
 - DONE with game cast: ch0 (new opening), ch3, ch11 -> w2/ch0.mp4, ch3.mp4, ch11.mp4; preview w2/Bank_Film_New_Look_Preview.mp4 sent to user. Wait for his feedback on the look.
 - NEXT: 2 Jan 14:10 run = Needle Part 3 (new cast, post 3 Jan 20:30 IST) + bank ch 4+5; then 6+7, 8+9, 10+1, 12+13; 7 Jan join + thumbnail.
+
+## LOG 2 Jan 2027, 14:10 IST (daily run)
+- 342 / 343 (Needle Part 2) still queued for 20:30 IST today. They were made before the lock (old figures). Comments: nothing new; 43529 stays (do not retry).
+- NEEDLE PART 3 scheduled 3 Jan 20:30: posts 361 (IG+YT), 362 (FB), commit d23a59e. Folder w1/p3. New cast: jay (pilot, red cap, headset), capt (captain, cap, headset); set gk/film/fgr.js (uses ndl + dcx through their new X export). Facts checked again 2 Jan (AOPA 1998/2026): headings 274/270, he "four fingers", captain "two" = southwest of the jet. PARTS 4-7: reuse jay, capt, cockpit (jay(t,{..})), flight deck (cap(t,{..})), radio with real hand, window row with cast.
+- COVERS for Parts 3+ are our own rendered stills (shots K, K2 in fgr.js): free, and the same people as in the film.
+- NEW TOOL ear/palign.py: word times from Parakeet, works where pocketsphinx (alb.py) failed. Use `palign.align(wav, [(key,text)])` from now on, see w1/p3/al.py.
+- POV HANDS: camera inside the head with cam.near .27 (S 1) or .40 (S 1.5), hand z -.50, spread -.20 closes the fingers.
+- BANK FILM: idx 4 JUST ADD ZEROS = set zer.js clips ZA-ZI, idx 5 NUMBER BECOMES CASH = set csh.js clips YA-YN, cash machine atmk.js (face(t,mode), cash(u), card(u)), crew faces r1 r2 r3 in cast.js (src = base model). Both use ckj through its X export. man.js now ends every shirt at the waist (hem .115) + belt.

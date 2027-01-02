@@ -79,6 +79,7 @@ RULES FOR EVERY LONG FROM NOW: (1) frame 1 = the thumbnail's picture in motion. 
 | YT | 1,321 views, 3 likes (435 yesterday) |
 | IG | 151 views, reach 139, skip 42 %, avg 10.0 s |
 | Jet long | 599 views, 3 likes (561 the day before) |
-Studio not read today: laptop browser tools were not in the session. So stayed %, jet CTR before/after the thumbnail: NOT compared. Thumbnail left as it is. Do it in the next run when the laptop browser is there.
+Studio 16:53: P1 stayed 58.7 % (49.9 yesterday; pencil 63.3 is best), 741 engaged, avg 0:23 (72 %). Channel 11.7K views / 28 d, 8 subs.
+Jet long: 5.5K impressions, CTR 9.5 %, 705 views, AVD 0:51, 93.6 % suggested. In steps (worked out from the totals): old thumbnail to 31 Dec 22:02 = 10.4 % of 3.0K; new one: first ~1.2K impressions ~9.7 %, last ~1.3K ~7.3 %. In the same time the best source (Airbus Beluga) fell from 25.9 to 12.1 % of traffic, so the fall is not proven to be the thumbnail. NOT better than the old one. Left as it is, look again 4 Jan; old one = couper-reels 004-jet/thumb_v2.jpg.
 READING: 1 half of FB leaves between 3 and 8 s, exactly where P1 explains the man; 2 the closing announcement loses another 18 points in 3 s.
 CHANGE in P3: second 3-8 = a pilot searching + the plane shrinking in empty water (no explaining); viewer can DO something (hand to the sun); question of the raccoon comes before the announcement, announcement 3.6 s.

@@ -221,3 +221,6 @@ Ankit 13:29: longs/shorts cadence stays (4 long a week, 2 shorts a day); work on
 - NEW TOOL ear/palign.py: word times from Parakeet, works where pocketsphinx (alb.py) failed. Use `palign.align(wav, [(key,text)])` from now on, see w1/p3/al.py.
 - POV HANDS: camera inside the head with cam.near .27 (S 1) or .40 (S 1.5), hand z -.50, spread -.20 closes the fingers.
 - BANK FILM: idx 4 JUST ADD ZEROS = set zer.js clips ZA-ZI, idx 5 NUMBER BECOMES CASH = set csh.js clips YA-YN, cash machine atmk.js (face(t,mode), cash(u), card(u)), crew faces r1 r2 r3 in cast.js (src = base model). Both use ckj through its X export. man.js now ends every shirt at the waist (hem .115) + belt.
+
+- 2 Jan 17:40: BANK FILM state: chapters 0, 3, 4, 5, 11 finished (w2/ch0, ch3, ch4, ch5, ch11 .mp4), ~5:35 of ~14:10. Left: 6+7 on 3 Jan, 8+9, 10+1, 12+13, join + thumbnail 7 Jan. Two chapters cost ~2.5 h render, so START the render early in the run. Preview = w2/Bank_Film_Chapters_4_5_Preview.mp4.
+- Studio 2 Jan 16:53 is in PERF.md. Studio has its OWN account switcher (avatar in studio), switching on youtube.com alone is not enough; afterwards back to Hidden Ledger (done, checked). Jet thumbnail v3: not better than v2, cause unclear; look again 4 Jan.
